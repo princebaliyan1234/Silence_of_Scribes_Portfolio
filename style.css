@@ -87,6 +87,19 @@ body {
     align-items: center;
 }
 
+.nav-home {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    padding: 10px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    transition: color 0.3s ease, background 0.3s ease;
+}
+.nav-home:hover, .nav-home.active { color: var(--primary-color); background: rgba(255,255,255,0.06); }
+
 .nav-logo .logo-text {
     font-size: 1.8rem;
     font-weight: 700;

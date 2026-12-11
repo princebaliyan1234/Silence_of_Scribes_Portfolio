@@ -7,96 +7,7 @@
     <link rel="icon" type="image/png" href="images/sos-site-logo1.png">
     <link rel="stylesheet" href="./style.css">
     <style>
-        /* ══════════════════════════════════════════
-           GIG CARD COLOUR THEMES
-        ══════════════════════════════════════════ */
-
-        /* Hand-drawn — trust: calm teal/cyan */
-        .gig-card[data-gig="handdrawn"] .gig-tag       { background: rgba(32,178,170,0.15); color: #20b2aa; }
-        .gig-card[data-gig="handdrawn"] .gig-svg       { color: #20b2aa; }
-        .gig-card[data-gig="handdrawn"] .gig-features li::before { color: #20b2aa; }
-        .gig-card[data-gig="handdrawn"] .btn-gig       {
-            background: linear-gradient(135deg, #20b2aa, #48d1cc);
-            box-shadow: 0 4px 15px rgba(32,178,170,0.4);
-            color: #ffffff;
-        }
-        .gig-card[data-gig="handdrawn"] .btn-gig:hover {
-            box-shadow: 0 6px 20px rgba(32,178,170,0.6);
-        }
-        .gig-card[data-gig="handdrawn"]:hover {
-            box-shadow: 0 10px 30px rgba(32,178,170,0.25);
-            border-color: rgba(32,178,170,0.3);
-        }
-        .gig-card[data-gig="handdrawn"]::before { background: linear-gradient(90deg, #20b2aa, #48d1cc); }
-
-        /* Illustrated — orange */
-        .gig-card[data-gig="illustrated"] .gig-tag     { background: rgba(255,107,53,0.15); color: #ff6b35; }
-        .gig-card[data-gig="illustrated"] .gig-svg     { color: #ff6b35; }
-        .gig-card[data-gig="illustrated"] .gig-features li::before { color: #ff6b35; }
-        .gig-card[data-gig="illustrated"] .btn-gig     {
-            background: linear-gradient(135deg, #ff6b35, #ff8c42);
-            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
-            color: #ffffff;
-        }
-        .gig-card[data-gig="illustrated"] .btn-gig:hover {
-            box-shadow: 0 6px 20px rgba(255,107,53,0.6);
-        }
-        .gig-card[data-gig="illustrated"]:hover {
-            box-shadow: 0 10px 30px rgba(255,107,53,0.25);
-            border-color: rgba(255,107,53,0.3);
-        }
-        .gig-card[data-gig="illustrated"]::before {
-            background: linear-gradient(90deg, #ff6b35, #ff8c42);
-        }
-
-        /* Fantasy — deep/dark: crimson/deep red */
-        .gig-card[data-gig="fantasy"] .gig-tag         { background: rgba(185,28,28,0.15); color: #f87171; }
-        .gig-card[data-gig="fantasy"] .gig-svg         { color: #f87171; }
-        .gig-card[data-gig="fantasy"] .gig-features li::before { color: #f87171; }
-        .gig-card[data-gig="fantasy"] .btn-gig         {
-            background: linear-gradient(135deg, #991b1b, #dc2626);
-            box-shadow: 0 4px 15px rgba(185,28,28,0.4);
-            color: #ffffff;
-        }
-        .gig-card[data-gig="fantasy"] .btn-gig:hover   {
-            box-shadow: 0 6px 20px rgba(185,28,28,0.6);
-        }
-        .gig-card[data-gig="fantasy"]:hover {
-            box-shadow: 0 10px 30px rgba(185,28,28,0.25);
-            border-color: rgba(185,28,28,0.3);
-        }
-        .gig-card[data-gig="fantasy"]::before { background: linear-gradient(90deg, #991b1b, #dc2626); }
-
-        /* WebNovel — purple */
-        .gig-card[data-gig="webnovel"] .gig-tag        { background: rgba(147,51,234,0.15); color: #a855f7; }
-        .gig-card[data-gig="webnovel"] .gig-svg        { color: #a855f7; }
-        .gig-card[data-gig="webnovel"] .gig-features li::before { color: #a855f7; }
-        .gig-card[data-gig="webnovel"] .btn-gig        {
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
-            box-shadow: 0 4px 15px rgba(147,51,234,0.4);
-            color: #ffffff;
-        }
-        .gig-card[data-gig="webnovel"] .btn-gig:hover  {
-            box-shadow: 0 6px 20px rgba(147,51,234,0.6);
-        }
-        .gig-card[data-gig="webnovel"]:hover {
-            box-shadow: 0 10px 30px rgba(147,51,234,0.25);
-            border-color: rgba(147,51,234,0.3);
-        }
-        .gig-card[data-gig="webnovel"]::before {
-            background: linear-gradient(90deg, #7c3aed, #a855f7);
-        }
-
         /* ── Tab colour overrides per category ── */
-        /* Hand-drawn tab */
-        .ctab[data-tab="handdrawn"].ctab-active        { color: #20b2aa; }
-        .ctab[data-tab="handdrawn"].ctab-active::after { background: #20b2aa; transform: translateX(-50%) scaleX(1); }
-        /* Illustrated tab */
-        .ctab[data-tab="illustrated"].ctab-active        { color: #ff6b35; }
-        .ctab[data-tab="illustrated"].ctab-active::after {
-            background: #ff6b35;
-            transform: translateX(-50%) scaleX(1);
-        }
         /* Fantasy tab */
         .ctab[data-tab="fantasy"].ctab-active        { color: #f87171; }
         .ctab[data-tab="fantasy"].ctab-active::after { background: #dc2626; transform: translateX(-50%) scaleX(1); }
@@ -174,8 +85,8 @@
             to   { opacity: 1; transform: translateY(0); }
         }
         @media (max-width: 600px) {
-            .cover-tabs-inner { padding: 0 1rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-            .ctab { padding: 0 14px; font-size: 0.68rem; }
+            .cover-tabs-inner { padding: 0 0.5rem; overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: safe center; }
+            .ctab { padding: 0 5px; font-size: 0.6rem; letter-spacing: 0.02em; gap: 4px; }
         }
 
         /* ── Cover tile animations ── */
@@ -286,6 +197,31 @@
             .cg-detail-inner { grid-template-columns: 1fr; }
             .cg-detail-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); flex-direction: row; gap: 20px; padding: 20px; align-items: flex-start; }
         }
+        @media (max-width: 500px) { .cg-detail-actions { flex-direction: column; } .cg-detail-actions .btn { width: 100%; text-align: center; padding-top: 12px; padding-bottom: 12px; } }
+        .cg-detail-desc { white-space: pre-line; }
+        .cg-review { margin: 0; padding: 14px 18px; border-left: 3px solid #a855f7; background: rgba(168,85,247,0.08); border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+        .cg-review blockquote { margin: 6px 0; }
+        .cg-review figcaption { font-size: 12px; color: rgba(255,255,255,0.5); }
+        .cg-stars { color: #fbbf24; letter-spacing: 2px; }
+        .cg-stars span { color: rgba(255,255,255,0.6); letter-spacing: 0; margin-left: 6px; font-size: 12px; }
+        .cg-detail-actions { flex-wrap: wrap; }
+        /* Spine & back filter and spread views */
+        .cg-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; }
+        .cg-pill { font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 9px 20px; border-radius: 30px; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.16); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+        .cg-pill:hover { color: #fff; border-color: #a855f7; }
+        .cg-pill.cg-pill-active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+        .cg-grid.cg-spread-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cg-spread-mode .cg-card:not([data-spread]) { display: none; }
+        .cg-spread-mode .cg-thumb { aspect-ratio: 10 / 7; }
+        .cg-spread-mode .cg-thumb img { object-fit: contain; }
+        .cg-detail-inner.cg-wide { grid-template-columns: 1fr; }
+        .cg-wide .cg-detail-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); flex-direction: column; align-items: center; padding: 20px; }
+        .cg-wide .cg-detail-flat { width: 100%; max-width: 860px; }
+        .cg-wide .cg-detail-flat img { width: 100%; aspect-ratio: auto; height: auto; }
+        .cg-ver-thumb.cg-ver-wide { width: 112px; }
+        .cg-ver-thumb.cg-ver-wide img { aspect-ratio: 10 / 7; object-fit: contain; }
+        .cg-close-btn { z-index: 5; }
+        @media (max-width: 600px) { .cg-grid.cg-spread-mode { grid-template-columns: 1fr; } }
         @media (max-width: 500px) { .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     </style>
 </head>
@@ -295,10 +231,10 @@
             <div class="nav-logo">
                 <img src="" data-img="logo" alt="Silence of Scribes" class="nav-logo-img">
             </div>
+            <a href="index.html" class="nav-home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Portfolio</a></li>
                 <li><a href="books.html" class="nav-link">Books</a></li>
-                <li><a href="covers.html" class="nav-link active">Covers</a></li>
+                <li><a href="covers.html" class="nav-link active">Portfolio</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
             <div class="hamburger" id="hamburger">
@@ -322,110 +258,6 @@
         </div>
     </section>
 
-    <!-- ① GET YOUR COVER -->
-    <section class="get-cover-section">
-        <div class="container">
-            <div class="get-cover-header scroll-reveal">
-                <h2 class="section-title">Get Your Cover Designed</h2>
-                <p class="get-cover-intro">A cover is your story's first impression — and readers decide within seconds whether to click or scroll away.</p>
-            </div>
-            <div class="gig-cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-
-                <!-- Hand-drawn — teal/trust -->
-                <div class="gig-card glass-card scroll-reveal" data-gig="handdrawn">
-                    <div class="gig-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="gig-svg">
-                            <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
-                        </svg>
-                    </div>
-                    <div class="gig-content">
-                        <span class="gig-tag">Hand-Drawn</span>
-                        <h3>Hand-Drawn Cover Art</h3>
-                        <p>These hand-drawn covers are crafted to give your story a strong identity — original, emotional, and impossible to ignore. Perfect for authors who want a memorable visual presence that readers can instantly connect with, without looking mass-produced or AI-generated.</p>
-                        <ul class="gig-features">
-                            <li>PSD source files &amp; full commercial licensing</li>
-                            <li>High-quality PNG &amp; JPEG + optimized web formats</li>
-                            <li>Platform-customized dimensions &amp; promotional mockups</li>
-                        </ul>
-                        <a href="https://www.fiverr.com/s/VYyW0Z5" target="_blank" class="btn btn-gig">Order on Fiverr →</a>
-                    </div>
-                </div>
-
-                <!-- Illustrated — orange -->
-                <div class="gig-card glass-card scroll-reveal" data-gig="illustrated">
-                    <div class="gig-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="gig-svg">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                        </svg>
-                    </div>
-                    <div class="gig-content">
-                        <span class="gig-tag">Illustrated</span>
-                        <h3>Illustrated Book Covers</h3>
-                        <p>Designed using detailed artwork and professional Photoshop composition, these covers are made for stories that need to stand out instantly. Every cover focuses on atmosphere, composition, readability, and emotional impact — helping your book feel polished and market-ready from the very first glance.</p>
-                        <ul class="gig-features">
-                            <li>PSD source files &amp; full commercial licensing</li>
-                            <li>High-quality PNG &amp; JPEG + optimized web formats</li>
-                            <li>Platform-customized dimensions &amp; promotional mockups</li>
-                        </ul>
-                        <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" class="btn btn-gig">Order on Fiverr →</a>
-                    </div>
-                </div>
-
-                <!-- Fantasy — deep red/dark -->
-                <div class="gig-card glass-card scroll-reveal" data-gig="fantasy">
-                    <div class="gig-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="gig-svg">
-                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                        </svg>
-                    </div>
-                    <div class="gig-content">
-                        <span class="gig-tag">Fantasy</span>
-                        <h3>Fantasy Styled Typography Covers</h3>
-                        <p>Created with advanced Photoshop typography and fantasy-focused design composition, these covers build instant intrigue and atmosphere. They focus heavily on typography, mood, magical atmosphere, and genre identity — ideal for dark fantasy, romance fantasy, mythology, and adventure stories.</p>
-                        <ul class="gig-features">
-                            <li>PSD source files &amp; full commercial licensing</li>
-                            <li>High-quality PNG &amp; JPEG + optimized web formats</li>
-                            <li>Platform-customized dimensions &amp; promotional mockups</li>
-                        </ul>
-                        <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" class="btn btn-gig">Order on Fiverr →</a>
-                    </div>
-                </div>
-
-                <!-- WebNovel — purple/premium -->
-                <div class="gig-card glass-card scroll-reveal" data-gig="webnovel">
-                    <div class="gig-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="gig-svg">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                            <line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/>
-                        </svg>
-                    </div>
-                    <div class="gig-content">
-                        <span class="gig-tag">WebNovel</span>
-                        <h3>WebNovel &amp; eBook Covers</h3>
-                        <p>Affordable, versatile, and proven effective for online fiction platforms where visibility and click-through rates matter most. Created using advanced creative tools including Adobe Photoshop, Midjourney, Ideogram, and other professional workflows — optimized for Webnovel and Royal Road.</p>
-                        <ul class="gig-features">
-                            <li>PSD source files &amp; full commercial licensing</li>
-                            <li>Discord banner, profile picture &amp; platform assets</li>
-                            <li>Patreon banner &amp; chapter update promotional materials</li>
-                        </ul>
-                        <a href="https://www.fiverr.com/s/akLWRGG" target="_blank" class="btn btn-gig">Order on Fiverr →</a>
-                    </div>
-                </div>
-
-            </div>
-            <div class="scroll-hint scroll-reveal">
-                <span>Scroll down to see my portfolio</span>
-                <div class="scroll-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
-                        <line x1="12" y1="5" x2="12" y2="19"/>
-                        <polyline points="19 12 12 19 5 12"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <div class="section-divider">
         <div class="divider-line"></div>
         <span class="divider-label">My Portfolio</span>
@@ -437,92 +269,13 @@
     ══════════════════════════════════════════ -->
     <div class="cover-tabs-bar" id="coverTabsBar">
         <div class="cover-tabs-inner" role="tablist">
-            <button class="ctab" data-tab="handdrawn" role="tab" aria-selected="false">
-                <span class="ctab-dot"></span>Hand-drawn
-            </button>
-            <button class="ctab ctab-active" data-tab="illustrated" role="tab" aria-selected="true">
-                <span class="ctab-dot"></span>Illustrated
-            </button>
             <button class="ctab" data-tab="fantasy" role="tab" aria-selected="false">
-                <span class="ctab-dot"></span>Fantasy
+                <span class="ctab-dot"></span>Typographic Covers
             </button>
-            <button class="ctab" data-tab="webnovel" role="tab" aria-selected="false">
-                <span class="ctab-dot"></span>WebNovel &amp; eBook
+            <button class="ctab ctab-active" data-tab="webnovel" role="tab" aria-selected="true">
+                <span class="ctab-dot"></span>Illustrations
             </button>
         </div>
-    </div>
-
-    <!-- ══ PANEL: HAND-DRAWN ══ -->
-    <div class="ctab-panel" data-panel="handdrawn" role="tabpanel">
-        <section class="covers-category-section">
-            <div class="container">
-                <div class="category-header scroll-reveal">
-                    <div class="category-title-row">
-                        <div class="category-icon-wrap" style="color:#20b2aa;background:rgba(32,178,170,0.1);border-color:rgba(32,178,170,0.3);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
-                                <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
-                            </svg>
-                        </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#20b2aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Hand-drawn Covers</h2>
-                    </div>
-                    <a href="https://www.fiverr.com/s/VYyW0Z5" target="_blank" class="btn btn-secondary btn-category-order" style="color:#20b2aa;border-color:#20b2aa;">Get One Like This →</a>
-                </div>
-
-                <div class="cg-detail" id="handdrawnDetail"></div>
-
-                <div class="cg-grid" id="handdrawnGrid">
-                    <div class="cg-card" data-cover="battleGearTournament1" onclick="cgSelect('handdrawn','battleGearTournament1',this)">
-                        <div class="cg-thumb"><img src="" data-img="battleGearTournament1" alt="Battle Gear Tournament"></div>
-                        <div class="cg-name">Battle Gear Tournament</div>
-                        <div class="cg-sub">Hand-drawn · Anime / Sci-fi</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- ══ PANEL: ILLUSTRATED ══ -->
-    <div class="ctab-panel ctab-panel-active" data-panel="illustrated" role="tabpanel">
-        <section class="covers-category-section">
-            <div class="container">
-                <div class="category-header scroll-reveal">
-                    <div class="category-title-row">
-                        <div class="category-icon-wrap" style="color:#ff6b35;background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                            </svg>
-                        </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Illustrated Covers</h2>
-                    </div>
-                    <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" class="btn btn-secondary btn-category-order" style="color:#ff6b35;border-color:#ff6b35;">Get One Like This →</a>
-                </div>
-
-                <div class="cg-detail" id="illustratedDetail"></div>
-
-                <div class="cg-grid" id="illustratedGrid">
-                    <div class="cg-card" data-cover="ashCityOps" onclick="cgSelect('illustrated','ashCityOps',this)">
-                        <div class="cg-thumb"><img src="" data-img="ashCityOps" alt="Ash City Ops"></div>
-                        <div class="cg-name">Ash City Ops</div>
-                        <div class="cg-sub">Illustrated</div>
-                    </div>
-                    <div class="cg-card" data-cover="callerBeasts" onclick="cgSelect('illustrated','callerBeasts',this)">
-                        <div class="cg-thumb"><img src="" data-img="callerBeasts" alt="Caller of the Beasts"></div>
-                        <div class="cg-name">Caller of the Beasts</div>
-                        <div class="cg-sub">Illustrated</div>
-                    </div>
-                    <div class="cg-card" data-cover="lastSun" onclick="cgSelect('illustrated','lastSun',this)">
-                        <div class="cg-thumb"><img src="" data-img="lastSun" alt="The Last Sun"></div>
-                        <div class="cg-name">The Last Sun</div>
-                        <div class="cg-sub">Illustrated</div>
-                    </div>
-                    <div class="cg-card" data-cover="nightwatcher" onclick="cgSelect('illustrated','nightwatcher',this)">
-                        <div class="cg-thumb"><img src="" data-img="nightwatcher" alt="The Nightwatcher"></div>
-                        <div class="cg-name">The Nightwatcher</div>
-                        <div class="cg-sub">Illustrated</div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </div>
 
     <!-- ══ PANEL: FANTASY ══ -->
@@ -536,7 +289,7 @@
                                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                             </svg>
                         </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Fantasy Styled Covers</h2>
+                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Typographic Covers</h2>
                     </div>
                     <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" class="btn btn-secondary btn-category-order" style="color:#f87171;border-color:#f87171;">Get One Like This →</a>
                 </div>
@@ -549,14 +302,14 @@
                             <img src="" data-img="firefliesOfDawn1" alt="Fireflies of Dawn">
                         </div>
                         <div class="cg-name">Fireflies of Dawn</div>
-                        <div class="cg-sub">Fantasy Cover</div>
+                        <div class="cg-sub">Typographic Cover</div>
                     </div>
                     <div class="cg-card cg-fantasy" data-cover="curseOfGoldenSoul1" onclick="cgSelect('fantasy','curseOfGoldenSoul1',this)">
                         <div class="cg-thumb">
                             <img src="" data-img="curseOfGoldenSoul1" alt="Curse of Golden Soul">
                         </div>
                         <div class="cg-name">Curse of Golden Soul</div>
-                        <div class="cg-sub">Fantasy Cover</div>
+                        <div class="cg-sub">Typographic Cover</div>
                     </div>
                     <div class="cg-card cg-fantasy" data-cover="queenShadows1" onclick="cgSelect('fantasy','queenShadows1',this)">
                         <div class="cg-thumb">
@@ -564,7 +317,7 @@
                                 onerror="this.src='https://placehold.co/300x450/0d0d1a/c9a84c?text=Queen+of%0ABroken+Shadows'">
                         </div>
                         <div class="cg-name">Queen of Broken Shadows</div>
-                        <div class="cg-sub">Fantasy Cover</div>
+                        <div class="cg-sub">Typographic Cover</div>
                     </div>
                     <div class="cg-card cg-fantasy" data-cover="poisonedIce1" onclick="cgSelect('fantasy','poisonedIce1',this)">
                         <div class="cg-thumb">
@@ -579,29 +332,8 @@
         </section>
     </div>
 
-    <!-- ══ PANEL: WEBNOVEL & EBOOK ══ -->
-    <div class="ctab-panel" data-panel="webnovel" role="tabpanel">
-        <!-- HOW I MAKE COVERS -->
-        <section class="covers-category-section" style="padding-bottom:0;">
-            <div class="container">
-                <div class="category-header scroll-reveal">
-                    <div class="category-title-row">
-                        <div class="category-icon-wrap" style="color:#a855f7;background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
-                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                            </svg>
-                        </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">How I Make WebNovel &amp; eBook Covers</h2>
-                    </div>
-                </div>
-                <div class="process-banner glass-card scroll-reveal" onclick="openLightbox(IMAGES.processbanner,'My Cover Design Process — Character Design → Environment &amp; Mood → Final Cover with Typography')">
-                    <img src="" data-img="processbanner" alt="Cover design process">
-                    <div class="process-banner-overlay"><span>🔍 Click to enlarge</span></div>
-                </div>
-                <p class="process-caption scroll-reveal">Every cover starts with the character, then the world they inhabit, then the perfect typography to bring it all together.</p>
-            </div>
-        </section>
-
+    <!-- ══ PANEL: ILLUSTRATIONS ══ -->
+    <div class="ctab-panel ctab-panel-active" data-panel="webnovel" role="tabpanel">
         <section class="covers-category-section">
             <div class="container">
                 <div class="category-header scroll-reveal">
@@ -612,65 +344,100 @@
                                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                             </svg>
                         </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">WebNovel &amp; eBook Covers</h2>
+                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Illustrations</h2>
                     </div>
                     <a href="https://www.fiverr.com/s/akLWRGG" target="_blank" class="btn btn-secondary btn-category-order" style="color:#a855f7;border-color:#a855f7;">Get One Like This →</a>
+                </div>
+
+                <div class="cg-filter" role="group" aria-label="Filter covers">
+                    <button type="button" class="cg-pill cg-pill-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="cg-pill" data-filter="spread" aria-pressed="false">Spine &amp; Back</button>
                 </div>
 
                 <div class="cg-detail" id="webnovelDetail"></div>
 
                 <div class="cg-grid" id="webnovelGrid">
                     <!-- existing covers -->
+                    <div class="cg-card" data-cover="battleGearTournament1" onclick="cgSelect('webnovel','battleGearTournament1',this)">
+                        <div class="cg-thumb"><img src="" data-img="battleGearTournament1" alt="Battle Gear Tournament"></div>
+                        <div class="cg-name">Battle Gear Tournament</div>
+                        <div class="cg-sub">Hand-drawn · Anime / Sci-fi</div>
+                    </div>
+                    <div class="cg-card" data-cover="carioncraft" data-spread="carioncraftSpread" onclick="cgSelect('webnovel','carioncraft',this)">
+                        <div class="cg-thumb"><img src="" data-img="carioncraft" alt="Carioncraft"></div>
+                        <div class="cg-name">Carioncraft</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="coldSteelMac" data-spread="coldSteelMacSpread" onclick="cgSelect('webnovel','coldSteelMac',this)">
+                        <div class="cg-thumb"><img src="" data-img="coldSteelMac" alt="Cold Steel Mac"></div>
+                        <div class="cg-name">Cold Steel Mac</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="firstDate" onclick="cgSelect('webnovel','firstDate',this)">
+                        <div class="cg-thumb"><img src="" data-img="firstDate" alt="First Date: Oblivion"></div>
+                        <div class="cg-name">First Date: Oblivion</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="pirateArchmage" data-spread="pirateArchmageSpread" onclick="cgSelect('webnovel','pirateArchmage',this)">
+                        <div class="cg-thumb"><img src="" data-img="pirateArchmage" alt="Pirate Archmage Pee Za Sauce"></div>
+                        <div class="cg-name">Pirate Archmage Pee Za Sauce</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="lapsedLease" data-spread="lapsedLeaseSpread" onclick="cgSelect('webnovel','lapsedLease',this)">
+                        <div class="cg-thumb"><img src="" data-img="lapsedLease" alt="Lapsed Lease"></div>
+                        <div class="cg-name">Lapsed Lease</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="soldierSystem" onclick="cgSelect('webnovel','soldierSystem',this)">
+                        <div class="cg-thumb"><img src="" data-img="soldierSystem" alt="Soldier System"></div>
+                        <div class="cg-name">Soldier System</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="talentless" data-spread="talentlessSpread" onclick="cgSelect('webnovel','talentless',this)">
+                        <div class="cg-thumb"><img src="" data-img="talentless" alt="Talentless Perspective"></div>
+                        <div class="cg-name">Talentless Perspective</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
                     <div class="cg-card" data-cover="godsBlessing1" onclick="cgSelect('webnovel','godsBlessing1',this)">
                         <div class="cg-thumb"><img src="" data-img="godsBlessing1" alt="God's Blessing"></div>
                         <div class="cg-name">God's Blessing</div>
-                        <div class="cg-sub">WebNovel · LitRPG</div>
+                        <div class="cg-sub">Illustration · LitRPG</div>
                     </div>
-                    <div class="cg-card" data-cover="endWorld1" onclick="cgSelect('webnovel','endWorld1',this)">
-                        <div class="cg-thumb"><img src="" data-img="endWorld1" alt="End World Tutorial"></div>
+                    <div class="cg-card" data-cover="endWorld2" onclick="cgSelect('webnovel','endWorld2',this)">
+                        <div class="cg-thumb"><img src="" data-img="endWorld2" alt="End World Tutorial"></div>
                         <div class="cg-name">End World Tutorial</div>
-                        <div class="cg-sub">WebNovel · LitRPG</div>
-                    </div>
-                    <div class="cg-card" data-cover="cultivatingSeclusion1" onclick="cgSelect('webnovel','cultivatingSeclusion1',this)">
-                        <div class="cg-thumb"><img src="" data-img="cultivatingSeclusion1" alt="Cultivating in Seclusion"></div>
-                        <div class="cg-name">Cultivating in Seclusion</div>
-                        <div class="cg-sub">WebNovel · Cultivation</div>
-                    </div>
-                    <div class="cg-card" data-cover="daoReincarnation1" onclick="cgSelect('webnovel','daoReincarnation1',this)">
-                        <div class="cg-thumb"><img src="" data-img="daoReincarnation1" alt="The Dao of Reincarnation"></div>
-                        <div class="cg-name">Dao of Reincarnation</div>
-                        <div class="cg-sub">WebNovel · Cultivation</div>
+                        <div class="cg-sub">Illustration · LitRPG</div>
                     </div>
                     <div class="cg-card" data-cover="vxv1" onclick="cgSelect('webnovel','vxv1',this)">
                         <div class="cg-thumb"><img src="" data-img="vxv1" alt="Villainess x Villain"></div>
                         <div class="cg-name">Villainess x Villain</div>
-                        <div class="cg-sub">WebNovel Cover</div>
+                        <div class="cg-sub">Illustration</div>
                     </div>
                     <div class="cg-card" data-cover="redVoid1" onclick="cgSelect('webnovel','redVoid1',this)">
                         <div class="cg-thumb"><img src="" data-img="redVoid1" alt="Red Void Ascension"></div>
                         <div class="cg-name">Red Void Ascension</div>
-                        <div class="cg-sub">WebNovel Cover</div>
+                        <div class="cg-sub">Illustration</div>
                     </div>
                     <!-- ── NEW covers ── -->
                     <div class="cg-card" data-cover="angelOfDarkness1" onclick="cgSelect('webnovel','angelOfDarkness1',this)">
                         <div class="cg-thumb"><img src="" data-img="angelOfDarkness1" alt="Angel of Darkness"></div>
                         <div class="cg-name">Angel of Darkness</div>
-                        <div class="cg-sub">WebNovel · Dark Fantasy</div>
+                        <div class="cg-sub">Illustration · Dark Fantasy</div>
                     </div>
                     <div class="cg-card" data-cover="levelUpSleep1" onclick="cgSelect('webnovel','levelUpSleep1',this)">
                         <div class="cg-thumb"><img src="" data-img="levelUpSleep1" alt="Level Up While I Sleep"></div>
                         <div class="cg-name">Level Up While I Sleep</div>
-                        <div class="cg-sub">WebNovel · LitRPG</div>
+                        <div class="cg-sub">Illustration · LitRPG</div>
                     </div>
                     <div class="cg-card" data-cover="limitBreaker1" onclick="cgSelect('webnovel','limitBreaker1',this)">
                         <div class="cg-thumb"><img src="" data-img="limitBreaker1" alt="Limit Breaker"></div>
                         <div class="cg-name">Limit Breaker</div>
-                        <div class="cg-sub">WebNovel · Action</div>
+                        <div class="cg-sub">Illustration · Action</div>
                     </div>
                     <div class="cg-card" data-cover="demonicStreamer2" onclick="cgSelect('webnovel','demonicStreamer2',this)">
                         <div class="cg-thumb"><img src="" data-img="demonicStreamer2" alt="Demonic Streamer System"></div>
                         <div class="cg-name">Demonic Streamer System</div>
-                        <div class="cg-sub">WebNovel · System</div>
+                        <div class="cg-sub">Illustration · System</div>
                     </div>
                 </div>
             </div>
@@ -721,52 +488,73 @@
             // Hand-drawn
             battleGearTournament1: {
                 tag: 'Hand-Drawn Cover', title: 'Battle Gear Tournament',
-                desc: 'A fully hand-drawn anime-style cover for a sci-fi action story set on Royal Road. The MC — a sword master with blonde hair and white-red armour — wields a complex blue-and-red blade against a neon-lit futuristic cityscape. Created without AI or advanced compositing tools. All usage rights belong to the author/buyer upon delivery.',
+                desc: "A futuristic cyberpunk-themed book cover created for a client's action series. The cover features the story's main character — a late-teen sword master with sharp blond hair and striking red eyes, dressed in a white and red color palette that contrasts boldly against the dark, neon-lit cyberpunk backdrop.\n\nThe character is posed with confidence and optimism, wielding a sleek futuristic sword that reflects the high-tech world of the story. The overall visual direction blends classic fantasy swordsmanship with a futuristic aesthetic — dynamic, vibrant, and built to grab attention on any shelf or screen.\n\nThe design intent was to capture the protagonist's spirit: young, fearless, and ready for battle.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 fiverr: 'https://www.fiverr.com/s/VYyW0Z5',
-                versions: [{ key: 'battleGearTournament1', label: 'Cover' }],
-                portfolioNotice: 'Client commission — ownership rights held by the buyer.'
+                versions: [{ key: 'battleGearTournament1', label: 'Cover' }]
             },
-            // Illustrated
-            lastSun: {
-                tag: 'Illustrated Cover', title: 'The Last Sun',
-                desc: 'A lone rider beneath a setting sun, the ghostly silhouette of a winged face looming over the horizon — epic, cinematic, unforgettable.',
-                fiverr: 'https://www.fiverr.com/s/xX3mvoD',
-                versions: [{ key: 'lastSun', label: 'Version 1' }]
+            carioncraft: {
+                tag: 'Illustration', title: "Carioncraft",
+                desc: "A dark fantasy book cover created for a client's web novel. The scene centers on a vulture-headed god seated before a towering stone throne split by a glowing red crack, with a long-haired woman in a dark coat standing at his side and a plague-doctor-masked raven figure with a cane watching from the other. A smaller vulture perches on the throne arm.\n\nThe palette stays deliberately dark, with cold grey light falling from above and red used only where the story's power lives: the cracked throne, the god's feathered collar and the title. The custom gothic lettering, with its thorned flourishes and red glow, was designed to match the mood of the artwork.\n\nThe design intent was to introduce the cast and the world in a single image, ominous, regal and impossible to scroll past. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'carioncraft', label: 'Front' }, { key: 'carioncraftSpread', label: 'Spine & Back', wide: true }]
             },
-            nightwatcher: {
-                tag: 'Illustrated Cover', title: 'The Nightwatcher',
-                desc: 'A cloaked guardian stands before a towering teal-lit structure — mysterious, atmospheric, and hauntingly beautiful.',
-                fiverr: 'https://www.fiverr.com/s/xX3mvoD',
-                versions: [{ key: 'nightwatcher', label: 'Version 1' }]
+            coldSteelMac: {
+                tag: 'Illustration', title: "Cold Steel Mac",
+                desc: "A steampunk LitRPG book cover created for a client's web novel. A towering brass clockwork golem, complete with a glowing red eye, cracked dials, a heavy axe and a winged-skull shield, looms over the hero: a white-haired, grey-bearded veteran in a rolled-sleeve shirt, blades drawn and ready to fight.\n\nPurple storm clouds and lightning fill the sky above a volcanic wasteland glowing with ember light, so the warm brass and the cold purple background push against each other. The custom metallic title in gold and orange, with its subtitle \"Defy the Gods\", was built to stay readable even as a small thumbnail.\n\nThe design intent was to show the story's central clash, an ordinary man against something far bigger, and make it feel like the opening of an adventure. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'coldSteelMac', label: 'Front' }, { key: 'coldSteelMacSpread', label: 'Spine & Back', wide: true }]
             },
-            ashCityOps: {
-                tag: 'Illustrated Cover', title: 'Ash City Ops',
-                desc: 'A lone gunman walks through burning ruins beneath a colossal shadow — explosive orange and purple tones for a post-apocalyptic world on fire.',
-                fiverr: 'https://www.fiverr.com/s/xX3mvoD',
-                versions: [{ key: 'ashCityOps', label: 'Version 1' }]
+            firstDate: {
+                tag: 'Illustration', title: "First Date: Oblivion",
+                desc: "A fantasy adventure book cover created for a client's web novel. The cover features the story's main character: a broad-shouldered, grinning young man with tousled dark hair and warm red-brown eyes, dressed in a navy work shirt, leather suspenders and a loaded tool belt, with a glowing crystal pickaxe resting on his shoulder.\n\nBehind him, a cave opens onto a bright forest, framed by glowing blue crystals and amber light. The warm tones of the character pop against the cool cave, and the crackling blue energy running along the pickaxe ties the whole composition together. The bold gold-orange title and author name sit clear of the artwork.\n\nThe design intent was to capture a lead who is confident, cheerful and ready for whatever the dungeon throws at him, in a cover that feels friendly and adventurous at first glance. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'firstDate', label: 'Front' }]
             },
-            callerBeasts: {
-                tag: 'Illustrated Cover', title: 'Caller of the Beasts',
-                desc: 'A summoner faces a colossal dragon against a blazing red sky — fireballs, ember-filled air, and raw epic fantasy energy.',
-                fiverr: 'https://www.fiverr.com/s/xX3mvoD',
-                versions: [{ key: 'callerBeasts', label: 'Version 1' }]
+            pirateArchmage: {
+                tag: 'Illustration', title: "Pirate Archmage Pee Za Sauce",
+                desc: "Princess Par Parmesan only wants to escape and live with her elf girlfriend. But her plans take an unexpected turn when she encounters a retired Pirate Archmage looking for a new crew.\n\nThings get even stranger when she discovers that the Archmage has a literal tomato for a head. Soon, Par finds herself caught up in an interstellar adventure filled with bizarre characters, strange cultures, pizza-related chaos, and dangerous enemies.\n\nWith her powerful elf girlfriend Sylphie by her side, the journey becomes a wonderfully chaotic quest for the legendary God Pizza.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/201940/quest-for-the-god-pizza-pizza-yuri-opmcs-comedy',
+                review: { author: "E.N. Sayne", text: "A wonderful artist that listed to all of my ideas and took them into account. They even suggested ways to improve it that made the overall piece far better. A very quick turnaround time and attention to detail! I would definitely recommend working with them!" },
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'pirateArchmage', label: 'Front' }, { key: 'pirateArchmageSpread', label: 'Spine & Back', wide: true }]
             },
-            // Fantasy
-            // Fantasy
+            lapsedLease: {
+                tag: 'Illustration', title: "Lapsed Lease",
+                desc: "A lone knife-wielder faces a many-faced horror with a glowing heart.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'lapsedLease', label: 'Front' }, { key: 'lapsedLeaseSpread', label: 'Spine & Back', wide: true }]
+            },
+            soldierSystem: {
+                tag: 'Illustration', title: "Soldier System",
+                desc: "Ray believes his life has amounted to nothing. But after dying while trying to save another life, he awakens on Gaia in the body of an imprisoned teenage orphan, destined to become a ward of the military.\n\nHumanity has survived for generations behind fortified walls, locked in an endless war against monstrous Beasts. Its greatest weapon is the System, an imperial technology that transforms ordinary humans into mana-wielding Soldiers.\n\nWhile most Soldiers specialize in a single Element, Attribute, and squad role, Ray has a different ambition. As Recruit 001, he intends to master every Element the System offers and become a seven-Element generalist unlike anything the Empire has ever seen.\n\nHaving already lost one life, he intends to make this one count.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/188421/soldier-system-a-jrpg-progression-fantasy',
+                review: { author: "Donoholit", text: "The order was handled professionally and promptly. The artist nailed exactly what I was looking for and I couldn't be happier! This was my first commission, so I was nervous and Prince made it effortless and delivered a product I'm satisfied with. Highly recommend for anyone working on a serialized fiction!" },
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'soldierSystem', label: 'Front' }]
+            },
+            talentless: {
+                tag: 'Illustration', title: "Talentless Perspective",
+                desc: "Indigo Rudimenta lives in a world where supernatural Talents determine a person's worth. Those born without one are branded as soulless, left to struggle in a society that measures everyone by their abilities.\n\nHaving spent his life trying to find his place in a world that has already decided his value, Indigo is forced to confront its cruelty when tragedy brings him face-to-face with the darker side of its supposedly heroic society.\n\nAs heroes, criminals, and forces beyond his understanding become entangled in his life, he finds himself drawn into conflicts that challenge everything he believes.\n\nIn a world obsessed with extraordinary abilities, Indigo must discover what truly makes someone worthy of being called a hero.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/196271/talentless-perspective',
+                review: { author: "Bobby1z", text: "Prince really went above and beyond with this. even without any reference or good explanation for the design it still came out looking amazing along with the media kit all for a affordable price?! would highly recommend." },
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'talentless', label: 'Front' }, { key: 'talentlessSpread', label: 'Spine & Back', wide: true }]
+            },
+            // Typographic
             firefliesOfDawn1: {
-                tag: 'Fantasy Cover', title: 'Fireflies of Dawn',
+                tag: 'Typographic Cover', title: 'Fireflies of Dawn',
                 desc: 'A smouldering dark butterfly rests at the heart of a ghostly clock face, wings edged in ember light — cherry blossoms and glowing fireflies scatter across a cracked marble backdrop. Timeless, atmospheric, and achingly romantic. Built for stories where love and loss are measured not in years, but in the spaces between heartbeats.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'firefliesOfDawn1', label: 'Version 1' }]
             },
             curseOfGoldenSoul1: {
-                tag: 'Fantasy Cover', title: 'Curse of Golden Soul',
+                tag: 'Typographic Cover', title: 'Curse of Golden Soul',
                 desc: 'An ornate golden ring floats at the centre of a fractured stone world — amber gemstone blazing, a gilded rose decaying at its side, fallen leaves drifting like forgotten promises. Dark and opulent, built on the tension between beauty and ruin. The perfect cover for a story where power always comes at a price.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'curseOfGoldenSoul1', label: 'Volume I' }]
             },
             queenShadows1: {
-                tag: 'Fantasy Cover', title: 'Queen of Broken Shadows',
+                tag: 'Typographic Cover', title: 'Queen of Broken Shadows',
                 desc: 'A jewelled crown draped in moonlit smoke, blue butterflies scattered across a deep midnight backdrop — dark romance, regal and mysterious.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'queenShadows1', label: 'Version 1', placeholder: 'https://placehold.co/300x450/0d0d1a/c9a84c?text=V1' }]
@@ -779,87 +567,76 @@
             },
             // WebNovel — existing
             redVoid1: {
-                tag: 'WebNovel Cover', title: 'Red Void Ascension',
+                tag: 'Illustration', title: 'Red Void Ascension',
                 desc: 'A silver-haired warrior stepping through a blood-red void, demons of crimson chaos swirling around her.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'redVoid1', label: 'Version 1' }, { key: 'redVoid2', label: 'Version 2' }]
+                versions: [{ key: 'redVoid1', label: 'Version 1' }]
             },
             vxv1: {
-                tag: 'WebNovel Cover', title: 'Villainess x Villain',
-                desc: '"They are obsessed with each other." Three cover versions — from thorned rose elegance to glowing dark magic.',
+                tag: 'Illustration', title: 'Villainess x Villain',
+                desc: '"They are obsessed with each other."',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'vxv1', label: 'Version 1' }, { key: 'vxv2', label: 'Version 2' }, { key: 'vxv3', label: 'Version 3' }]
+                versions: [{ key: 'vxv1', label: 'Version 1' }]
             },
-            endWorld1: {
-                tag: 'WebNovel Cover · LitRPG', title: 'End World Tutorial',
-                desc: 'A level-1 adventurer stands against an apocalyptic beast — quest pop-ups, HP/MP bars, and raw chaos. Three colour palettes.',
+            endWorld2: {
+                tag: 'Illustration · LitRPG', title: 'End World Tutorial',
+                desc: 'A level-1 adventurer stands against an apocalyptic beast — quest pop-ups, HP/MP bars, and raw chaos.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'endWorld1', label: 'Version 1' }, { key: 'endWorld2', label: 'Version 2' }, { key: 'endWorld3', label: 'Version 3' }]
-            },
-            daoReincarnation1: {
-                tag: 'WebNovel Cover · Cultivation', title: 'The Dao of Reincarnation',
-                desc: 'A lone cultivator strides through swirling ink and past lives — black-and-white Chinese ink painting with gold title treatment.',
-                fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'daoReincarnation1', label: 'Version 1' }, { key: 'daoReincarnation2', label: 'Version 2' }, { key: 'daoReincarnation3', label: 'Version 3' }]
-            },
-            cultivatingSeclusion1: {
-                tag: 'WebNovel Cover · Cultivation', title: "I've Been Cultivating in Seclusion",
-                desc: 'A serene cultivator meditates atop a mountain cliff, cherry blossoms drifting, two chickens keeping vigil.',
-                fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'cultivatingSeclusion1', label: 'Version 1' }]
+                versions: [{ key: 'endWorld2', label: 'Version 1' }]
             },
             godsBlessing1: {
-                tag: 'WebNovel Cover · LitRPG', title: "God's Blessing: Every Stream Donation I Get 10X Stats",
+                tag: 'Illustration · LitRPG', title: "God's Blessing: Every Stream Donation I Get 10X Stats",
                 desc: 'A charismatic streamer wields godlike power — stream UI overlays, SP donations from Agni and Anubis, level-ups all firing at once.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'godsBlessing1', label: 'Version 1' }, { key: 'godsBlessing2', label: 'Version 2' }, { key: 'godsBlessing3', label: 'Version 3' }]
+                versions: [{ key: 'godsBlessing1', label: 'Version 1' }]
             },
             // WebNovel — NEW
             angelOfDarkness1: {
-                tag: 'WebNovel Cover · Dark Fantasy', title: 'Angel of Darkness',
+                tag: 'Illustration · Dark Fantasy', title: 'Angel of Darkness',
                 desc: 'A fallen angel warrior cloaked in obsidian armour stands before a blood-red moon — wings of shadow unfurled, sword in hand, ember fragments filling the air. Dark, epic, and unmistakably powerful.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'angelOfDarkness1', label: 'Version 1' }]
             },
             levelUpSleep1: {
-                tag: 'WebNovel Cover · LitRPG', title: 'Level Up While I Sleep',
-                desc: 'A white-haired protagonist in pyjamas radiates explosive dual fire-and-lightning energy — the ultimate power fantasy wrapped in the most unexpected outfit. Three versions explore different art styles and energy palettes.',
+                tag: 'Illustration · LitRPG', title: 'Level Up While I Sleep',
+                desc: 'A white-haired protagonist in pyjamas radiates explosive dual fire-and-lightning energy — the ultimate power fantasy wrapped in the most unexpected outfit.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'levelUpSleep1', label: 'Version 1' }, { key: 'levelUpSleep2', label: 'Version 2' }, { key: 'levelUpSleep3', label: 'Version 3' }]
+                versions: [{ key: 'levelUpSleep1', label: 'Version 1' }]
             },
             limitBreaker1: {
-                tag: 'WebNovel Cover · Action', title: 'Limit Breaker: Reborn as a Hunter',
+                tag: 'Illustration · Action', title: 'Limit Breaker: Reborn as a Hunter',
                 desc: 'A white-haired hunter kneels on a skull-strewn battlefield, gripping an ice-blue sword that crackles with frozen power — red jacket, black gloves, stormy crimson sky. Raw, intense, and unforgettable.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'limitBreaker1', label: 'Version 1' }]
             },
             demonicStreamer2: {
-                tag: 'WebNovel Cover · System', title: 'Demonic Streamer System',
-                desc: 'A duality portrait — half human, half demon — crimson tendrils and glowing veins consuming a face that straddles two worlds. Two versions explore soft-close atmospheric vs bold fire-lit epic compositions.',
+                tag: 'Illustration · System', title: 'Demonic Streamer System',
+                desc: 'A duality portrait — half human, half demon — crimson tendrils and glowing veins consuming a face that straddles two worlds.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
-                versions: [{ key: 'demonicStreamer2', label: 'Version 1' }, { key: 'demonicStreamer1', label: 'Version 2' }]
+                versions: [{ key: 'demonicStreamer2', label: 'Version 1' }]
             },
         };
 
         // ── State ─────────────────────────────────────────────────
-        const cgActive = { handdrawn: null, illustrated: null, fantasy: null, webnovel: null };
+        const cgActive = { fantasy: null, webnovel: null };
 
         // ── Render detail panel ───────────────────────────────────
         function cgRenderDetail(panelId, coverKey) {
             const c = COVERS[coverKey];
             const detailEl = document.getElementById(panelId + 'Detail');
-            const firstVer = c.versions[0];
+            const spreadMode = document.getElementById(panelId + 'Grid').classList.contains('cg-spread-mode');
+            const firstVer = (spreadMode && c.versions.find(v => v.wide)) || c.versions[0];
             const firstSrc = (window.IMAGES && IMAGES[firstVer.key]) || firstVer.placeholder || '';
             const firstErr = firstVer.placeholder ? `onerror="this.src='${firstVer.placeholder}'"` : '';
             const isFantasy = panelId === 'fantasy';
 
             const thumbsHtml = c.versions.length > 1 ? `
-                <div class="cg-versions-label">Choose a version</div>
+                <div class="cg-versions-label">Choose a view</div>
                 <div class="cg-versions" id="${panelId}Versions">
-                    ${c.versions.map((v, i) => {
+                    ${c.versions.map(v => {
                         const src = (window.IMAGES && IMAGES[v.key]) || v.placeholder || '';
                         const err = v.placeholder ? `onerror="this.src='${v.placeholder}'"` : '';
-                        return `<div class="cg-ver-thumb${i === 0 ? ' cg-ver-active' : ''}" onclick="cgSwitchVer('${panelId}','${coverKey}',this,'${v.key}')">
+                        return `<div class="cg-ver-thumb${v === firstVer ? ' cg-ver-active' : ''}${v.wide ? ' cg-ver-wide' : ''}" onclick="cgSwitchVer('${panelId}','${coverKey}',this,'${v.key}')">
                             <img src="${src}" ${err} alt="${v.label}">
                             <span>${v.label}</span>
                         </div>`;
@@ -871,9 +648,9 @@
                 : '';
 
             detailEl.innerHTML = `
-                <div class="cg-detail-inner">
+                <div class="cg-detail-inner${firstVer.wide ? ' cg-wide' : ''}">
                     <div class="cg-detail-left">
-                        <div class="${isFantasy ? 'cg-detail-book' : 'cg-detail-flat'}" onclick="openLightbox(document.getElementById('${panelId}MainImg').src,'${c.title}')">
+                        <div class="${isFantasy ? 'cg-detail-book' : 'cg-detail-flat'}" onclick="openLightbox(document.getElementById('${panelId}MainImg').src,document.getElementById('${panelId}MainImg').alt)">
                             <img src="${firstSrc}" ${firstErr} id="${panelId}MainImg" alt="${c.title}">
                         </div>
                         <div class="cg-detail-zoom">Click to enlarge</div>
@@ -883,11 +660,13 @@
                         <span class="cg-detail-tag">${c.tag}</span>
                         <div class="cg-detail-title">${c.title}</div>
                         <div class="cg-detail-desc">${c.desc}</div>
+                        ${c.review ? `<figure class="cg-review"><div class="cg-stars" role="img" aria-label="Rated 5 out of 5">★★★★★ <span>5/5</span></div><blockquote>${c.review.text}</blockquote><figcaption>— ${c.review.author}, author</figcaption></figure>` : ''}
                         ${noticeHtml}
                         ${thumbsHtml}
                         <div class="cg-detail-actions">
+                            ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener" class="btn btn-secondary">Read on Royal Road →</a>` : ''}
                             <a href="${c.fiverr}" target="_blank" class="btn btn-primary">Get One Like This →</a>
-                            <button class="btn btn-secondary" onclick="openLightbox(document.getElementById('${panelId}MainImg').src,'${c.title}')">Enlarge</button>
+                            <button class="btn btn-secondary" onclick="openLightbox(document.getElementById('${panelId}MainImg').src,document.getElementById('${panelId}MainImg').alt)">Enlarge</button>
                         </div>
                     </div>
                 </div>`;
@@ -910,6 +689,7 @@
             const ver = c.versions.find(v => v.key === imgKey);
             const src = (window.IMAGES && IMAGES[imgKey]) || ver?.placeholder || '';
             const mainImg = document.getElementById(panelId + 'MainImg');
+            mainImg.closest('.cg-detail-inner').classList.toggle('cg-wide', !!ver?.wide);
             mainImg.style.opacity = '0';
             mainImg.style.transition = 'opacity 0.2s ease';
             setTimeout(() => { mainImg.src = src; mainImg.style.opacity = '1'; }, 200);
@@ -933,6 +713,23 @@
             detailEl.innerHTML = '';
             document.getElementById(panelId + 'Grid').querySelectorAll('.cg-card').forEach(c => c.classList.remove('cg-active'));
         }
+
+        // ── Spine & back filter ───────────────────────────────────
+        document.querySelectorAll('.cg-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const spread = pill.dataset.filter === 'spread';
+                cgClose('webnovel');
+                document.querySelectorAll('.cg-pill').forEach(p => {
+                    p.classList.toggle('cg-pill-active', p === pill);
+                    p.setAttribute('aria-pressed', p === pill);
+                });
+                const grid = document.getElementById('webnovelGrid');
+                grid.classList.toggle('cg-spread-mode', spread);
+                grid.querySelectorAll('.cg-card[data-spread]').forEach(card => {
+                    card.querySelector('img').src = IMAGES[spread ? card.dataset.spread : card.dataset.cover];
+                });
+            });
+        });
 
         // ── Parallax tilt ─────────────────────────────────────────
         function attachParallax(grid) {
@@ -975,6 +772,9 @@
                 });
                 panel.querySelectorAll('.cg-grid').forEach(attachParallax);
                 if (window.applyImages) window.applyImages();
+                document.querySelectorAll('.cg-spread-mode .cg-card[data-spread]').forEach(card => {
+                    card.querySelector('img').src = IMAGES[card.dataset.spread];
+                });
             });
         });
 
