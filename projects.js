@@ -6,8 +6,7 @@
 //  Link format for covers:  'covers.html#tab~coverKey'
 //  e.g. 'covers.html#webnovel~demonicStreamer2'
 //       'covers.html#fantasy~firefliesOfDawn1'
-//       'covers.html#handdrawn~battleGearTournament1'
-//       'covers.html#illustrated~lastSun'
+//       'covers.html#webnovel~battleGearTournament1'
 //  Link format for books:   'books.html'
 // ============================================================
 
@@ -20,12 +19,12 @@ window.PROJECTS = [
         tag:      'Cover Design — Hand-Drawn',
         title:    'Battle Gear Tournament',
         desc:     'Fully hand-drawn anime sci-fi cover — sword master MC, neon-lit futuristic cityscape, zero AI tools.',
-        link:     'covers.html#handdrawn~battleGearTournament1',
+        link:     'covers.html#webnovel~battleGearTournament1',
         linkText: 'View Cover →',
     },
     {
         imgKey:   'firefliesOfDawn1',
-        tag:      'Cover Design — Fantasy',
+        tag:      'Cover Design — Typographic',
         title:    'Fireflies of Dawn',
         desc:     'Ember-lit butterfly, ghostly clock face, cherry blossoms — timeless and achingly romantic.',
         link:     'covers.html#fantasy~firefliesOfDawn1',
@@ -33,7 +32,7 @@ window.PROJECTS = [
     },
     {
         imgKey:   'curseOfGoldenSoul1',
-        tag:      'Cover Design — Fantasy',
+        tag:      'Cover Design — Typographic',
         title:    'Curse of Golden Soul',
         desc:     'Gilded ring, decaying rose, fractured stone — beauty and ruin in perfect tension.',
         link:     'covers.html#fantasy~curseOfGoldenSoul1',
@@ -51,7 +50,7 @@ window.PROJECTS = [
         imgKey:   'demonicStreamer2',
         tag:      'Cover Design — System',
         title:    'Demonic Streamer System',
-        desc:     'Half human, half demon — a duality portrait split between two worlds and two versions.',
+        desc:     'Half human, half demon — a duality portrait split between two worlds.',
         link:     'covers.html#webnovel~demonicStreamer2',
         linkText: 'View Cover →',
     },
@@ -67,7 +66,7 @@ window.PROJECTS = [
         imgKey:   'levelUpSleep1',
         tag:      'Cover Design — LitRPG',
         title:    'Level Up While I Sleep',
-        desc:     'Pyjama-wearing protagonist radiating explosive dual fire-and-lightning power — three versions.',
+        desc:     'Pyjama-wearing protagonist radiating explosive dual fire-and-lightning power.',
         link:     'covers.html#webnovel~levelUpSleep1',
         linkText: 'View Cover →',
     },
