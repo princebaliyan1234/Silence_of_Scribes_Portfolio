@@ -23,7 +23,7 @@
         ══════════════════════════════════════════ */
         .cover-tabs-bar {
             position: sticky;
-            top: 72px;
+            top: var(--nav-h, 60px);
             z-index: 200;
             background: rgba(10,10,10,0.92);
             backdrop-filter: blur(14px);
@@ -150,7 +150,7 @@
         }
         .cg-fantasy:hover .cg-thumb { transform: perspective(600px) rotateY(-1deg) translateY(-5px); box-shadow: -8px 8px 22px rgba(0,0,0,0.6); }
         .cg-fantasy:hover { transform: none; }
-        .cg-detail { display: none; margin-top: 1.5rem; margin-bottom: 0.5rem; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); overflow: hidden; animation: cgDetailIn 0.32s ease forwards; }
+        .cg-detail { display: none; margin-top: 1.5rem; margin-bottom: 0.5rem; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); overflow: hidden;  }
         .cg-detail.cg-detail-open { display: block; }
         @keyframes cgDetailIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .cg-detail-inner { display: grid; grid-template-columns: 200px 1fr; }
@@ -205,6 +205,12 @@
         .cg-stars { color: #fbbf24; letter-spacing: 2px; }
         .cg-stars span { color: rgba(255,255,255,0.6); letter-spacing: 0; margin-left: 6px; font-size: 12px; }
         .cg-detail-actions { flex-wrap: wrap; }
+        /* Cover opens in its own place in the grid */
+        .cg-grid { position: relative; }
+        .cg-grid > .cg-detail { grid-column: 1 / -1; margin: 0; min-width: 0; }
+        .cg-card.cg-opened { display: none; }
+        .cg-collapse { display: flex; margin: 0 auto 12px; width: 44px; height: 28px; align-items: center; justify-content: center; border-radius: 20px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .cg-collapse:hover { background: #7c3aed; color: #fff; }
         /* Spine & back filter and spread views */
         .cg-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; }
         .cg-pill { font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 9px 20px; border-radius: 30px; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.16); transition: background 0.2s, color 0.2s, border-color 0.2s; }
@@ -226,22 +232,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="" data-img="logo" alt="Silence of Scribes" class="nav-logo-img">
-            </div>
-            <a href="index.html" class="nav-home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="books.html" class="nav-link">Books</a></li>
-                <li><a href="covers.html" class="nav-link active">Portfolio</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-    </nav>
+    <script src="./nav.js"></script>
 
     <div class="animated-bg">
         <div class="star"></div><div class="star"></div><div class="star"></div>
@@ -358,11 +349,6 @@
 
                 <div class="cg-grid" id="webnovelGrid">
                     <!-- existing covers -->
-                    <div class="cg-card" data-cover="battleGearTournament1" onclick="cgSelect('webnovel','battleGearTournament1',this)">
-                        <div class="cg-thumb"><img src="" data-img="battleGearTournament1" alt="Battle Gear Tournament"></div>
-                        <div class="cg-name">Battle Gear Tournament</div>
-                        <div class="cg-sub">Hand-drawn · Anime / Sci-fi</div>
-                    </div>
                     <div class="cg-card" data-cover="carioncraft" data-spread="carioncraftSpread" onclick="cgSelect('webnovel','carioncraft',this)">
                         <div class="cg-thumb"><img src="" data-img="carioncraft" alt="Carioncraft"></div>
                         <div class="cg-name">Carioncraft</div>
@@ -397,6 +383,11 @@
                         <div class="cg-thumb"><img src="" data-img="talentless" alt="Talentless Perspective"></div>
                         <div class="cg-name">Talentless Perspective</div>
                         <div class="cg-sub">Illustration</div>
+                    </div>
+                    <div class="cg-card" data-cover="battleGearTournament1" onclick="cgSelect('webnovel','battleGearTournament1',this)">
+                        <div class="cg-thumb"><img src="" data-img="battleGearTournament1" alt="Battle Gear Tournament"></div>
+                        <div class="cg-name">Battle Gear Tournament</div>
+                        <div class="cg-sub">Hand-drawn · Anime / Sci-fi</div>
                     </div>
                     <div class="cg-card" data-cover="godsBlessing1" onclick="cgSelect('webnovel','godsBlessing1',this)">
                         <div class="cg-thumb"><img src="" data-img="godsBlessing1" alt="God's Blessing"></div>
@@ -489,24 +480,31 @@
             battleGearTournament1: {
                 tag: 'Hand-Drawn Cover', title: 'Battle Gear Tournament',
                 desc: "A futuristic cyberpunk-themed book cover created for a client's action series. The cover features the story's main character — a late-teen sword master with sharp blond hair and striking red eyes, dressed in a white and red color palette that contrasts boldly against the dark, neon-lit cyberpunk backdrop.\n\nThe character is posed with confidence and optimism, wielding a sleek futuristic sword that reflects the high-tech world of the story. The overall visual direction blends classic fantasy swordsmanship with a futuristic aesthetic — dynamic, vibrant, and built to grab attention on any shelf or screen.\n\nThe design intent was to capture the protagonist's spirit: young, fearless, and ready for battle.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/166419/battle-gear-tournament',
+                review: { author: "ayti28", text: "Great working with this artist. They asked a few questions to understand the brand nailed it despite me not giving much information. The work feels professional but also creative. I am pleased with the outcome. The creator was also willing to go above and beyond to ensure it would be a comprehensive result." },
                 fiverr: 'https://www.fiverr.com/s/VYyW0Z5',
                 versions: [{ key: 'battleGearTournament1', label: 'Cover' }]
             },
             carioncraft: {
                 tag: 'Illustration', title: "Carioncraft",
                 desc: "A dark fantasy book cover created for a client's web novel. The scene centers on a vulture-headed god seated before a towering stone throne split by a glowing red crack, with a long-haired woman in a dark coat standing at his side and a plague-doctor-masked raven figure with a cane watching from the other. A smaller vulture perches on the throne arm.\n\nThe palette stays deliberately dark, with cold grey light falling from above and red used only where the story's power lives: the cracked throne, the god's feathered collar and the title. The custom gothic lettering, with its thorned flourishes and red glow, was designed to match the mood of the artwork.\n\nThe design intent was to introduce the cast and the world in a single image, ominous, regal and impossible to scroll past. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                review: { author: "NadyerFell", text: "I had a great experience working with this artist. Communication was always clear and respectful, and he was very patient with all the details and adjustments I requested throughout the project. He was also open to feedback and took the time to understand the visual direction I wanted for my book cover. I really appreciate his dedication, professionalism, and willingness to work through the revisions. The final cover came together with the dark fantasy and horror atmosphere I was aiming for. Thank you for your hard work and patience throughout the project. I’m very happy to have worked with you and would definitely recommend his services to other authors looking for a custom book cover!" },
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'carioncraft', label: 'Front' }, { key: 'carioncraftSpread', label: 'Spine & Back', wide: true }]
             },
             coldSteelMac: {
                 tag: 'Illustration', title: "Cold Steel Mac",
                 desc: "A steampunk LitRPG book cover created for a client's web novel. A towering brass clockwork golem, complete with a glowing red eye, cracked dials, a heavy axe and a winged-skull shield, looms over the hero: a white-haired, grey-bearded veteran in a rolled-sleeve shirt, blades drawn and ready to fight.\n\nPurple storm clouds and lightning fill the sky above a volcanic wasteland glowing with ember light, so the warm brass and the cold purple background push against each other. The custom metallic title in gold and orange, with its subtitle \"Defy the Gods\", was built to stay readable even as a small thumbnail.\n\nThe design intent was to show the story's central clash, an ordinary man against something far bigger, and make it feel like the opening of an adventure. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/189931/cold-steel-mac-defy-the-gods',
+                review: { author: "Alistair MacAoigh", text: "Delivered both the needed ebook and paperback files with an excellent eye for quality. This is definitely going to be one of my favorite covers and was worth the wait. Communication was straightforward and I was able to provide my input at several key points." },
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'coldSteelMac', label: 'Front' }, { key: 'coldSteelMacSpread', label: 'Spine & Back', wide: true }]
             },
             firstDate: {
                 tag: 'Illustration', title: "First Date: Oblivion",
                 desc: "A fantasy adventure book cover created for a client's web novel. The cover features the story's main character: a broad-shouldered, grinning young man with tousled dark hair and warm red-brown eyes, dressed in a navy work shirt, leather suspenders and a loaded tool belt, with a glowing crystal pickaxe resting on his shoulder.\n\nBehind him, a cave opens onto a bright forest, framed by glowing blue crystals and amber light. The warm tones of the character pop against the cool cave, and the crackling blue energy running along the pickaxe ties the whole composition together. The bold gold-orange title and author name sit clear of the artwork.\n\nThe design intent was to capture a lead who is confident, cheerful and ready for whatever the dungeon throws at him, in a cover that feels friendly and adventurous at first glance. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/158065/first-date-oblivion-litrpg-comedy-isekai',
+                review: { author: "Bryce Garrison", text: "I'm an author, not an artist, so I didn't quite know what I wanted except that it should invoke optimism, a sense of adventure, and of course look good. I gave a ton of detail with my order, and the artist transformed my random thoughts into something I’d wanted all along but could never quite describe. I don't think I could have done a better job even if I had a magic wand. This was a collaborative effort. He listened to my vision but incorporated his expertise to create a kind of blend of the two. We're from separate time zones, but that didn't really slow communication as much as I'd expected. He was very polite. Our one main issue was that the original draft came out too dark, but we problem-solved and came up with a great solution. If you need multiple small revisions, I'd say to plan for a week- or two-longer delivery date so that the artist doesn't have to rush. I am extremely happy with the entire process and the end result." },
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'firstDate', label: 'Front' }]
             },
@@ -521,6 +519,8 @@
             lapsedLease: {
                 tag: 'Illustration', title: "Lapsed Lease",
                 desc: "A lone knife-wielder faces a many-faced horror with a glowing heart.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                link: 'https://www.royalroad.com/fiction/185521/the-lapsed-lease-a-cosmic-foreclosure-litrpg',
+                review: { author: "RJ Verret", text: "Prince is great! He really take the time to understand what you are asking for and goes above and beyond to deliver a product that makes you stand out. He was patient, listened, and did an excellent job with revisions until I was 100% satisfied." },
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'lapsedLease', label: 'Front' }, { key: 'lapsedLeaseSpread', label: 'Spine & Back', wide: true }]
             },
@@ -620,8 +620,89 @@
         // ── State ─────────────────────────────────────────────────
         const cgActive = { fantasy: null, webnovel: null };
 
+        // ── Motion helpers ────────────────────────────────────────
+        const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ms = t => reduceMotion ? 0 : t;
+        const cgToken = {};   // newest request per panel wins
+
+        // Load an image before showing it, so the layout never jumps
+        function preload(src) {
+            const img = new Image();
+            img.src = src;
+            return Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+        }
+        const animateHeight = (el, from, to) =>
+            el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: ms(450), easing: EASE });
+        const fadeIn = el =>
+            el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: ms(400), easing: EASE });
+
+        // Keep the --nav-h value in step with the real bar, so the tabs sit flush under it
+        function setNavHeight() {
+            document.documentElement.style.setProperty('--nav-h', document.getElementById('navbar').offsetHeight + 'px');
+        }
+        setNavHeight();
+        window.addEventListener('resize', setNavHeight);
+        document.getElementById('navbar').addEventListener('transitionend', setNavHeight);
+
+        // ── Opening a cover in its own place ──────────────────────
+        const cardsOf = grid => [...grid.querySelectorAll('.cg-card')];
+        const shown = el => el.offsetParent !== null;
+
+        // Run a layout change, then glide the covers from their old spots to the new ones
+        function cgReflow(grid, change) {
+            const before = new Map(cardsOf(grid).filter(shown).map(c => [c, [c.offsetLeft, c.offsetTop]]));
+            grid.style.minHeight = grid.offsetHeight + 'px';   // stops the page jumping mid-change
+            change();
+            grid.style.minHeight = '';
+            cardsOf(grid).filter(shown).forEach(card => {
+                const old = before.get(card);
+                card.animate(old
+                    ? [{ transform: `translate(${old[0] - card.offsetLeft}px, ${old[1] - card.offsetTop}px)` }, { transform: 'none' }]
+                    : [{ opacity: 0, transform: 'scale(0.92)' }, { opacity: 1, transform: 'none' }],
+                    { duration: ms(450), easing: EASE });
+            });
+        }
+
+        // Put the panel where the open cover's row starts; the other covers make room
+        function cgPlace(panelId) {
+            const grid = document.getElementById(panelId + 'Grid');
+            const detailEl = document.getElementById(panelId + 'Detail');
+            cgUnplace(panelId);
+            const card = grid.querySelector(`.cg-card[data-cover="${cgActive[panelId]}"]`);
+            const first = cardsOf(grid).filter(shown).find(c => c.offsetTop === card.offsetTop);
+            grid.insertBefore(detailEl, first);
+            card.classList.add('cg-opened');
+            detailEl.classList.add('cg-detail-open');
+        }
+        function cgUnplace(panelId) {
+            document.getElementById(panelId + 'Detail').classList.remove('cg-detail-open');
+            cardsOf(document.getElementById(panelId + 'Grid')).forEach(c => c.classList.remove('cg-opened'));
+        }
+        // Close at once, with no animation
+        function cgReset(panelId) {
+            cgActive[panelId] = null;
+            cgToken[panelId] = (cgToken[panelId] || 0) + 1;
+            const detailEl = document.getElementById(panelId + 'Detail');
+            detailEl.getAnimations().forEach(a => a.cancel());
+            cgUnplace(panelId);
+            cardsOf(document.getElementById(panelId + 'Grid')).forEach(c => c.classList.remove('cg-active'));
+            detailEl.innerHTML = '';
+        }
+        // The rows change with the screen width, so move an open panel to match
+        function cgReposition() {
+            Object.keys(cgActive).forEach(id => {
+                const grid = document.getElementById(id + 'Grid');
+                if (cgActive[id] && grid && shown(grid) && document.getElementById(id + 'Detail').innerHTML) cgPlace(id);
+            });
+        }
+        let lastWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; cgReposition(); }
+        });
+
         // ── Render detail panel ───────────────────────────────────
-        function cgRenderDetail(panelId, coverKey) {
+        async function cgRenderDetail(panelId, coverKey) {
             const c = COVERS[coverKey];
             const detailEl = document.getElementById(panelId + 'Detail');
             const spreadMode = document.getElementById(panelId + 'Grid').classList.contains('cg-spread-mode');
@@ -629,6 +710,14 @@
             const firstSrc = (window.IMAGES && IMAGES[firstVer.key]) || firstVer.placeholder || '';
             const firstErr = firstVer.placeholder ? `onerror="this.src='${firstVer.placeholder}'"` : '';
             const isFantasy = panelId === 'fantasy';
+
+            const token = cgToken[panelId] = (cgToken[panelId] || 0) + 1;
+            await preload(firstSrc);
+            if (token !== cgToken[panelId]) return;
+            const grid = document.getElementById(panelId + 'Grid');
+            const card = grid.querySelector(`.cg-card[data-cover="${coverKey}"]`);
+            const origin = card.querySelector('.cg-thumb').getBoundingClientRect();
+            detailEl.getAnimations().forEach(a => a.cancel());
 
             const thumbsHtml = c.versions.length > 1 ? `
                 <div class="cg-versions-label">Choose a view</div>
@@ -669,32 +758,50 @@
                             <button class="btn btn-secondary" onclick="openLightbox(document.getElementById('${panelId}MainImg').src,document.getElementById('${panelId}MainImg').alt)">Enlarge</button>
                         </div>
                     </div>
-                </div>`;
+                </div>
+                <button type="button" class="cg-collapse" onclick="cgClose('${panelId}')" aria-label="Close cover" title="Close">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+                </button>`;
 
-            detailEl.classList.add('cg-detail-open');
+            cgReflow(grid, () => cgPlace(panelId));
+            // Warm up the other views so switching to them is instant
+            c.versions.forEach(v => IMAGES[v.key] && preload(IMAGES[v.key]));
 
-            // ── FIX: scroll detail panel into center of viewport ──
-            requestAnimationFrame(() => {
-                const rect = detailEl.getBoundingClientRect();
-                const detailHeight = rect.height;
-                const viewportHeight = window.innerHeight;
-                // Aim to center the panel vertically in the viewport
-                const targetScrollTop = window.scrollY + rect.top - (viewportHeight / 2) + (detailHeight / 2);
-                window.scrollTo({ top: Math.max(0, targetScrollTop), behavior: 'smooth' });
-            });
+            // Grow the panel out of the cover that was clicked
+            const box = detailEl.getBoundingClientRect();
+            const px = n => Math.max(0, n) + 'px';
+            detailEl.animate([
+                { clipPath: `inset(${px(origin.top - box.top)} ${px(box.right - origin.right)} ${px(box.bottom - origin.bottom)} ${px(origin.left - box.left)} round 6px)`, opacity: 0.4 },
+                { clipPath: 'inset(0px 0px 0px 0px round 14px)', opacity: 1 }
+            ], { duration: ms(450), easing: EASE });
+            fadeIn(detailEl.firstElementChild);
+
+            // Bring the top of the panel just under the bar and tabs
+            const offset = document.getElementById('navbar').offsetHeight + document.getElementById('coverTabsBar').offsetHeight + 12;
+            window.scrollTo({ top: window.scrollY + detailEl.getBoundingClientRect().top - offset, behavior: reduceMotion ? 'auto' : 'smooth' });
         }
 
-        function cgSwitchVer(panelId, coverKey, thumbEl, imgKey) {
+        async function cgSwitchVer(panelId, coverKey, thumbEl, imgKey) {
             const c = COVERS[coverKey];
             const ver = c.versions.find(v => v.key === imgKey);
             const src = (window.IMAGES && IMAGES[imgKey]) || ver?.placeholder || '';
+            const detailEl = document.getElementById(panelId + 'Detail');
             const mainImg = document.getElementById(panelId + 'MainImg');
-            mainImg.closest('.cg-detail-inner').classList.toggle('cg-wide', !!ver?.wide);
-            mainImg.style.opacity = '0';
-            mainImg.style.transition = 'opacity 0.2s ease';
-            setTimeout(() => { mainImg.src = src; mainImg.style.opacity = '1'; }, 200);
             thumbEl.closest('.cg-versions').querySelectorAll('.cg-ver-thumb').forEach(t => t.classList.remove('cg-ver-active'));
             thumbEl.classList.add('cg-ver-active');
+
+            const token = cgToken[panelId] = (cgToken[panelId] || 0) + 1;
+            const out = mainImg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), fill: 'forwards' });
+            await Promise.all([out.finished, preload(src)]).catch(() => {});
+            if (token !== cgToken[panelId]) return;
+
+            const fromHeight = detailEl.offsetHeight;
+            mainImg.src = src;
+            await mainImg.decode().catch(() => {});
+            mainImg.closest('.cg-detail-inner').classList.toggle('cg-wide', !!ver?.wide);
+            animateHeight(detailEl, fromHeight, detailEl.offsetHeight);
+            out.cancel();
+            mainImg.animate([{ opacity: 0, transform: 'scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: ms(400), easing: EASE });
         }
 
         function cgSelect(panelId, coverKey, cardEl) {
@@ -707,33 +814,62 @@
         }
 
         function cgClose(panelId) {
-            cgActive[panelId] = null;
+            const key = cgActive[panelId];
             const detailEl = document.getElementById(panelId + 'Detail');
-            detailEl.classList.remove('cg-detail-open');
-            detailEl.innerHTML = '';
-            document.getElementById(panelId + 'Grid').querySelectorAll('.cg-card').forEach(c => c.classList.remove('cg-active'));
+            if (!detailEl.classList.contains('cg-detail-open')) { cgReset(panelId); return; }
+            cgActive[panelId] = null;
+            const token = cgToken[panelId] = (cgToken[panelId] || 0) + 1;
+            const grid = document.getElementById(panelId + 'Grid');
+
+            detailEl.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.96)' }],
+                { duration: ms(220), easing: 'ease', fill: 'forwards' }).finished.then(anim => {
+                if (token !== cgToken[panelId]) return;
+                cgReflow(grid, () => cgReset(panelId));
+                anim.cancel();
+                // keep the cover you just closed on screen
+                const card = grid.querySelector(`.cg-card[data-cover="${key}"]`);
+                const top = grid.getBoundingClientRect().top + card.offsetTop - grid.offsetTop;
+                const bar = document.getElementById('navbar').offsetHeight + document.getElementById('coverTabsBar').offsetHeight;
+                if (top < bar || top > window.innerHeight - 160) {
+                    window.scrollTo({ top: window.scrollY + top - bar - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+                }
+            }).catch(() => {});
         }
 
         // ── Spine & back filter ───────────────────────────────────
         document.querySelectorAll('.cg-pill').forEach(pill => {
-            pill.addEventListener('click', () => {
+            pill.addEventListener('click', async () => {
+                if (pill.classList.contains('cg-pill-active')) return;
                 const spread = pill.dataset.filter === 'spread';
-                cgClose('webnovel');
                 document.querySelectorAll('.cg-pill').forEach(p => {
                     p.classList.toggle('cg-pill-active', p === pill);
                     p.setAttribute('aria-pressed', p === pill);
                 });
                 const grid = document.getElementById('webnovelGrid');
+                const out = grid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), fill: 'forwards' });
+                await out.finished.catch(() => {});
+                if (spread) await Promise.all([...grid.querySelectorAll('.cg-card[data-spread]')].map(card => preload(IMAGES[card.dataset.spread])));
+                // another pill may have been clicked meanwhile
+                if (!pill.classList.contains('cg-pill-active')) return;
+                cgReset('webnovel');
                 grid.classList.toggle('cg-spread-mode', spread);
                 grid.querySelectorAll('.cg-card[data-spread]').forEach(card => {
                     card.querySelector('img').src = IMAGES[spread ? card.dataset.spread : card.dataset.cover];
                 });
+                grid.getAnimations().forEach(a => a.cancel());
+                fadeIn(grid);
             });
         });
 
         // ── Parallax tilt ─────────────────────────────────────────
         function attachParallax(grid) {
+            if (grid.dataset.tilt) return;
+            grid.dataset.tilt = 'on';
             grid.addEventListener('mousemove', e => {
+                if (e.target.closest('.cg-detail')) {
+                    grid.querySelectorAll('.cg-card').forEach(card => { card.style.transform = ''; });
+                    return;
+                }
                 grid.querySelectorAll('.cg-card').forEach(card => {
                     const rect = card.getBoundingClientRect();
                     const dx = (e.clientX - rect.left - rect.width/2) / rect.width;
@@ -772,6 +908,7 @@
                 });
                 panel.querySelectorAll('.cg-grid').forEach(attachParallax);
                 if (window.applyImages) window.applyImages();
+                cgReposition();
                 document.querySelectorAll('.cg-spread-mode .cg-card[data-spread]').forEach(card => {
                     card.querySelector('img').src = IMAGES[card.dataset.spread];
                 });
