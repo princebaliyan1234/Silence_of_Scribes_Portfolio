@@ -2108,3 +2108,816 @@ body {
 body.loading {
     overflow: hidden;
 }
+
+/* ============================================================
+   NEW HOME STRUCTURE — added at the END of style.css
+   All classes start with "home-" so nothing else on the site changes.
+   ============================================================ */
+
+/* ---- nav Order button ---- */
+.nav-cta {
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 107, 53, 0.4);
+}
+
+/* ---- shared section pieces ---- */
+.home-section {
+    padding: 6rem 0;
+}
+.home-section-alt {
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+.home-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3rem;
+}
+.home-label {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+}
+.home-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+}
+.home-intro {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+.home-note {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+.home-cta-row {
+    margin-top: 3rem;
+    text-align: center;
+}
+.home-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+.home-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---- slow horizontal marquee (used by platforms, reviews, covers) ----
+   Each marquee holds identical copies of its content. The track slides
+   left by exactly one copy (--shift), then loops, so it never jumps.
+   --dur = time for one full loop. Bigger number = slower. */
+.home-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.home-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: home-marquee var(--dur, 60s) linear infinite;
+    will-change: transform;
+}
+.home-marquee:hover .home-marquee-track {
+    animation-play-state: paused;
+}
+.home-marquee-set {
+    display: flex;
+    align-items: stretch;
+    flex: none;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+}
+@keyframes home-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(var(--shift, -33.3333%)); }
+}
+
+/* ---- 1. hero ---- */
+.home-hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 7rem;
+}
+.home-hero-inner {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+.home-hero-text {
+    max-width: 780px;
+    margin: 0 auto;
+}
+.home-hero-title {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+}
+.home-hero-sub {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+}
+.home-hero-text .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* rating row, sits above the title */
+.home-proof {
+    margin-bottom: 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+}
+.home-proof-covers {
+    display: flex;
+}
+.home-proof-covers img {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--dark-bg);
+    margin-left: -12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.home-proof-covers img:first-child {
+    margin-left: 0;
+}
+.home-proof-covers img:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 8px 16px rgba(255, 107, 53, 0.35);
+    z-index: 2;
+}
+.home-proof-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+.home-proof-text span {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* "Made for" strip at the bottom of the first screen */
+.home-platforms {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.3rem 5rem;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.02);
+}
+.home-platforms-label {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.home-platforms .home-marquee {
+    flex: 1;
+    min-width: 0;
+}
+.home-platforms .home-marquee-set {
+    gap: 3rem;
+    padding-right: 3rem;
+}
+.home-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    white-space: nowrap;
+}
+.home-platform svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---- 2. reviews (glass tiles drifting sideways) ---- */
+.home-reviews {
+    position: relative;
+    overflow: hidden;
+}
+.home-reviews::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 55%, rgba(255, 107, 53, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 45%, rgba(255, 154, 86, 0.16), transparent 42%);
+    pointer-events: none;
+}
+.home-reviews > * {
+    position: relative;
+}
+.home-glass {
+    flex: none;
+    width: 380px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 1.6rem;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin: 0;
+}
+.home-stars {
+    color: #fbbf24;
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+}
+.home-glass blockquote {
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+.home-glass figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+.home-glass figcaption span {
+    color: var(--text-secondary);
+}
+
+/* leftover plain quote tiles (reviews section further down the page) */
+.home-quote {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+}
+.home-quote blockquote {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+.home-quote figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+.home-quote figcaption span {
+    color: var(--text-secondary);
+}
+
+/* ---- bouncing down arrow (end of the reviews topic) ---- */
+.home-arrow-row {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+.home-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.home-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: home-arrow-bounce 1.6s ease-in-out infinite;
+}
+.home-arrow:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+@keyframes home-arrow-bounce {
+    0%, 100% { transform: translateY(-3px); }
+    50%      { transform: translateY(5px); }
+}
+
+/* ---- 3. covers (one row, drifting sideways) ---- */
+.home-covers-marquee .home-marquee-set {
+    align-items: flex-start;
+}
+.home-covers-marquee {
+    --gap: 1.5rem;
+    --n: 4;                                   /* covers visible at once */
+    --vw: min(calc(100vw - 10rem), 1040px);   /* width of the window */
+    width: var(--vw);
+    margin: 0 auto;
+}
+/* Glides one cover at a time and rests on exactly 4 covers between moves.
+   6 steps = one full set; the track then loops without a jump. */
+.home-covers-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-top: 12px;
+}
+.home-covers-marquee .home-marquee-track {
+    animation: home-covers-step 30s ease-in-out infinite;
+}
+@keyframes home-covers-step {
+    0%, 12.5%        { transform: translateX(0); }
+    16.6667%, 29.1667% { transform: translateX(-5.5556%); }
+    33.3333%, 45.8333% { transform: translateX(-11.1111%); }
+    50%, 62.5%       { transform: translateX(-16.6667%); }
+    66.6667%, 79.1667% { transform: translateX(-22.2222%); }
+    83.3333%, 95.8333% { transform: translateX(-27.7778%); }
+    100%             { transform: translateX(-33.3333%); }
+}
+.home-cover {
+    flex: none;
+    width: calc((var(--vw) - (var(--n) - 1) * var(--gap)) / var(--n));
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+.home-cover img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.home-cover:hover img {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(255, 107, 53, 0.25);
+}
+.home-cover-meta {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.8rem;
+}
+.home-cover-meta em {
+    font-style: normal;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ---- 4. deliverables (picture-free cards, each with its own glow) ----
+   Layout repeats 2 cards, then 1 wide card. Every glow is built from the
+   site's orange (--primary-color / --secondary-color) and fades to the
+   dark card colour, but each one has its own shape and corner. */
+.home-deliver-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+.home-deliver {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 260px;
+    padding: 3rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+}
+.home-deliver.is-wide {
+    grid-column: 1 / -1;
+}
+.home-deliver::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.home-deliver h3 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+.home-deliver p {
+    max-width: 460px;
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+.home-deliver p + p {
+    margin-top: 0.7rem;
+}
+.home-deliver.is-wide p {
+    max-width: 560px;
+}
+.home-deliver.is-soon h3,
+.home-deliver.is-soon p {
+    opacity: 0.8;
+}
+
+/* d1: soft ember glow melting out of the top-left corner */
+.d1::before {
+    background: radial-gradient(ellipse 65% 75% at 0% 0%,
+        rgba(255, 107, 53, 0.6) 0%, rgba(150, 52, 20, 0.28) 38%, transparent 72%);
+}
+/* d2: tall amber sweep down the top-right edge */
+.d2::before {
+    background: radial-gradient(ellipse 38% 95% at 100% 0%,
+        rgba(255, 154, 86, 0.55) 0%, rgba(122, 42, 16, 0.3) 45%, transparent 78%);
+}
+/* d3 (wide): glow in the bottom-left corner plus a faint amber spot top-right */
+.d3::before {
+    background:
+        radial-gradient(ellipse 34% 120% at 0% 100%, rgba(255, 107, 53, 0.55) 0%, transparent 72%),
+        radial-gradient(ellipse 22% 70% at 100% 0%, rgba(255, 154, 86, 0.28) 0%, transparent 75%);
+}
+/* d4: wide low glow rising from the bottom-right corner */
+.d4::before {
+    background: radial-gradient(ellipse 85% 50% at 100% 100%,
+        rgba(255, 154, 86, 0.5) 0%, rgba(150, 52, 20, 0.25) 42%, transparent 75%);
+}
+/* d5: straight vertical band of light along the left edge */
+.d5::before {
+    background: linear-gradient(95deg,
+        rgba(255, 107, 53, 0.5) 0%, rgba(122, 42, 16, 0.22) 16%, transparent 38%);
+}
+/* d6 (wide): fan of light spreading from the bottom-left corner (conic shape) */
+.d6::before {
+    background: conic-gradient(from 0deg at 0% 100%,
+        rgba(255, 107, 53, 0.55) 0deg, rgba(255, 154, 86, 0.24) 32deg, transparent 75deg);
+}
+
+.home-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.home-ps {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.28em;
+    margin: 0 0.1em;
+}
+
+/* ---- what we do and others don't ----
+   Both columns share the same 8 rows (heading + 7 points), so every point
+   on the left lines up with its partner on the right. */
+.home-compare {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto repeat(7, auto);
+    column-gap: 1.25rem;
+}
+.home-compare-col {
+    grid-row: 1 / span 8;
+    display: grid;
+    grid-template-rows: subgrid;
+    padding: 1.8rem 1.8rem 0.6rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+}
+.home-compare-col.is-ours {
+    border-color: rgba(255, 107, 53, 0.45);
+    background:
+        radial-gradient(ellipse 70% 50% at 0% 0%, rgba(255, 107, 53, 0.18), transparent 70%),
+        var(--glass-bg);
+}
+.home-compare-col h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding-bottom: 1rem;
+}
+.home-compare-col ul {
+    display: contents;
+    list-style: none;
+}
+.home-compare-col li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.95rem 0 0.95rem 2rem;
+    border-top: 1px solid var(--glass-border);
+    line-height: 1.45;
+}
+.home-compare-col li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+.home-compare-col.is-ours li::before {
+    content: '\2713';
+    color: var(--primary-color);
+}
+.home-compare-col.is-others li {
+    color: var(--text-secondary);
+}
+.home-compare-col.is-others li::before {
+    content: '\2715';
+    color: #8a8a8a;
+}
+
+/* ---- process ---- */
+.home-step {
+    padding: 1.8rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+.home-step-num {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.6rem;
+}
+.home-step h3 {
+    margin-bottom: 0.5rem;
+}
+.home-step p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ---- 6. meet the artist ---- */
+.home-artist-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    margin: 0 auto 2.2rem;
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.home-artist-pill span {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.home-artist-pill i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+}
+.home-artist-pill strong {
+    font-weight: 600;
+}
+
+/* tall card: text on the left, photo on the right fading into the text side */
+.home-artist {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
+    min-height: 640px;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    background: #0b0b0b;
+}
+.home-artist-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.5rem 0 3.5rem 3.5rem;
+}
+.home-artist-text p {
+    max-width: 540px;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+.home-artist-text .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.home-artist-photo {
+    position: relative;
+    margin-left: -10%;
+}
+.home-artist-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+}
+
+/* quote, signature and Fiverr rating under the card */
+.home-artist-sign {
+    max-width: 760px;
+    margin: 3.5rem auto 0;
+    text-align: center;
+}
+.home-sign-quote {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.7;
+    font-style: italic;
+}
+.home-sign {
+    display: block;
+    width: min(320px, 70%);
+    height: auto;
+    margin: 1.8rem auto 1.3rem;
+}
+.home-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+.home-rating-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+.home-rating-stars {
+    color: #fff;
+    letter-spacing: 4px;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+.home-rating-meta p {
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+.home-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(29, 191, 115, 0.55);
+    background: rgba(29, 191, 115, 0.12);
+    color: #1dbf73;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.home-level svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+/* ---- FAQ ---- */
+.home-faq-wrap {
+    max-width: 760px;
+}
+.home-faq details {
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.1rem 0;
+}
+.home-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.home-faq summary::-webkit-details-marker {
+    display: none;
+}
+.home-faq summary::after {
+    content: '+';
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+.home-faq details[open] summary::after {
+    content: '\2212';
+}
+.home-faq details p {
+    margin-top: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ---- closing CTA ---- */
+.home-closing {
+    text-align: center;
+}
+.home-closing .home-intro {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+    .home-section { padding: 4rem 0; }
+    .home-grid-3 { grid-template-columns: 1fr; }
+    .home-artist { grid-template-columns: 1fr; min-height: 0; }
+    .home-artist-photo { order: -1; margin-left: 0; height: 460px; }
+    .home-artist-photo img {
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    }
+    .home-artist-text { padding: 1.2rem 1.6rem 2.4rem; }
+    .home-hero .container,
+    .home-section .container { padding: 0 1.5rem; }
+    .home-platforms { padding: 1.1rem 1.5rem; gap: 1rem; }
+    .home-glass { width: 300px; }
+    .home-covers-marquee { --n: 2; --vw: calc(100vw - 3rem); }
+    .home-deliver-grid { grid-template-columns: 1fr; }
+    .home-deliver.is-wide { grid-column: auto; }
+    .home-deliver { min-height: 0; padding: 2.4rem 1.6rem; }
+    .home-compare { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.25rem; }
+    .home-compare-col { grid-row: auto; grid-template-rows: none; display: block; }
+    .home-compare-col ul { display: block; }
+}
+@media (max-width: 520px) {
+    .home-proof { flex-direction: column; }
+    .home-proof-text { align-items: center; }
+}
+
+/* ---- respect people who turn motion off ---- */
+@media (prefers-reduced-motion: reduce) {
+    .home-marquee-track { animation: none; }
+    .home-arrow svg { animation: none; }
+    .home-covers-marquee .home-marquee-track { animation: none; }
+    .home-marquee { overflow-x: auto; }
+    .home-marquee-set[aria-hidden="true"] { display: none; }
+}
+
+.nav-logo { display: flex; }
+@media (max-width: 600px) { .nav-container { padding: 0 1rem; } }
+
+/* ===== SMOOTH LIGHTBOX ===== */
+.lightbox { display: flex; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.lightbox.active { visibility: visible; opacity: 1; transition: opacity 0.3s ease; }
+.lightbox-content { transform: scale(0.94); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.lightbox.active .lightbox-content { transform: none; }
+@media (prefers-reduced-motion: reduce) { .lightbox, .lightbox.active, .lightbox-content { transition: none; } }
+
+/* Review cards keep their own height, so one long review does not stretch the rest */
+.home-grid-3 > .home-quote { align-self: start; }

@@ -35,24 +35,7 @@
         <div class="loader-tagline">crafting worlds, one word at a time</div>
     </div>
 
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <img src="" data-img="logo" alt="Silence of Scribes" class="nav-logo-img">
-            </div>
-            <a href="index.html" class="nav-home active" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="books.html" class="nav-link">Books</a></li>
-                <li><a href="covers.html" class="nav-link">Portfolio</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
+    <script src="./nav.js"></script>
 
     <div class="animated-bg">
         <div class="star"></div><div class="star"></div><div class="star"></div>
@@ -61,64 +44,228 @@
         <div class="star"></div>
     </div>
 
-    <section class="hero" id="hero">
-        <div class="hero-content container">
-            <div class="hero-text">
-                <h1 class="hero-title fade-in">
-                    Hi <span class="wave-hand">👋</span>, I'm <span class="brand-name">Silence of Scribes</span>
-                    <span class="rotating-star">✨</span>
-                </h1>
-                <p class="hero-subtitle fade-in-delay-1">Author & Book Cover Designer</p>
-                <p class="hero-description fade-in-delay-2">
-                    Crafting stories that captivate minds and designs that capture hearts.
-                    I bring imagination to life through words and visual artistry.
-                </p>
+    <!-- ============================================================
+         NEW HOME STRUCTURE (Conversion-style order)
+         Topic 1 hero · 2 reviews · 3 covers · 4 deliverables · 5 what we do and others don't
+         6 meet the artist · 7 FAQ · 8 closing CTA
+         ============================================================ -->
+
+    <!-- TOPIC 1: HERO -->
+    <section class="home-hero" id="hero">
+        <div class="container home-hero-inner">
+            <div class="home-hero-text">
+                <div class="home-proof fade-in">
+                    <div class="home-proof-covers">
+                        <img data-img="talentless" alt="Talentless Perspective cover">
+                        <img data-img="coldSteelMac" alt="Cold Steel Mac cover">
+                        <img data-img="lapsedLease" alt="The Lapsed Lease cover">
+                        <img data-img="soldierSystem" alt="Soldier System cover">
+                    </div>
+                    <p class="home-proof-text"><strong>5.0 &#9733; on Fiverr</strong><span>You're in good hands</span></p>
+                </div>
+                <h1 class="home-hero-title fade-in-delay-1">Illustrated covers for web novel and light novel authors.</h1>
+                <p class="home-hero-sub fade-in-delay-2">Characters, background and title, drawn for your story.</p>
                 <div class="hero-buttons fade-in-delay-3">
-                    <a href="books.html" class="btn btn-primary">View My Books</a>
-                    <a href="covers.html" class="btn btn-secondary">Browse Covers</a>
+                    <a href="contact.html" class="btn btn-primary">Order a cover</a>
+                    <a href="covers.html" class="btn btn-secondary">See covers</a>
                 </div>
             </div>
-            <div class="hero-image-container">
-                <div class="profile-glow"></div>
-                <div class="profile-image-wrapper">
-                    <img src="" data-img="authorAvatar" alt="Silence of Scribes" class="profile-image parallax-image">
-                    <div class="floating-pointer pointer-1">Author</div>
-                    <div class="floating-pointer pointer-2">Cover Designer</div>
-                    <div class="floating-pointer pointer-3">Storyteller</div>
-                    <div class="floating-pointer pointer-4">Creative Mind</div>
+        </div>
+        <div class="home-platforms">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ico-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol><symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></symbol><symbol id="ico-quill" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 4-13 11l-2 5 5-2c7-1 11-6 10-14z"/><path d="M9 15l7-7"/></symbol><symbol id="ico-tapas" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9h8M12 9v7"/></symbol></defs></svg>
+            <span class="home-platforms-label">Made for</span>
+            <div class="home-marquee home-marquee-platforms" style="--dur:36s;--shift:-25%"><div class="home-marquee-track"><div class="home-marquee-set"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div></div></div>
+        </div>
+    </section>
+
+    <!-- TOPIC 2: REVIEWS (real reviews from covers.html, drifting sideways) -->
+    <section class="home-section home-reviews" id="reviews">
+        <div class="container">
+            <div class="home-head scroll-reveal">
+                <span class="home-label">What authors say</span>
+                <h2 class="home-title">Hear it from the authors.</h2>
+                <p class="home-intro">Every cover here was made for a real web novel.</p>
+            </div>
+        </div>
+        <div class="home-marquee home-marquee-reviews" style="--dur:110s;--shift:-33.3333%"><div class="home-marquee-track"><div class="home-marquee-set"><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Prince really went above and beyond with this. even without any reference or good explanation for the design it still came out looking amazing along with the media kit all for a affordable price?! would highly recommend.</blockquote><figcaption><strong>Bobby1z</strong><span>Talentless Perspective</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>The order was handled professionally and promptly. The artist nailed exactly what I was looking for and I couldn't be happier! This was my first commission, so I was nervous and Prince made it effortless and delivered a product I'm satisfied with. Highly recommend for anyone working on a serialized fiction!</blockquote><figcaption><strong>Donoholit</strong><span>Soldier System</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>A wonderful artist that listed to all of my ideas and took them into account. They even suggested ways to improve it that made the overall piece far better. A very quick turnaround time and attention to detail! I would definitely recommend working with them!</blockquote><figcaption><strong>E.N. Sayne</strong><span>Pirate Archmage Pee Za Sauce</span></figcaption></figure></div><div class="home-marquee-set" aria-hidden="true"><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Prince really went above and beyond with this. even without any reference or good explanation for the design it still came out looking amazing along with the media kit all for a affordable price?! would highly recommend.</blockquote><figcaption><strong>Bobby1z</strong><span>Talentless Perspective</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>The order was handled professionally and promptly. The artist nailed exactly what I was looking for and I couldn't be happier! This was my first commission, so I was nervous and Prince made it effortless and delivered a product I'm satisfied with. Highly recommend for anyone working on a serialized fiction!</blockquote><figcaption><strong>Donoholit</strong><span>Soldier System</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>A wonderful artist that listed to all of my ideas and took them into account. They even suggested ways to improve it that made the overall piece far better. A very quick turnaround time and attention to detail! I would definitely recommend working with them!</blockquote><figcaption><strong>E.N. Sayne</strong><span>Pirate Archmage Pee Za Sauce</span></figcaption></figure></div><div class="home-marquee-set" aria-hidden="true"><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Prince really went above and beyond with this. even without any reference or good explanation for the design it still came out looking amazing along with the media kit all for a affordable price?! would highly recommend.</blockquote><figcaption><strong>Bobby1z</strong><span>Talentless Perspective</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>The order was handled professionally and promptly. The artist nailed exactly what I was looking for and I couldn't be happier! This was my first commission, so I was nervous and Prince made it effortless and delivered a product I'm satisfied with. Highly recommend for anyone working on a serialized fiction!</blockquote><figcaption><strong>Donoholit</strong><span>Soldier System</span></figcaption></figure><figure class="home-glass"><div class="home-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>A wonderful artist that listed to all of my ideas and took them into account. They even suggested ways to improve it that made the overall piece far better. A very quick turnaround time and attention to detail! I would definitely recommend working with them!</blockquote><figcaption><strong>E.N. Sayne</strong><span>Pirate Archmage Pee Za Sauce</span></figcaption></figure></div></div></div>
+        <div class="home-arrow-row">
+            <a href="#work" class="home-arrow" aria-label="Scroll down to see our covers">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- TOPIC 3: COVERS (one row, drifting sideways) -->
+    <section class="home-section home-section-alt" id="work">
+        <div class="container">
+            <div class="home-head scroll-reveal">
+                <span class="home-label">Our work</span>
+                <h2 class="home-title">What result looks like with us</h2>
+                <p class="home-intro">We pick the uniqueness and essence of the story, visualise it and put it on the cover.</p>
+            </div>
+        </div>
+        <div class="home-marquee home-covers-marquee" style="--dur:90s;--shift:-33.3333%"><div class="home-marquee-track"><div class="home-marquee-set"><a href="covers.html" class="home-cover"><img data-img="talentless" alt="Talentless Perspective cover"><span class="home-cover-meta"><strong>Talentless Perspective</strong><em>by Bobby1z</em></span></a><a href="covers.html" class="home-cover"><img data-img="coldSteelMac" alt="Cold Steel Mac cover"><span class="home-cover-meta"><strong>Cold Steel Mac</strong><em>by Alistair MacAoigh</em></span></a><a href="covers.html" class="home-cover"><img data-img="lapsedLease" alt="The Lapsed Lease cover"><span class="home-cover-meta"><strong>The Lapsed Lease</strong><em>by RJ Verret</em></span></a><a href="covers.html" class="home-cover"><img data-img="firstDate" alt="First Date: Oblivion cover"><span class="home-cover-meta"><strong>First Date: Oblivion</strong><em>by Bryce Garrison</em></span></a><a href="covers.html" class="home-cover"><img data-img="soldierSystem" alt="Soldier System cover"><span class="home-cover-meta"><strong>Soldier System</strong><em>by Donoholit</em></span></a><a href="covers.html" class="home-cover"><img data-img="pirateArchmage" alt="Pirate Archmage Pee Za Sauce cover"><span class="home-cover-meta"><strong>Pirate Archmage Pee Za Sauce</strong><em>by E.N. Sayne</em></span></a></div><div class="home-marquee-set" aria-hidden="true"><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="talentless"><span class="home-cover-meta"><strong>Talentless Perspective</strong><em>by Bobby1z</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="coldSteelMac"><span class="home-cover-meta"><strong>Cold Steel Mac</strong><em>by Alistair MacAoigh</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="lapsedLease"><span class="home-cover-meta"><strong>The Lapsed Lease</strong><em>by RJ Verret</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="firstDate"><span class="home-cover-meta"><strong>First Date: Oblivion</strong><em>by Bryce Garrison</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="soldierSystem"><span class="home-cover-meta"><strong>Soldier System</strong><em>by Donoholit</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="pirateArchmage"><span class="home-cover-meta"><strong>Pirate Archmage Pee Za Sauce</strong><em>by E.N. Sayne</em></span></a></div><div class="home-marquee-set" aria-hidden="true"><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="talentless"><span class="home-cover-meta"><strong>Talentless Perspective</strong><em>by Bobby1z</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="coldSteelMac"><span class="home-cover-meta"><strong>Cold Steel Mac</strong><em>by Alistair MacAoigh</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="lapsedLease"><span class="home-cover-meta"><strong>The Lapsed Lease</strong><em>by RJ Verret</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="firstDate"><span class="home-cover-meta"><strong>First Date: Oblivion</strong><em>by Bryce Garrison</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="soldierSystem"><span class="home-cover-meta"><strong>Soldier System</strong><em>by Donoholit</em></span></a><a href="covers.html" class="home-cover" tabindex="-1"><img data-img="pirateArchmage"><span class="home-cover-meta"><strong>Pirate Archmage Pee Za Sauce</strong><em>by E.N. Sayne</em></span></a></div></div></div>
+        <div class="container">
+            <div class="home-cta-row scroll-reveal">
+                <a href="covers.html" class="btn btn-secondary">See all covers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIC 4: DELIVERABLES -->
+    <section class="home-section" id="services">
+        <div class="container">
+            <div class="home-head scroll-reveal">
+                <span class="home-label">Services</span>
+                <h2 class="home-title">Our Deliverables</h2>
+                <p class="home-intro">Services we offer</p>
+            </div>
+            <div class="home-deliver-grid">
+                <article class="home-deliver d1 scroll-reveal">
+                    <h3>Photographic covers</h3>
+                    <p>Covers made using premium stock photos and <svg class="home-ps" viewBox="0 0 24 24" role="img" aria-label="Photoshop"><title>Photoshop</title><rect x="1" y="1" width="22" height="22" rx="5" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="12" y="16.3" text-anchor="middle" font-size="11" font-weight="700" fill="#31A8FF" font-family="Arial,Helvetica,sans-serif">Ps</text></svg>.</p>
+                    <p>Best for Amazon KDP and traditional publishing.</p>
+                </article>
+                <article class="home-deliver d2 scroll-reveal">
+                    <h3>Typographic covers</h3>
+                    <p>Covers made using <svg class="home-ps" viewBox="0 0 24 24" role="img" aria-label="Photoshop"><title>Photoshop</title><rect x="1" y="1" width="22" height="22" rx="5" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="12" y="16.3" text-anchor="middle" font-size="11" font-weight="700" fill="#31A8FF" font-family="Arial,Helvetica,sans-serif">Ps</text></svg>, with visual hierarchy and typography as the focus.</p>
+                    <p>Perfect for fantasy books, romance fantasies and traditional fantasy publishing.</p>
+                </article>
+                <article class="home-deliver d3 is-wide scroll-reveal">
+                    <h3>Illustration works</h3>
+                    <p>Hand-drawn art and covers for your book, whether it is for Amazon KDP, traditional publishing, webnovel, web fiction, webtoon, manhwa and more.</p>
+                    <p>Perfect if you want something uniquely crafted solely for your book.</p>
+                </article>
+                <article class="home-deliver d4 scroll-reveal">
+                    <h3>Character art</h3>
+                    <p>Your characters drawn the way you picture them, from a single lead to a full cast.</p>
+                    <p>Use them on a cover, in promo art or as a reference sheet.</p>
+                </article>
+                <article class="home-deliver d5 scroll-reveal">
+                    <h3>Book promo videos and kits</h3>
+                    <p>Promo videos and ready-to-post kits for your book: banners, out-now posts and book mockups.</p>
+                </article>
+                <article class="home-deliver d6 is-wide is-soon scroll-reveal">
+                    <h3>YouTube thumbnails <span class="home-badge">Coming soon</span></h3>
+                    <p>Thumbnails for trading and gaming channels.</p>
+                </article>
+            </div>
+            <p class="home-note scroll-reveal">Also: icons, banners, reference sheets, bookmarks and author logos.</p>
+        </div>
+    </section>
+
+    <!-- TOPIC 5: WHAT WE DO AND OTHERS DON'T (7 points per side, paired row by row) -->
+    <section class="home-section home-section-alt" id="included">
+        <div class="container">
+            <div class="home-head scroll-reveal">
+                <span class="home-label">The difference</span>
+                <h2 class="home-title">What we do and others don't</h2>
+            </div>
+            <div class="home-compare scroll-reveal">
+                <div class="home-compare-col is-ours">
+                    <h3>What we do</h3>
+                    <ul>
+                        <li>We link your story's first dopamine visual to the cover</li>
+                        <li>We cross-check every step with you</li>
+                        <li>We align to your visual direction before every next step</li>
+                        <li>Free promo material for your book</li>
+                        <li>Readjustments for a very manageable amount</li>
+                        <li>Customised typography, unique to your story</li>
+                        <li>Thumbnail-view ready</li>
+                    </ul>
+                </div>
+                <div class="home-compare-col is-others">
+                    <h3>What others do</h3>
+                    <ul>
+                        <li>Generic design way</li>
+                        <li>No step-by-step cross-check</li>
+                        <li>No realignment to visual direction</li>
+                        <li>Promo material costs extra</li>
+                        <li>Readjustments cost much</li>
+                        <li>Generic Photoshop fonts</li>
+                        <li>Never ready for thumbnail view</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="about-section">
+    <!-- TOPIC 6: MEET THE ARTIST -->
+    <section class="home-section home-artist-section" id="artist">
         <div class="container">
-            <h2 class="section-title scroll-reveal">About Me</h2>
-            <div class="about-grid">
-                <div class="glass-card scroll-reveal">
-                    <div class="card-icon">📚</div>
-                    <h3>Published Author</h3>
-                    <p>Stories across fantasy, romance, sci-fi and thriller genres — with thousands of readers on WebNovel.</p>
+            <div class="home-artist-pill scroll-reveal">
+                <span>Meet the artist</span><i aria-hidden="true"></i><strong>Illustrator</strong>
+            </div>
+
+            <div class="home-artist scroll-reveal">
+                <div class="home-artist-text">
+                    <p>I'm Prince, an illustrator and designer behind Silence of Scribes. I create illustrated covers for webnovels, light novels and serialized fiction on Webnovel, Royal Road, Tapas and Scribble Hub. Every cover starts with your story: I study your genre, characters and references, share a linework sketch for your feedback, then build the final art and title around it. Rated 5.0 on Fiverr. Message me before ordering and we'll find the right package.</p>
+                    <div class="hero-buttons">
+                        <a href="contact.html" class="btn btn-primary">Order a cover</a>
+                        <a href="https://www.instagram.com/silenceofscribes/" target="_blank" rel="noreferrer noopener" class="btn btn-secondary">Instagram</a>
+                    </div>
                 </div>
-                <div class="glass-card scroll-reveal">
-                    <div class="card-icon">🎨</div>
-                    <h3>Cover Designer</h3>
-                    <p>Creating stunning illustrated & WebNovel covers for authors and publishers on Fiverr.</p>
+                <div class="home-artist-photo">
+                    <img src="images/prince-baliyan.webp" alt="Prince Baliyan, illustrator and designer behind Silence of Scribes" width="1086" height="1448" loading="lazy">
                 </div>
-                <div class="glass-card scroll-reveal">
-                    <div class="card-icon">🐧</div>
-                    <h3>The Scribe's Corner</h3>
-                    <p>Follow my journey on Instagram, YouTube and WebNovel — stories, designs, and more.</p>
+            </div>
+
+            <div class="home-artist-sign scroll-reveal">
+                <blockquote class="home-sign-quote">&ldquo;Every story has its own vastness, told through a book or a video. We cannot show all it holds; we can only create the first thread that draws an audience in.&rdquo;</blockquote>
+                <img src="images/prince-sign.png" alt="Prince Baliyan" class="home-sign" width="900" height="139" loading="lazy">
+                <div class="home-rating">
+                    <div class="home-rating-meta">
+                        <div class="home-rating-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>5.0/5 on Fiverr</p>
+                    </div>
+                    <span class="home-level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 10-8 10-8-10z"/></svg>Level 1 Seller</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="recent-work">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Recent Projects</h2>
-            <!-- ↓ populated automatically by projects.js — do NOT edit cards here -->
-            <div class="work-grid" id="recentProjectsGrid"></div>
+    <!-- TOPIC 7: FAQ (no JavaScript needed; mirror your Fiverr FAQ later) -->
+    <section class="home-section home-section-alt" id="faq">
+        <div class="container home-faq-wrap">
+            <div class="home-head scroll-reveal">
+                <span class="home-label">Questions</span>
+                <h2 class="home-title">Things authors ask first.</h2>
+            </div>
+            <div class="home-faq scroll-reveal">
+                <details>
+                    <summary>How long will my cover take?</summary>
+                    <p>Basic takes 10 days, Standard 14 and Premium 21. Faster delivery is available for an extra fee: 7, 10 or 14 days.</p>
+                </details>
+                <details>
+                    <summary>What do I need to send you?</summary>
+                    <p>A short summary of your story, what your main characters look like, and any covers or art you like. We spend the first two days going through it.</p>
+                </details>
+                <details>
+                    <summary>How many revisions do I get?</summary>
+                    <p>Basic includes 3, Standard 5 and Premium unlimited. Extra revisions on the other packages are $5 each.</p>
+                </details>
+                <details>
+                    <summary>Can you draw more than one character?</summary>
+                    <p>Yes. Basic has 1 lead character, Standard up to 2 and Premium up to 4.</p>
+                </details>
+                <details>
+                    <summary>Do you do the back cover and spine?</summary>
+                    <p>Yes, as an extra: back and spine is $15 and a jacket cover is $15. The title on the front is included in every package.</p>
+                </details>
+                <details>
+                    <summary>Do I get the source files?</summary>
+                    <p>Source files come with the Premium package.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOPIC 8: CLOSING CTA -->
+    <section class="home-section home-closing">
+        <div class="container scroll-reveal">
+            <h2 class="home-title">Ready for your cover?</h2>
+            <p class="home-intro">Tell us about your story and we'll start with the linework. Packages start at $35.</p>
+            <a href="contact.html" class="btn btn-primary">Order a cover</a>
         </div>
     </section>
 
