@@ -199,7 +199,12 @@
         }
         @media (max-width: 500px) { .cg-detail-actions { flex-direction: column; } .cg-detail-actions .btn { width: 100%; text-align: center; padding-top: 12px; padding-bottom: 12px; } }
         .cg-detail-desc { white-space: pre-line; }
-        .cg-review { margin: 0; padding: 14px 18px; border-left: 3px solid #a855f7; background: rgba(168,85,247,0.08); border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+        .cg-detail-desc.cg-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+        .cg-more { align-self: flex-start; background: none; border: 0; padding: 0; margin-top: -4px; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--primary-color, #ff6b35); cursor: pointer; }
+        .cg-more:hover { text-decoration: underline; }
+        .cg-genres { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cg-review { position: relative; overflow: hidden; isolation: isolate; margin: 0; padding: 16px 20px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+        .cg-review::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 65% 75% at 0% 0%, rgba(255,107,53,0.6) 0%, rgba(150,52,20,0.28) 38%, transparent 72%); }
         .cg-review blockquote { margin: 6px 0; }
         .cg-review figcaption { font-size: 12px; color: rgba(255,255,255,0.5); }
         .cg-stars { color: #fbbf24; letter-spacing: 2px; }
@@ -249,10 +254,6 @@
         </div>
     </section>
 
-    <div class="section-divider">
-        <div class="divider-line"></div>
-        <span class="divider-label">My Portfolio</span>
-        <div class="divider-line"></div>
     </div>
 
     <!-- ══════════════════════════════════════════
@@ -478,6 +479,7 @@
         const COVERS = {
             // Hand-drawn
             battleGearTournament1: {
+                genres: ['Sci-fi', 'Action', 'Cyberpunk'],
                 tag: 'Hand-Drawn Cover', title: 'Battle Gear Tournament',
                 desc: "A futuristic cyberpunk-themed book cover created for a client's action series. The cover features the story's main character — a late-teen sword master with sharp blond hair and striking red eyes, dressed in a white and red color palette that contrasts boldly against the dark, neon-lit cyberpunk backdrop.\n\nThe character is posed with confidence and optimism, wielding a sleek futuristic sword that reflects the high-tech world of the story. The overall visual direction blends classic fantasy swordsmanship with a futuristic aesthetic — dynamic, vibrant, and built to grab attention on any shelf or screen.\n\nThe design intent was to capture the protagonist's spirit: young, fearless, and ready for battle.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/166419/battle-gear-tournament',
@@ -486,6 +488,7 @@
                 versions: [{ key: 'battleGearTournament1', label: 'Cover' }]
             },
             carioncraft: {
+                genres: ['Dark Fantasy', 'Horror'],
                 tag: 'Illustration', title: "Carioncraft",
                 desc: "A dark fantasy book cover created for a client's web novel. The scene centers on a vulture-headed god seated before a towering stone throne split by a glowing red crack, with a long-haired woman in a dark coat standing at his side and a plague-doctor-masked raven figure with a cane watching from the other. A smaller vulture perches on the throne arm.\n\nThe palette stays deliberately dark, with cold grey light falling from above and red used only where the story's power lives: the cracked throne, the god's feathered collar and the title. The custom gothic lettering, with its thorned flourishes and red glow, was designed to match the mood of the artwork.\n\nThe design intent was to introduce the cast and the world in a single image, ominous, regal and impossible to scroll past. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 review: { author: "NadyerFell", text: "I had a great experience working with this artist. Communication was always clear and respectful, and he was very patient with all the details and adjustments I requested throughout the project. He was also open to feedback and took the time to understand the visual direction I wanted for my book cover. I really appreciate his dedication, professionalism, and willingness to work through the revisions. The final cover came together with the dark fantasy and horror atmosphere I was aiming for. Thank you for your hard work and patience throughout the project. I’m very happy to have worked with you and would definitely recommend his services to other authors looking for a custom book cover!" },
@@ -493,6 +496,7 @@
                 versions: [{ key: 'carioncraft', label: 'Front' }, { key: 'carioncraftSpread', label: 'Spine & Back', wide: true }]
             },
             coldSteelMac: {
+                genres: ['LitRPG', 'Isekai', 'Fantasy'],
                 tag: 'Illustration', title: "Cold Steel Mac",
                 desc: "A steampunk LitRPG book cover created for a client's web novel. A towering brass clockwork golem, complete with a glowing red eye, cracked dials, a heavy axe and a winged-skull shield, looms over the hero: a white-haired, grey-bearded veteran in a rolled-sleeve shirt, blades drawn and ready to fight.\n\nPurple storm clouds and lightning fill the sky above a volcanic wasteland glowing with ember light, so the warm brass and the cold purple background push against each other. The custom metallic title in gold and orange, with its subtitle \"Defy the Gods\", was built to stay readable even as a small thumbnail.\n\nThe design intent was to show the story's central clash, an ordinary man against something far bigger, and make it feel like the opening of an adventure. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/189931/cold-steel-mac-defy-the-gods',
@@ -501,6 +505,7 @@
                 versions: [{ key: 'coldSteelMac', label: 'Front' }, { key: 'coldSteelMacSpread', label: 'Spine & Back', wide: true }]
             },
             firstDate: {
+                genres: ['LitRPG', 'Isekai', 'Comedy'],
                 tag: 'Illustration', title: "First Date: Oblivion",
                 desc: "A fantasy adventure book cover created for a client's web novel. The cover features the story's main character: a broad-shouldered, grinning young man with tousled dark hair and warm red-brown eyes, dressed in a navy work shirt, leather suspenders and a loaded tool belt, with a glowing crystal pickaxe resting on his shoulder.\n\nBehind him, a cave opens onto a bright forest, framed by glowing blue crystals and amber light. The warm tones of the character pop against the cool cave, and the crackling blue energy running along the pickaxe ties the whole composition together. The bold gold-orange title and author name sit clear of the artwork.\n\nThe design intent was to capture a lead who is confident, cheerful and ready for whatever the dungeon throws at him, in a cover that feels friendly and adventurous at first glance. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/158065/first-date-oblivion-litrpg-comedy-isekai',
@@ -509,6 +514,7 @@
                 versions: [{ key: 'firstDate', label: 'Front' }]
             },
             pirateArchmage: {
+                genres: ['Comedy', 'Yuri', 'Adventure'],
                 tag: 'Illustration', title: "Pirate Archmage Pee Za Sauce",
                 desc: "Princess Par Parmesan only wants to escape and live with her elf girlfriend. But her plans take an unexpected turn when she encounters a retired Pirate Archmage looking for a new crew.\n\nThings get even stranger when she discovers that the Archmage has a literal tomato for a head. Soon, Par finds herself caught up in an interstellar adventure filled with bizarre characters, strange cultures, pizza-related chaos, and dangerous enemies.\n\nWith her powerful elf girlfriend Sylphie by her side, the journey becomes a wonderfully chaotic quest for the legendary God Pizza.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/201940/quest-for-the-god-pizza-pizza-yuri-opmcs-comedy',
@@ -517,6 +523,7 @@
                 versions: [{ key: 'pirateArchmage', label: 'Front' }, { key: 'pirateArchmageSpread', label: 'Spine & Back', wide: true }]
             },
             lapsedLease: {
+                genres: ['LitRPG', 'Sci-fi'],
                 tag: 'Illustration', title: "Lapsed Lease",
                 desc: "A lone knife-wielder faces a many-faced horror with a glowing heart.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/185521/the-lapsed-lease-a-cosmic-foreclosure-litrpg',
@@ -525,6 +532,7 @@
                 versions: [{ key: 'lapsedLease', label: 'Front' }, { key: 'lapsedLeaseSpread', label: 'Spine & Back', wide: true }]
             },
             soldierSystem: {
+                genres: ['Progression Fantasy', 'JRPG'],
                 tag: 'Illustration', title: "Soldier System",
                 desc: "Ray believes his life has amounted to nothing. But after dying while trying to save another life, he awakens on Gaia in the body of an imprisoned teenage orphan, destined to become a ward of the military.\n\nHumanity has survived for generations behind fortified walls, locked in an endless war against monstrous Beasts. Its greatest weapon is the System, an imperial technology that transforms ordinary humans into mana-wielding Soldiers.\n\nWhile most Soldiers specialize in a single Element, Attribute, and squad role, Ray has a different ambition. As Recruit 001, he intends to master every Element the System offers and become a seven-Element generalist unlike anything the Empire has ever seen.\n\nHaving already lost one life, he intends to make this one count.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/188421/soldier-system-a-jrpg-progression-fantasy',
@@ -533,6 +541,7 @@
                 versions: [{ key: 'soldierSystem', label: 'Front' }]
             },
             talentless: {
+                genres: ['Superhero', 'Action', 'Mystery'],
                 tag: 'Illustration', title: "Talentless Perspective",
                 desc: "Indigo Rudimenta lives in a world where supernatural Talents determine a person's worth. Those born without one are branded as soulless, left to struggle in a society that measures everyone by their abilities.\n\nHaving spent his life trying to find his place in a world that has already decided his value, Indigo is forced to confront its cruelty when tragedy brings him face-to-face with the darker side of its supposedly heroic society.\n\nAs heroes, criminals, and forces beyond his understanding become entangled in his life, he finds himself drawn into conflicts that challenge everything he believes.\n\nIn a world obsessed with extraordinary abilities, Indigo must discover what truly makes someone worthy of being called a hero.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
                 link: 'https://www.royalroad.com/fiction/196271/talentless-perspective',
@@ -542,24 +551,28 @@
             },
             // Typographic
             firefliesOfDawn1: {
+                genres: ['Dark Fantasy'],
                 tag: 'Typographic Cover', title: 'Fireflies of Dawn',
                 desc: 'A smouldering dark butterfly rests at the heart of a ghostly clock face, wings edged in ember light — cherry blossoms and glowing fireflies scatter across a cracked marble backdrop. Timeless, atmospheric, and achingly romantic. Built for stories where love and loss are measured not in years, but in the spaces between heartbeats.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'firefliesOfDawn1', label: 'Version 1' }]
             },
             curseOfGoldenSoul1: {
+                genres: ['Dark Fantasy'],
                 tag: 'Typographic Cover', title: 'Curse of Golden Soul',
                 desc: 'An ornate golden ring floats at the centre of a fractured stone world — amber gemstone blazing, a gilded rose decaying at its side, fallen leaves drifting like forgotten promises. Dark and opulent, built on the tension between beauty and ruin. The perfect cover for a story where power always comes at a price.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'curseOfGoldenSoul1', label: 'Volume I' }]
             },
             queenShadows1: {
+                genres: ['Dark Romance'],
                 tag: 'Typographic Cover', title: 'Queen of Broken Shadows',
                 desc: 'A jewelled crown draped in moonlit smoke, blue butterflies scattered across a deep midnight backdrop — dark romance, regal and mysterious.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
                 versions: [{ key: 'queenShadows1', label: 'Version 1', placeholder: 'https://placehold.co/300x450/0d0d1a/c9a84c?text=V1' }]
             },
             poisonedIce1: {
+                genres: ['Dark Romance'],
                 tag: 'Dark Romance Cover', title: 'Poisoned Ice Obsession',
                 desc: 'A dark romance wrapped in frost and danger — icy tones and brooding atmosphere for a story where obsession cuts as cold as poison.',
                 fiverr: 'https://www.fiverr.com/s/xX3mvoD',
@@ -567,24 +580,28 @@
             },
             // WebNovel — existing
             redVoid1: {
+                genres: ['Dark Fantasy'],
                 tag: 'Illustration', title: 'Red Void Ascension',
                 desc: 'A silver-haired warrior stepping through a blood-red void, demons of crimson chaos swirling around her.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'redVoid1', label: 'Version 1' }]
             },
             vxv1: {
+                genres: ['Romance', 'Fantasy'],
                 tag: 'Illustration', title: 'Villainess x Villain',
                 desc: '"They are obsessed with each other."',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'vxv1', label: 'Version 1' }]
             },
             endWorld2: {
+                genres: ['LitRPG'],
                 tag: 'Illustration · LitRPG', title: 'End World Tutorial',
                 desc: 'A level-1 adventurer stands against an apocalyptic beast — quest pop-ups, HP/MP bars, and raw chaos.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'endWorld2', label: 'Version 1' }]
             },
             godsBlessing1: {
+                genres: ['LitRPG'],
                 tag: 'Illustration · LitRPG', title: "God's Blessing: Every Stream Donation I Get 10X Stats",
                 desc: 'A charismatic streamer wields godlike power — stream UI overlays, SP donations from Agni and Anubis, level-ups all firing at once.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
@@ -592,24 +609,28 @@
             },
             // WebNovel — NEW
             angelOfDarkness1: {
+                genres: ['Dark Fantasy'],
                 tag: 'Illustration · Dark Fantasy', title: 'Angel of Darkness',
                 desc: 'A fallen angel warrior cloaked in obsidian armour stands before a blood-red moon — wings of shadow unfurled, sword in hand, ember fragments filling the air. Dark, epic, and unmistakably powerful.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'angelOfDarkness1', label: 'Version 1' }]
             },
             levelUpSleep1: {
+                genres: ['LitRPG'],
                 tag: 'Illustration · LitRPG', title: 'Level Up While I Sleep',
                 desc: 'A white-haired protagonist in pyjamas radiates explosive dual fire-and-lightning energy — the ultimate power fantasy wrapped in the most unexpected outfit.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'levelUpSleep1', label: 'Version 1' }]
             },
             limitBreaker1: {
+                genres: ['Action'],
                 tag: 'Illustration · Action', title: 'Limit Breaker: Reborn as a Hunter',
                 desc: 'A white-haired hunter kneels on a skull-strewn battlefield, gripping an ice-blue sword that crackles with frozen power — red jacket, black gloves, stormy crimson sky. Raw, intense, and unforgettable.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
                 versions: [{ key: 'limitBreaker1', label: 'Version 1' }]
             },
             demonicStreamer2: {
+                genres: ['System'],
                 tag: 'Illustration · System', title: 'Demonic Streamer System',
                 desc: 'A duality portrait — half human, half demon — crimson tendrils and glowing veins consuming a face that straddles two worlds.',
                 fiverr: 'https://www.fiverr.com/s/akLWRGG',
@@ -644,6 +665,13 @@
         setNavHeight();
         window.addEventListener('resize', setNavHeight);
         document.getElementById('navbar').addEventListener('transitionend', setNavHeight);
+
+        // Card captions show each story's genre
+        document.querySelectorAll('.cg-card').forEach(card => {
+            const c = COVERS[card.dataset.cover];
+            const sub = card.querySelector('.cg-sub');
+            if (c && c.genres && sub) sub.textContent = c.genres.join(' · ');
+        });
 
         // ── Opening a cover in its own place ──────────────────────
         const cardsOf = grid => [...grid.querySelectorAll('.cg-card')];
@@ -701,6 +729,25 @@
             if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; cgReposition(); }
         });
 
+        // ── "See more" on long descriptions ────────────────────────
+        function cgCheckClamp(panelId) {
+            const desc = document.getElementById(panelId + 'Desc');
+            const more = document.getElementById(panelId + 'More');
+            if (!desc || !more || !desc.classList.contains('cg-clamped')) return;
+            more.hidden = !(desc.scrollHeight > desc.clientHeight + 2);   // longer than two lines?
+        }
+        function cgToggleDesc(panelId) {
+            const detailEl = document.getElementById(panelId + 'Detail');
+            const desc = document.getElementById(panelId + 'Desc');
+            const more = document.getElementById(panelId + 'More');
+            const from = detailEl.offsetHeight;
+            const open = desc.classList.toggle('cg-clamped') === false;
+            more.textContent = open ? 'See less' : 'See more';
+            more.setAttribute('aria-expanded', open);
+            animateHeight(detailEl, from, detailEl.offsetHeight);
+        }
+        window.addEventListener('resize', () => Object.keys(cgActive).forEach(cgCheckClamp));
+
         // ── Render detail panel ───────────────────────────────────
         async function cgRenderDetail(panelId, coverKey) {
             const c = COVERS[coverKey];
@@ -746,9 +793,10 @@
                     </div>
                     <div class="cg-detail-right">
                         <button class="cg-close-btn" onclick="cgClose('${panelId}')">✕</button>
-                        <span class="cg-detail-tag">${c.tag}</span>
+                        <div class="cg-genres">${c.genres.map(g => `<span class="cg-detail-tag">${g}</span>`).join('')}</div>
                         <div class="cg-detail-title">${c.title}</div>
-                        <div class="cg-detail-desc">${c.desc}</div>
+                        <div class="cg-detail-desc cg-clamped" id="${panelId}Desc">${c.desc}</div>
+                        <button type="button" class="cg-more" id="${panelId}More" hidden aria-expanded="false" onclick="cgToggleDesc('${panelId}')">See more</button>
                         ${c.review ? `<figure class="cg-review"><div class="cg-stars" role="img" aria-label="Rated 5 out of 5">★★★★★ <span>5/5</span></div><blockquote>${c.review.text}</blockquote><figcaption>— ${c.review.author}, author</figcaption></figure>` : ''}
                         ${noticeHtml}
                         ${thumbsHtml}
@@ -764,6 +812,7 @@
                 </button>`;
 
             cgReflow(grid, () => cgPlace(panelId));
+            cgCheckClamp(panelId);
             // Warm up the other views so switching to them is instant
             c.versions.forEach(v => IMAGES[v.key] && preload(IMAGES[v.key]));
 
@@ -799,6 +848,7 @@
             mainImg.src = src;
             await mainImg.decode().catch(() => {});
             mainImg.closest('.cg-detail-inner').classList.toggle('cg-wide', !!ver?.wide);
+            cgCheckClamp(panelId);
             animateHeight(detailEl, fromHeight, detailEl.offsetHeight);
             out.cancel();
             mainImg.animate([{ opacity: 0, transform: 'scale(0.97)' }, { opacity: 1, transform: 'none' }], { duration: ms(400), easing: EASE });
