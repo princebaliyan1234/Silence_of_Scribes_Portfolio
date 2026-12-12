@@ -1,30 +1,60 @@
 // contact-form.js
-// Add this as a NEW file in your project root.
-// Then add <script src="./contact-form.js"></script> at the bottom of contact.html
-// (after main.js)
+// Powers the fill-in-the-blanks order form on contact.html.
+// Still posts { name, email, subject, message } to /api/contact, so the
+// Netlify function and Supabase table need no changes. The extra blanks
+// (story title, budget) are folded into the message text.
 
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
-    const submitBtn  = form.querySelector('button[type="submit"]');
+    const submitBtn   = form.querySelector('button[type="submit"]');
     const btnOriginal = submitBtn.textContent;
 
+    // ── Inline blanks grow with what you type ─────────────────────────────
+    const cssSizes = window.CSS && CSS.supports('field-sizing', 'content');
+    form.querySelectorAll('input.cx-blank').forEach((input) => {
+        if (cssSizes) return; // modern browsers size the blank in CSS
+        const fit = () => {
+            const chars = (input.value || input.placeholder || '').length;
+            input.style.width = Math.max(chars + 1, 8) + 'ch';
+        };
+        input.addEventListener('input', fit);
+        fit();
+    });
+
+    // A chosen dropdown looks "filled in"
+    form.querySelectorAll('select.cx-blank').forEach((sel) => {
+        const mark = () => sel.classList.toggle('is-filled', sel.value !== '');
+        sel.addEventListener('change', mark);
+        mark();
+    });
+
+    // ── Submit ────────────────────────────────────────────────────────────
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        const name    = document.getElementById('name').value.trim();
-        const email   = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value;
-        const message = document.getElementById('message').value.trim();
-
-        if (!name || !email || !subject || !message) {
-            showBanner('error', 'Please fill in all fields.');
+        // Native validation messages on the first empty/invalid blank
+        if (!form.checkValidity()) {
+            form.reportValidity();
             return;
         }
 
-        // Loading state
-        submitBtn.textContent = 'Sending…';
+        const name    = form.elements['name'].value.trim();
+        const email   = form.elements['email'].value.trim();
+        const subject = form.elements['subject'].value;
+        const budget  = form.elements['budget'].value;
+        const story   = form.elements['story'].value.trim();
+        const extra   = form.elements['message'].value.trim();
+
+        const message = [
+            `Story: ${story || '(not given)'}`,
+            `Budget: ${budget}`,
+            '',
+            extra || '(no extra notes)',
+        ].join('\n');
+
+        submitBtn.textContent = 'Placing your order…';
         submitBtn.disabled    = true;
 
         try {
@@ -37,8 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
 
             if (res.ok && data.success) {
-                showBanner('success', "Message sent! I'll get back to you soon ✨");
+                showBanner('success', "Order placed! I'll get back to you soon ✨");
                 form.reset();
+                form.querySelectorAll('select.cx-blank').forEach((s) => s.classList.remove('is-filled'));
+                form.querySelectorAll('input.cx-blank').forEach((i) => i.dispatchEvent(new Event('input')));
             } else {
                 showBanner('error', data.error || 'Something went wrong. Please try again.');
             }
@@ -54,31 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ── Banner helper ─────────────────────────────────────────────────────────
 function showBanner(type, text) {
-    // Remove existing banner if any
     document.getElementById('sos-form-banner')?.remove();
 
     const banner = document.createElement('div');
     banner.id = 'sos-form-banner';
-
-    const isSuccess = type === 'success';
-    banner.style.cssText = `
-        margin-top: 1rem;
-        padding: 0.9rem 1.2rem;
-        border-radius: 12px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        text-align: center;
-        background: ${isSuccess ? 'rgba(76,175,80,0.15)' : 'rgba(244,67,54,0.15)'};
-        border: 1px solid ${isSuccess ? 'rgba(76,175,80,0.4)' : 'rgba(244,67,54,0.4)'};
-        color: ${isSuccess ? '#4caf50' : '#f44336'};
-        transition: opacity 0.4s ease;
-    `;
+    banner.className = 'cx-banner ' + (type === 'success' ? 'is-success' : 'is-error');
+    banner.setAttribute('role', 'status');
     banner.textContent = text;
 
-    const form = document.getElementById('contactForm');
-    form.appendChild(banner);
+    document.getElementById('contactForm').appendChild(banner);
 
-    // Auto-remove after 6 seconds
     setTimeout(() => {
         banner.style.opacity = '0';
         setTimeout(() => banner.remove(), 400);
