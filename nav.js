@@ -9,6 +9,7 @@
     const LINKS = [
         { href: 'books.html',   label: 'Books' },
         { href: 'covers.html',  label: 'Portfolio' },
+        { href: 'pricing.html', label: 'Pricing' },
         { href: 'contact.html', label: 'Contact' },
         { href: 'contact.html', label: 'Order a cover', cta: true },
     ];
