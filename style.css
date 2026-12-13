@@ -5,6 +5,7 @@
 }
 
 :root {
+    --home-black: #060606;   /* the black of the first screen, used wherever the page was grey */
     --primary-color: #ff6b35;
     --secondary-color: #ff9a56;
     --dark-bg: #0a0a0a;
@@ -2134,9 +2135,8 @@ body.loading {
     padding: 6rem 0;
 }
 .home-section-alt {
-    background: rgba(255, 255, 255, 0.025);
-    border-top: 1px solid var(--glass-border);
-    border-bottom: 1px solid var(--glass-border);
+    background: transparent;
+    border: 0;
 }
 .home-head {
     text-align: center;
@@ -2255,20 +2255,46 @@ body.loading {
 .home-proof-covers {
     display: flex;
 }
-.home-proof-covers img {
+.home-avatar {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
     width: 44px;
     height: 44px;
     border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.home-avatar::before {
+    content: attr(data-initial);   /* letter shows if the picture cannot load */
+}
+.home-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border: 2px solid var(--dark-bg);
+    border-radius: 50%;
+}
+.home-avatar-sm {
+    width: 40px;
+    height: 40px;
+}
+.home-proof-covers .home-avatar {
+    border: 2px solid var(--home-black);
     margin-left: -12px;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.home-proof-covers img:first-child {
+.home-proof-covers .home-avatar:first-child {
     margin-left: 0;
 }
-.home-proof-covers img:hover {
+.home-proof-covers .home-avatar:hover {
     transform: translateY(-5px) scale(1.08);
     box-shadow: 0 8px 16px rgba(255, 107, 53, 0.35);
     z-index: 2;
@@ -2292,7 +2318,7 @@ body.loading {
     gap: 2rem;
     padding: 1.3rem 5rem;
     border-top: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
 }
 .home-platforms-label {
     flex: none;
@@ -2371,12 +2397,31 @@ body.loading {
     line-height: 1.65;
 }
 .home-glass figcaption {
-    display: flex;
-    flex-direction: column;
     font-size: 0.9rem;
 }
-.home-glass figcaption span {
+.home-reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: inherit;
+    text-decoration: none;
+}
+.home-glass .home-avatar {
+    color: #fff;
+}
+.home-reviewer-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.home-reviewer-text span {
     color: var(--text-secondary);
+}
+.home-reviewer strong {
+    transition: color 0.2s ease;
+}
+.home-reviewer:hover strong {
+    color: var(--primary-color);
 }
 
 /* leftover plain quote tiles (reviews section further down the page) */
@@ -2438,64 +2483,234 @@ body.loading {
     50%      { transform: translateY(5px); }
 }
 
-/* ---- 3. covers (one row, drifting sideways) ---- */
-.home-covers-marquee .home-marquee-set {
-    align-items: flex-start;
+/* ---- 3. what results look like: full-width grid that arrives tile by tile ----
+   Plain layout first (phones, reduced motion, no script): heading, then the grid.
+   When the script adds .is-scrolly (wide screens) the stage is pinned for a long scroll:
+   the heading shows first, then each tile zooms down into its place, one after another. */
+.home-work {
+    position: relative;
+    padding: 5rem 0 4rem;
 }
-.home-covers-marquee {
-    --gap: 1.5rem;
-    --n: 4;                                   /* covers visible at once */
-    --vw: min(calc(100vw - 10rem), 1040px);   /* width of the window */
-    width: var(--vw);
+.home-work-top {
+    padding: 0 1.5rem 3rem;
+    text-align: center;
+}
+.home-work-focus {
+    transform: scale(calc(1 - var(--p, 0) * 0.05));
+    filter: blur(calc(var(--p, 0) * 14px));
+    opacity: calc(1 - var(--p, 0) * 0.7);
+}
+.home-work-focus .home-head {
+    max-width: 780px;
     margin: 0 auto;
 }
-/* Glides one cover at a time and rests on exactly 4 covers between moves.
-   6 steps = one full set; the track then loops without a jump. */
-.home-covers-marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding-top: 12px;
+.home-bento-wrap {
+    position: relative;
+    container-type: inline-size;       /* lets the rows scale with the width */
 }
-.home-covers-marquee .home-marquee-track {
-    animation: home-covers-step 30s ease-in-out infinite;
+.home-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: calc((100vw - 36px) / 4 * 0.62);
+    grid-auto-rows: calc((100cqw - 36px) / 4 * 0.62);
+    gap: 12px;
 }
-@keyframes home-covers-step {
-    0%, 12.5%        { transform: translateX(0); }
-    16.6667%, 29.1667% { transform: translateX(-5.5556%); }
-    33.3333%, 45.8333% { transform: translateX(-11.1111%); }
-    50%, 62.5%       { transform: translateX(-16.6667%); }
-    66.6667%, 79.1667% { transform: translateX(-22.2222%); }
-    83.3333%, 95.8333% { transform: translateX(-27.7778%); }
-    100%             { transform: translateX(-33.3333%); }
-}
-.home-cover {
-    flex: none;
-    width: calc((var(--vw) - (var(--n) - 1) * var(--gap)) / var(--n));
+.home-tile {
+    position: relative;
     display: block;
-    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0d0d0d;
     color: inherit;
+    text-decoration: none;
+    transform: scale(var(--sc, 1));
+    opacity: var(--op, 1);
 }
-.home-cover img {
+.home-tile > .tile-img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 100%;
     object-fit: cover;
-    border-radius: 12px;
-    display: block;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform: scale(var(--z, 1));
+    transform-origin: var(--o, 50% 50%);
+    transition: transform 0.6s ease;
 }
-.home-cover:hover img {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(255, 107, 53, 0.25);
+.home-tile:hover > .tile-img {
+    transform: scale(calc(var(--z, 1) * 1.05));
 }
-.home-cover-meta {
+/* half-fade black gradient at the bottom of every tile, with the category title in white on it */
+.home-tile::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+.home-tile-label {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 18px;
+    z-index: 4;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* tile positions (4 columns x 3 rows) */
+.tw { grid-column: 2 / span 2; grid-row: 1 / span 2; }
+.ta { grid-column: 1;          grid-row: 1 / span 2; }
+.tb { grid-column: 4;          grid-row: 1 / span 2; }
+.tc { grid-column: 1;          grid-row: 3; }
+.td { grid-column: 2;          grid-row: 3; }
+.te { grid-column: 3;          grid-row: 3; }
+.tf { grid-column: 4;          grid-row: 3; }
+
+/* tiles that show 2 or 3 covers together */
+.home-tile-fan img {
+    position: absolute;
+    object-fit: cover;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.5s ease;
+}
+.td {
+    background: radial-gradient(ellipse 80% 70% at 100% 100%, rgba(255, 154, 86, 0.4), transparent 65%), #0d0d0d;
+}
+.tf {
+    background: radial-gradient(ellipse 70% 90% at 85% 0%, rgba(255, 154, 86, 0.4), transparent 70%), #0d0d0d;
+}
+.td img { width: 34%; top: 10%; }
+.td .fan-a { left: 7%;  transform: rotate(-9deg); }
+.td .fan-b { left: 33%; top: 5%; z-index: 1; }
+.td .fan-c { left: 59%; transform: rotate(9deg); z-index: 2; }
+.tf img { width: 38%; top: 9%; }
+.tf .fan-a { left: 12%; transform: rotate(-7deg); }
+.tf .fan-b { left: 48%; top: 14%; transform: rotate(7deg); }
+.home-tile-fan:hover .fan-a { transform: translateY(-6px) rotate(-10deg); }
+.home-tile-fan:hover .fan-c { transform: translateY(-6px) rotate(10deg); }
+.home-tile-fan:hover .fan-b { transform: translateY(-6px) rotate(4deg); }
+
+/* pinned version (wide screens) */
+.home-work.is-scrolly {
+    padding: 0;
+    height: calc(100vh + 7 * 62vh);       /* the long scroll: about 0.6 of a screen per tile */
+}
+.is-scrolly .home-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+.is-scrolly .home-work-top {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
-    margin-top: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    padding: var(--nav-h, 80px) 1.5rem 0;     /* centred in the space under the navbar */
 }
-.home-cover-meta em {
-    font-style: normal;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+.is-scrolly .home-work-focus {
+    width: 100%;
+    will-change: filter, opacity, transform;
+}
+.is-scrolly .home-bento-wrap {
+    position: absolute;
+    top: calc(var(--nav-h, 80px) + 12px);     /* starts just under the navbar, so nothing is hidden behind it */
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+.is-scrolly .home-bento {
+    height: 100%;
+    grid-auto-rows: auto;
+    grid-template-rows: repeat(3, 1fr);
+}
+.is-scrolly .home-tile {
+    opacity: var(--op, 0);       /* hidden until the script says it is its turn */
+    will-change: transform, opacity;
+}
+
+/* right edge of the grid: moving the mouse there shows "Click to view portfolio" */
+.home-portfolio-edge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: max(130px, 11vw);
+    z-index: 6;
+    display: block;
+    cursor: pointer;
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    transition: background 0.35s ease;
+}
+.home-portfolio-edge:hover,
+.home-portfolio-edge:focus-visible {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    outline: none;
+}
+.home-portfolio-hint {
+    position: absolute;
+    right: 24px;
+    top: var(--y, 50%);
+    transform: translate(14px, -50%);
+    opacity: 0;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem 0.55rem 0.55rem 1.3rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: opacity 0.3s ease, transform 0.3s ease, top 0.12s ease-out;
+}
+.home-portfolio-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+.home-portfolio-go svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.home-portfolio-edge:hover .home-portfolio-hint,
+.home-portfolio-edge:focus-visible .home-portfolio-hint {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+/* touch screens cannot hover, so show the hint as a small chip */
+@media (hover: none) {
+    .home-portfolio-edge { top: auto; bottom: 14px; right: 14px; width: auto; background: none; }
+    .home-portfolio-hint { position: static; transform: none; opacity: 1; }
 }
 
 /* ---- 4. deliverables (picture-free cards, each with its own glow) ----
@@ -2957,11 +3172,41 @@ body.loading {
 
 /* ---- closing CTA ---- */
 .home-closing {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
+.home-closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 55% at 50% 55%, rgba(255, 107, 53, 0.2), transparent 70%);
+    pointer-events: none;
+}
+.home-closing > .container {
+    position: relative;
+    width: 100%;
+}
+.home-closing .home-title {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+}
 .home-closing .home-intro {
-    max-width: 520px;
-    margin: 0 auto 2rem;
+    max-width: 560px;
+    margin: 0 auto 2.4rem;
+    font-size: 1.15rem;
+}
+.home-closing-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 /* ---- responsive ---- */
@@ -2983,7 +3228,12 @@ body.loading {
     .home-section .container { padding: 0 1.5rem; }
     .home-platforms { padding: 1.1rem 1.5rem; gap: 1rem; }
     .home-glass { width: 300px; }
-    .home-covers-marquee { --n: 2; --vw: calc(100vw - 3rem); }
+    .home-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; grid-auto-flow: dense; gap: 10px; }
+    .home-bento > .home-tile { grid-column: auto; grid-row: auto; }
+    .home-bento > .tw { grid-column: 1 / -1; grid-row: span 2; }
+    .home-bento > .ta, .home-bento > .tb { grid-row: span 2; }
+    .home-work-top { padding-bottom: 2rem; }
+    .home-tile-label { bottom: 14px; font-size: 0.75rem; letter-spacing: 0.12em; }
     .home-deliver-grid { grid-template-columns: 1fr; }
     .home-deliver.is-wide { grid-column: auto; }
     .home-deliver { min-height: 0; padding: 2.4rem 1.6rem; }
@@ -3001,7 +3251,6 @@ body.loading {
     .home-marquee-track { animation: none; }
     .home-arrow svg { animation: none; }
     .home-glow::before { animation: none; }
-    .home-covers-marquee .home-marquee-track { animation: none; }
     .home-marquee { overflow-x: auto; }
     .home-marquee-set[aria-hidden="true"] { display: none; }
 }
@@ -3019,21 +3268,91 @@ body.loading {
 /* Review cards keep their own height, so one long review does not stretch the rest */
 .home-grid-3 > .home-quote { align-self: start; }
 
-/* ============================================================
-   CONTACT PAGE: fill-in-the-blanks order (cx-*)
-   Built from the home page's pieces: .home-label, .home-hero-title,
-   .home-section-alt, .home-marquee, the ember corner glows of
-   .home-deliver, and the same orange gradient button.
-   ============================================================ */
+/* ---- one black for the whole home page (same as the first screen) ---- */
+body.home-page {
+    background: var(--home-black);
+}
+.home-page .footer {
+    background: var(--home-black);
+}
 
-/* ---- headline ---- */
+/* ===== MERGED: additional styles retained from the previous stylesheet ===== */
+
+@media (prefers-reduced-motion: reduce) {
+.home-work-focus { filter: none; opacity: 1; transform: none; }
+
+.cx-dot { animation: none; }
+
+.cx-card, .cx-card-link b { transition: none; }
+
+.cx-marquee .home-marquee-track { animation: none; }
+}
+
+.home-covers-marquee .home-marquee-set {
+    align-items: flex-start;
+}
+
+.home-covers-marquee {
+    --gap: 1.5rem;
+    --n: 4;                                   /* covers visible at once */
+    --vw: min(calc(100vw - 10rem), 1040px);   /* width of the window */
+    width: var(--vw);
+    margin: 0 auto;
+}
+
+.home-covers-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-top: 12px;
+}
+
+.home-covers-marquee .home-marquee-track {
+    animation: home-covers-step 30s ease-in-out infinite;
+}
+
+.home-cover {
+    flex: none;
+    width: calc((var(--vw) - (var(--n) - 1) * var(--gap)) / var(--n));
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.home-cover img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.home-cover:hover img {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(255, 107, 53, 0.25);
+}
+
+.home-cover-meta {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.8rem;
+}
+
+.home-cover-meta em {
+    font-style: normal;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
 .cx-hero {
     padding: 9rem 0 2.5rem;
     text-align: center;
 }
+
 .cx-hero .home-hero-sub {
     margin-bottom: 1.4rem;
 }
+
 .cx-promise {
     display: inline-flex;
     align-items: center;
@@ -3045,6 +3364,7 @@ body.loading {
     border: 1px solid var(--glass-border);
     border-radius: 50px;
 }
+
 .cx-dot {
     width: 8px;
     height: 8px;
@@ -3053,15 +3373,11 @@ body.loading {
     box-shadow: 0 0 10px var(--primary-color);
     animation: cx-pulse 2s ease-in-out infinite;
 }
-@keyframes cx-pulse {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0.35; }
-}
 
-/* ---- the order card ---- */
 .cx-order-section {
     padding: 1.5rem 0 6rem;
 }
+
 .cx-order {
     position: relative;
     overflow: hidden;
@@ -3073,8 +3389,9 @@ body.loading {
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 28px;
 }
+
 .cx-order::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -3083,26 +3400,29 @@ body.loading {
         radial-gradient(ellipse 60% 55% at 0% 0%, rgba(255, 107, 53, 0.5) 0%, rgba(150, 52, 20, 0.22) 40%, transparent 72%),
         radial-gradient(ellipse 45% 45% at 100% 100%, rgba(255, 154, 86, 0.18) 0%, transparent 70%);
 }
+
 .cx-order-head {
     margin-bottom: 2.2rem;
 }
+
 .cx-order-head h2 {
     font-size: clamp(1.7rem, 3vw, 2.2rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.15;
 }
+
 .cx-order-head p {
     margin-top: 0.3rem;
     color: var(--text-secondary);
 }
 
-/* ---- the sentence ---- */
 .cx-sentence {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
 }
+
 .cx-line {
     font-size: clamp(1.25rem, 2.6vw, 1.85rem);
     font-weight: 500;
@@ -3110,6 +3430,7 @@ body.loading {
     letter-spacing: -0.01em;
     color: var(--text-secondary);
 }
+
 .cx-blank {
     font: inherit;
     font-weight: 600;
@@ -3126,13 +3447,16 @@ body.loading {
     min-width: 6ch;
     transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
+
 .cx-blank::placeholder {
     color: rgba(255, 154, 86, 0.5);
     font-weight: 500;
 }
+
 .cx-blank:hover {
     background: rgba(255, 107, 53, 0.06);
 }
+
 .cx-blank:focus {
     outline: none;
     border-bottom-style: solid;
@@ -3140,14 +3464,15 @@ body.loading {
     background: rgba(255, 107, 53, 0.1);
     box-shadow: 0 6px 14px -8px rgba(255, 107, 53, 0.8);
 }
+
 .cx-blank:focus-visible {
     border-radius: 6px 6px 0 0;
 }
+
 .cx-blank:user-invalid {
     border-bottom-color: #f44336;
 }
 
-/* dropdown blanks */
 .cx-select {
     appearance: none;
     -webkit-appearance: none;
@@ -3158,26 +3483,29 @@ body.loading {
     background-position: right 0.15em center;
     background-size: 0.8em;
 }
+
 .cx-select:not(.is-filled) {
     color: rgba(255, 154, 86, 0.6);
     font-weight: 500;
 }
+
 .cx-select option {
     background: #1a1a1a;
     color: var(--text-primary);
     font-size: 1rem;
 }
 
-/* last line: free text */
 .cx-extra {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
     margin-top: 0.4rem;
 }
+
 .cx-extra label {
     display: block;
 }
+
 .cx-area {
     width: 100%;
     padding: 0.9rem 1.1rem;
@@ -3191,9 +3519,11 @@ body.loading {
     resize: vertical;
     transition: border-color 0.25s ease, background 0.25s ease;
 }
+
 .cx-area::placeholder {
     color: rgba(176, 176, 176, 0.6);
 }
+
 .cx-area:focus {
     outline: none;
     border-style: solid;
@@ -3201,7 +3531,6 @@ body.loading {
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* receipt line */
 .cx-receipt {
     margin-top: 1.6rem;
     padding: 1.1rem 1.3rem;
@@ -3209,6 +3538,7 @@ body.loading {
     border: 1px dashed rgba(255, 255, 255, 0.18);
     border-radius: 14px;
 }
+
 .cx-receipt-row {
     display: flex;
     align-items: baseline;
@@ -3218,18 +3548,21 @@ body.loading {
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
+
 .cx-receipt-row i {
     flex: 1;
     min-width: 1rem;
     border-bottom: 2px dotted rgba(255, 255, 255, 0.25);
     transform: translateY(-0.25em);
 }
+
 .cx-receipt-row strong {
     font-size: 1.5rem;
     letter-spacing: 0;
     color: var(--primary-color);
     font-variant-numeric: tabular-nums;
 }
+
 .cx-receipt p {
     margin-top: 0.35rem;
     font-size: 0.9rem;
@@ -3241,13 +3574,13 @@ body.loading {
     padding: 1.05rem 2rem;
     font-size: 1.05rem;
 }
+
 .cx-submit:disabled {
     opacity: 0.7;
     cursor: wait;
     transform: none;
 }
 
-/* success / error banner */
 .cx-banner {
     margin-top: 1rem;
     padding: 0.9rem 1.2rem;
@@ -3257,23 +3590,25 @@ body.loading {
     text-align: center;
     transition: opacity 0.4s ease;
 }
+
 .cx-banner.is-success {
     background: rgba(76, 175, 80, 0.15);
     border: 1px solid rgba(76, 175, 80, 0.4);
     color: #4caf50;
 }
+
 .cx-banner.is-error {
     background: rgba(244, 67, 54, 0.15);
     border: 1px solid rgba(244, 67, 54, 0.4);
     color: #f44336;
 }
 
-/* ---- other ways in ---- */
 .cx-other-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 1.25rem;
 }
+
 .cx-card {
     grid-column: span 2;
     position: relative;
@@ -3291,44 +3626,53 @@ body.loading {
     text-decoration: none;
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
+
 .cx-card::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
 }
+
 .cx-card:hover {
     transform: translateY(-6px);
     border-color: rgba(255, 107, 53, 0.35);
     box-shadow: 0 12px 30px rgba(255, 107, 53, 0.2);
 }
+
 .cx-card-icon {
     width: 44px;
     height: 44px;
     margin-bottom: 0.6rem;
     color: var(--primary-color);
 }
+
 .cx-card-icon svg {
     width: 100%;
     height: 100%;
 }
+
 .cx-card h3 {
     font-size: 1.35rem;
     font-weight: 500;
     letter-spacing: -0.01em;
 }
+
 .cx-card p {
     color: var(--text-secondary);
     font-size: 0.95rem;
 }
+
 .cx-card .discord-id {
     font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
 }
+
 .cx-card .btn-copy-discord {
     margin-top: 0.4rem;
 }
+
 .cx-card-link {
     margin-top: auto;
     padding-top: 0.8rem;
@@ -3336,37 +3680,45 @@ body.loading {
     font-weight: 600;
     color: var(--primary-color);
 }
+
 .cx-card-link b {
     display: inline-block;
     transition: transform 0.3s ease;
 }
+
 .cx-card:hover .cx-card-link b {
     transform: translateX(4px);
 }
 
-/* the same ember glows as the home page's deliverable tiles, one corner each */
 .cx-c4, .cx-c5 { grid-column: span 3; }
+
 .cx-c1::before { background: radial-gradient(ellipse 70% 70% at 0% 0%, rgba(255, 107, 53, 0.45) 0%, transparent 70%); }
+
 .cx-c2::before { background: radial-gradient(ellipse 70% 70% at 100% 0%, rgba(255, 154, 86, 0.4) 0%, transparent 70%); }
+
 .cx-c3::before { background: radial-gradient(ellipse 70% 70% at 50% 100%, rgba(255, 107, 53, 0.35) 0%, transparent 70%); }
+
 .cx-c4::before { background: radial-gradient(ellipse 70% 70% at 0% 100%, rgba(255, 154, 86, 0.35) 0%, transparent 70%); }
+
 .cx-c5::before { background: radial-gradient(ellipse 70% 70% at 100% 100%, rgba(255, 107, 53, 0.4) 0%, transparent 70%); }
 
-/* ---- closing marquee ---- */
 .cx-closing {
     padding-bottom: 0;
     overflow: hidden;
 }
+
 .cx-marquee {
     margin-top: 4rem;
     padding: 1.4rem 0;
     border-top: 1px solid var(--glass-border);
 }
+
 .cx-marquee .home-marquee-set {
     align-items: center;
     gap: 2rem;
     padding-right: 2rem;
 }
+
 .cx-marquee span {
     font-size: clamp(1.6rem, 4vw, 2.8rem);
     font-weight: 700;
@@ -3377,36 +3729,12 @@ body.loading {
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
 .cx-marquee b {
     color: var(--primary-color);
     font-size: 1.5rem;
 }
 
-/* ---- responsive ---- */
-@media (max-width: 900px) {
-    .cx-hero { padding-top: 7.5rem; }
-    .cx-order-section { padding-bottom: 4rem; }
-    .cx-order { padding: 2rem 1.4rem 1.8rem; border-radius: 22px; }
-    .cx-other-grid { grid-template-columns: 1fr; }
-    .cx-card, .cx-c4, .cx-c5 { grid-column: auto; }
-    .cx-order-section .container,
-    .cx-hero .container,
-    .cx-other-section .container,
-    .cx-closing .container { padding: 0 1.5rem; }
-}
-@media (max-width: 520px) {
-    .cx-line { line-height: 2.1; }
-    .cx-receipt-row { font-size: 0.9rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cx-dot { animation: none; }
-    .cx-card, .cx-card-link b { transition: none; }
-    .cx-marquee .home-marquee-track { animation: none; }
-}
-
-/* ===== MERGED: review-card glow styles retained from the other version ===== */
-/* ---- review boxes: same gradient style as the Deliverables cards ---- */
 .home-glass,
 .home-quote {
     position: relative;
@@ -3419,26 +3747,53 @@ body.loading {
     backdrop-filter: none;
     box-shadow: none;
 }
+
 .home-glass::before,
 .home-quote::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
 }
-/* the glow moves from card to card, using the same four shapes as the Deliverables */
+
 .home-glass:nth-child(4n + 1)::before, .home-quote:nth-child(4n + 1)::before {
     background: radial-gradient(ellipse 65% 75% at 0% 0%, rgba(255, 107, 53, 0.6) 0%, rgba(150, 52, 20, 0.28) 38%, transparent 72%);
 }
+
 .home-glass:nth-child(4n + 2)::before, .home-quote:nth-child(4n + 2)::before {
     background: radial-gradient(ellipse 38% 95% at 100% 0%, rgba(255, 154, 86, 0.55) 0%, rgba(122, 42, 16, 0.3) 45%, transparent 78%);
 }
+
 .home-glass:nth-child(4n + 3)::before, .home-quote:nth-child(4n + 3)::before {
     background:
         radial-gradient(ellipse 34% 120% at 0% 100%, rgba(255, 107, 53, 0.55) 0%, transparent 72%),
         radial-gradient(ellipse 22% 70% at 100% 0%, rgba(255, 154, 86, 0.28) 0%, transparent 75%);
 }
+
 .home-glass:nth-child(4n)::before, .home-quote:nth-child(4n)::before {
     background: radial-gradient(ellipse 85% 50% at 100% 100%, rgba(255, 154, 86, 0.5) 0%, rgba(150, 52, 20, 0.25) 42%, transparent 75%);
+}
+
+@media (max-width: 900px) {
+.cx-hero { padding-top: 7.5rem; }
+
+.cx-order-section { padding-bottom: 4rem; }
+
+.cx-order { padding: 2rem 1.4rem 1.8rem; border-radius: 22px; }
+
+.cx-other-grid { grid-template-columns: 1fr; }
+
+.cx-card, .cx-c4, .cx-c5 { grid-column: auto; }
+
+.cx-order-section .container,
+    .cx-hero .container,
+    .cx-other-section .container,
+    .cx-closing .container { padding: 0 1.5rem; }
+}
+
+@media (max-width: 520px) {
+.cx-line { line-height: 2.1; }
+
+.cx-receipt-row { font-size: 0.9rem; }
 }

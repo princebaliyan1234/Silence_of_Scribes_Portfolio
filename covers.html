@@ -8,15 +8,9 @@
     <link rel="stylesheet" href="./style.css">
     <style>
         /* ── Tab colour overrides per category ── */
-        /* Fantasy tab */
-        .ctab[data-tab="fantasy"].ctab-active        { color: #f87171; }
-        .ctab[data-tab="fantasy"].ctab-active::after { background: #dc2626; transform: translateX(-50%) scaleX(1); }
-        /* WebNovel tab */
-        .ctab[data-tab="webnovel"].ctab-active        { color: #a855f7; }
-        .ctab[data-tab="webnovel"].ctab-active::after {
-            background: #a855f7;
-            transform: translateX(-50%) scaleX(1);
-        }
+        /* Both categories use white */
+        .ctab.ctab-active        { color: #fff; }
+        .ctab.ctab-active::after { background: #fff; transform: translateX(-50%) scaleX(1); }
 
         /* ══════════════════════════════════════════
            TAB GALLERY — scoped styles (unchanged)
@@ -89,67 +83,66 @@
             .ctab { padding: 0 5px; font-size: 0.6rem; letter-spacing: 0.02em; gap: 4px; }
         }
 
-        /* ── Cover tile animations ── */
-        @keyframes cgFloat {
-            0%, 100% { transform: translateY(0px); }
-            50%       { transform: translateY(-6px); }
-        }
-        .cg-card { animation: cgFloat 4s ease-in-out infinite; }
-        .cg-card:nth-child(1) { animation-delay: 0s; }
-        .cg-card:nth-child(2) { animation-delay: 0.6s; }
-        .cg-card:nth-child(3) { animation-delay: 1.2s; }
-        .cg-card:nth-child(4) { animation-delay: 1.8s; }
-        .cg-card:nth-child(5) { animation-delay: 0.3s; }
-        .cg-card:nth-child(6) { animation-delay: 0.9s; }
-        .cg-card:nth-child(7) { animation-delay: 1.5s; }
-        .cg-card:nth-child(8) { animation-delay: 2.1s; }
-        .cg-card:hover { animation-play-state: paused; }
-        .cg-thumb::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -75%;
-            width: 50%; height: 100%;
-            background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.13) 50%, transparent 100%);
-            transform: skewX(-15deg);
-            transition: none;
-            pointer-events: none;
-            z-index: 3;
-        }
-        .cg-card:hover .cg-thumb::after { left: 130%; transition: left 0.55s ease; }
-        .cg-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            margin-top: 1.5rem;
-        }
-        .cg-card { cursor: pointer; transition: transform 0.18s ease; }
-        .cg-card:hover { transform: translateY(-5px); }
-        .cg-card.cg-active .cg-thumb { outline: 2px solid var(--primary-color); outline-offset: 3px; }
-        .cg-thumb {
-            width: 100%; aspect-ratio: 2/3;
-            border-radius: 6px; overflow: hidden;
-            position: relative; background: rgba(255,255,255,0.04);
-        }
-        .cg-fantasy .cg-thumb { border-radius: 3px 8px 8px 3px; }
-        .cg-fantasy .cg-thumb::before {
-            content: ''; position: absolute;
-            left: 0; top: 0; bottom: 0; width: 10px;
-            background: rgba(0,0,0,0.28);
-            border-right: 1px solid rgba(255,255,255,0.07);
-            z-index: 2;
-        }
-        .cg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
-        .cg-card:hover .cg-thumb img { transform: scale(1.04); }
-        .cg-name { font-size: 12px; font-weight: 600; color: var(--text-primary, #fff); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .cg-sub  { font-size: 11px; color: var(--text-secondary, rgba(255,255,255,0.45)); margin-top: 2px; }
-        .cg-fantasy .cg-thumb {
-            transform: perspective(600px) rotateY(-4deg);
-            transform-origin: left center;
-            box-shadow: -5px 5px 16px rgba(0,0,0,0.5);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .cg-fantasy:hover .cg-thumb { transform: perspective(600px) rotateY(-1deg) translateY(-5px); box-shadow: -8px 8px 22px rgba(0,0,0,0.6); }
-        .cg-fantasy:hover { transform: none; }
+        .cg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4rem 2.6rem; margin-top: 1.5rem; }
+        .cg-card { cursor: pointer; }
+
+        /* ══ Page hero ══ */
+        .cg-hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; padding: calc(var(--nav-h, 60px) + 2rem) 0 5rem; position: relative; }
+        .cg-hero .page-title { margin-bottom: 1.6rem; }
+        .cg-hero-text { max-width: 760px; margin: 0 auto 1.1rem; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.8; color: var(--text-secondary); }
+        .cg-hero-arrow { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); color: #fff; background: rgba(255,255,255,0.06); animation: cgBob 2.2s ease-in-out infinite; }
+        @keyframes cgBob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 7px); } }
+
+        /* ══ Category heading, toolbar ══ */
+        .cg-wrap { width: 100%; max-width: 1760px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 4rem); }
+        .cg-cat-head { display: flex; justify-content: center; margin-bottom: 2.2rem; }
+        .cg-cat-pill { margin: 0; padding: 0.8rem 2.8rem; border-radius: 999px; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -0.01em; color: #fff; background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04)); border: 1px solid rgba(255,255,255,0.24); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 40px rgba(0,0,0,0.45); }
+        .cg-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+        .cg-order-btn { margin-left: auto; padding: 0.7rem 1.6rem; border-radius: 40px; border: 1px solid rgba(255,255,255,0.7); color: #fff; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: background 0.25s, color 0.25s; }
+        .cg-order-btn:hover { background: #fff; color: #0a0a0a; }
+
+        /* ══ Filter drop-down ══ */
+        .cg-filterbox { position: relative; }
+        .cg-filter-btn { display: inline-flex; align-items: center; gap: 10px; padding: 0.7rem 1.2rem; border-radius: 40px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .cg-filter-btn:hover { background: rgba(255,255,255,0.12); }
+        .cg-filter-btn svg { transition: transform 0.25s ease; }
+        .cg-filter-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .cg-filter-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 300; min-width: 260px; padding: 8px; border-radius: 14px; background: #0d0d0d; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 18px 50px rgba(0,0,0,0.65); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s; }
+        .cg-filter-menu.cg-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+        .cg-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; background: none; color: rgba(255,255,255,0.8); font-family: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; }
+        .cg-opt:hover, .cg-opt:focus-visible { background: rgba(255,255,255,0.08); outline: none; }
+        .cg-check { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; color: transparent; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+        .cg-opt[aria-selected="true"] { color: #fff; }
+        .cg-opt[aria-selected="true"] .cg-check { background: #fff; border-color: #fff; color: #0a0a0a; }
+        .cg-opt small { margin-left: auto; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+        .cg-soon { margin-top: 0.5rem; }
+
+        /* ══ Covers as 3D books ══ */
+        .cg-thumb { position: relative; width: 100%; aspect-ratio: 2 / 3; perspective: 1500px; }
+        .cg-thumb::before { content: ''; position: absolute; left: 6%; right: -4%; bottom: -16px; height: 34px; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.75), transparent 70%); filter: blur(9px); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s; }
+        .cg-card:hover .cg-thumb::before { transform: translateY(8px) scaleX(0.92); opacity: 0.8; }
+        .cg-book { --d: clamp(14px, 1.8vw, 26px); position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 18% 50%; transform: rotateY(-18deg); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .cg-card:hover .cg-book { transform: rotateY(-7deg) translateY(-10px); }
+        .cg-front { position: absolute; inset: 0; overflow: hidden; background: #111; transform: translateZ(var(--d)); }
+        .cg-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .cg-front::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,0.55) 0, rgba(255,255,255,0.16) 1.6%, rgba(0,0,0,0.3) 3.4%, rgba(255,255,255,0.05) 5.5%, transparent 10%), linear-gradient(135deg, rgba(255,255,255,0.1), transparent 35%, rgba(0,0,0,0.15)); }
+        .cg-front::after { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; z-index: 3; pointer-events: none; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent); transform: skewX(-15deg); }
+        .cg-card:hover .cg-front::after { left: 130%; transition: left 0.8s ease; }
+        .cg-pages { position: absolute; top: 1.2%; bottom: 1.2%; right: 0; width: var(--d); transform-origin: right center; transform: rotateY(90deg); background: linear-gradient(90deg, rgba(0,0,0,0.3), transparent 45%, rgba(0,0,0,0.12)), repeating-linear-gradient(90deg, #f6f1e6 0 2px, #d8d1c0 2px 3px); }
+        .cg-back { position: absolute; inset: 0; background: #1a1a1a; }
+        .cg-name { margin-top: 26px; font-size: 15px; font-weight: 600; color: var(--text-primary, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cg-sub { margin-top: 3px; font-size: 12px; color: var(--text-secondary, rgba(255,255,255,0.5)); }
+        /* spine & back view: the flat open cover, no book */
+        .cg-spread-mode .cg-thumb { aspect-ratio: 10 / 7; }
+        .cg-spread-mode .cg-book { transform: none; }
+        .cg-spread-mode .cg-pages, .cg-spread-mode .cg-back { display: none; }
+        .cg-spread-mode .cg-front { transform: none; box-shadow: 0 22px 50px rgba(0,0,0,0.6); }
+        .cg-spread-mode .cg-front::before { display: none; }
+        .cg-spread-mode .cg-card:hover .cg-book { transform: translateY(-8px); }
+        @media (max-width: 1000px) { .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.6rem; } }
+        @media (max-width: 700px) { .cg-grid.cg-spread-mode { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 520px) { .cg-grid { grid-template-columns: minmax(0, 1fr); } .cg-grid.cg-spread-mode { grid-template-columns: minmax(0, 1fr); } .cg-cat-pill { padding: 0.7rem 2rem; } }
+        @media (prefers-reduced-motion: reduce) { .cg-book, .cg-thumb::before, .cg-hero-arrow { transition: none; animation: none; } }
         .cg-detail { display: none; margin-top: 1.5rem; margin-bottom: 0.5rem; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); overflow: hidden;  }
         .cg-detail.cg-detail-open { display: block; }
         @keyframes cgDetailIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -193,7 +186,6 @@
             letter-spacing: 0.03em;
         }
         @media (max-width: 768px) {
-            .cg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
             .cg-detail-inner { grid-template-columns: 1fr; }
             .cg-detail-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); flex-direction: row; gap: 20px; padding: 20px; align-items: flex-start; }
         }
@@ -215,16 +207,10 @@
         .cg-grid > .cg-detail { grid-column: 1 / -1; margin: 0; min-width: 0; }
         .cg-card.cg-opened { display: none; }
         .cg-collapse { display: flex; margin: 0 auto 12px; width: 44px; height: 28px; align-items: center; justify-content: center; border-radius: 20px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); cursor: pointer; transition: background 0.2s, color 0.2s; }
-        .cg-collapse:hover { background: #7c3aed; color: #fff; }
+        .cg-collapse:hover { background: #fff; color: #0a0a0a; }
         /* Spine & back filter and spread views */
-        .cg-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; }
-        .cg-pill { font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 9px 20px; border-radius: 30px; cursor: pointer; background: transparent; color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.16); transition: background 0.2s, color 0.2s, border-color 0.2s; }
-        .cg-pill:hover { color: #fff; border-color: #a855f7; }
-        .cg-pill.cg-pill-active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
-        .cg-grid.cg-spread-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 701px) { .cg-grid.cg-spread-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         .cg-spread-mode .cg-card:not([data-spread]) { display: none; }
-        .cg-spread-mode .cg-thumb { aspect-ratio: 10 / 7; }
-        .cg-spread-mode .cg-thumb img { object-fit: contain; }
         .cg-detail-inner.cg-wide { grid-template-columns: 1fr; }
         .cg-wide .cg-detail-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); flex-direction: column; align-items: center; padding: 20px; }
         .cg-wide .cg-detail-flat { width: 100%; max-width: 860px; }
@@ -232,8 +218,6 @@
         .cg-ver-thumb.cg-ver-wide { width: 112px; }
         .cg-ver-thumb.cg-ver-wide img { aspect-ratio: 10 / 7; object-fit: contain; }
         .cg-close-btn { z-index: 5; }
-        @media (max-width: 600px) { .cg-grid.cg-spread-mode { grid-template-columns: 1fr; } }
-        @media (max-width: 500px) { .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     </style>
 </head>
 <body>
@@ -247,14 +231,16 @@
     </div>
 
     <!-- PAGE HEADER -->
-    <section class="page-header">
+    <section class="page-header cg-hero">
         <div class="container">
             <h1 class="page-title fade-in">Book Cover Gallery</h1>
-            <p class="page-subtitle fade-in-delay-1">Visual stories crafted with passion</p>
+            <p class="cg-hero-text fade-in-delay-1">Here is our full portfolio, consisting of our covers, character design, back and spine design, typography design, book promotional video, book social media kit and much more.</p>
+            <p class="cg-hero-text fade-in-delay-1">Take your time to explore it and see our finest creations.</p>
         </div>
+        <a href="#coverTabsBar" class="cg-hero-arrow" aria-label="Scroll down to the portfolio">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
     </section>
-
-    </div>
 
     <!-- ══════════════════════════════════════════
          TABBED GALLERY
@@ -273,17 +259,11 @@
     <!-- ══ PANEL: FANTASY ══ -->
     <div class="ctab-panel" data-panel="fantasy" role="tabpanel">
         <section class="covers-category-section">
-            <div class="container">
-                <div class="category-header scroll-reveal">
-                    <div class="category-title-row">
-                        <div class="category-icon-wrap" style="color:#f87171;background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.3);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
-                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                            </svg>
-                        </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#f87171);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Typographic Covers</h2>
-                    </div>
-                    <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" class="btn btn-secondary btn-category-order" style="color:#f87171;border-color:#f87171;">Get One Like This →</a>
+            <div class="cg-wrap">
+                <div class="cg-cat-head scroll-reveal"><h2 class="cg-cat-pill">Typographic Covers</h2></div>
+
+                <div class="cg-toolbar">
+                    <a href="https://www.fiverr.com/s/xX3mvoD" target="_blank" rel="noopener" class="cg-order-btn">Get One Like This →</a>
                 </div>
 
                 <div class="cg-detail" id="fantasyDetail"></div>
@@ -327,26 +307,19 @@
     <!-- ══ PANEL: ILLUSTRATIONS ══ -->
     <div class="ctab-panel ctab-panel-active" data-panel="webnovel" role="tabpanel">
         <section class="covers-category-section">
-            <div class="container">
-                <div class="category-header scroll-reveal">
-                    <div class="category-title-row">
-                        <div class="category-icon-wrap" style="color:#a855f7;background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                            </svg>
-                        </div>
-                        <h2 class="category-heading" style="background:linear-gradient(135deg,#fff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Illustrations</h2>
-                    </div>
-                    <a href="https://www.fiverr.com/s/akLWRGG" target="_blank" class="btn btn-secondary btn-category-order" style="color:#a855f7;border-color:#a855f7;">Get One Like This →</a>
-                </div>
+            <div class="cg-wrap">
+                <div class="cg-cat-head scroll-reveal"><h2 class="cg-cat-pill">Illustrations</h2></div>
 
-                <div class="cg-filter" role="group" aria-label="Filter covers">
-                    <button type="button" class="cg-pill cg-pill-active" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" class="cg-pill" data-filter="spread" aria-pressed="false">Spine &amp; Back</button>
+                <div class="cg-toolbar">
+                    <div class="cg-filterbox" id="webnovelFilterBox">
+                        <button type="button" class="cg-filter-btn" id="webnovelFilterBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="webnovelFilterMenu"><span id="webnovelFilterLabel">Filter</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                        <div class="cg-filter-menu" id="webnovelFilterMenu" role="listbox" aria-label="Filter the portfolio"></div>
+                    </div>
+                    <a href="https://www.fiverr.com/s/akLWRGG" target="_blank" rel="noopener" class="cg-order-btn">Get One Like This →</a>
                 </div>
 
                 <div class="cg-detail" id="webnovelDetail"></div>
+                <div class="cg-soon" id="webnovelSoon" hidden></div>
 
                 <div class="cg-grid" id="webnovelGrid">
                     <!-- existing covers -->
@@ -673,6 +646,16 @@
             if (c && c.genres && sub) sub.textContent = c.genres.join(' · ');
         });
 
+        // Every cover becomes a little 3D book
+        document.querySelectorAll('.cg-thumb').forEach(thumb => {
+            const img = thumb.querySelector('img');
+            const book = document.createElement('div');
+            book.className = 'cg-book';
+            book.innerHTML = '<span class="cg-back"></span><span class="cg-pages"></span><div class="cg-front"></div>';
+            book.querySelector('.cg-front').appendChild(img);
+            thumb.appendChild(book);
+        });
+
         // ── Opening a cover in its own place ──────────────────────
         const cardsOf = grid => [...grid.querySelectorAll('.cg-card')];
         const shown = el => el.offsetParent !== null;
@@ -886,58 +869,69 @@
             }).catch(() => {});
         }
 
-        // ── Spine & back filter ───────────────────────────────────
-        document.querySelectorAll('.cg-pill').forEach(pill => {
-            pill.addEventListener('click', async () => {
-                if (pill.classList.contains('cg-pill-active')) return;
-                const spread = pill.dataset.filter === 'spread';
-                document.querySelectorAll('.cg-pill').forEach(p => {
-                    p.classList.toggle('cg-pill-active', p === pill);
-                    p.setAttribute('aria-pressed', p === pill);
-                });
-                const grid = document.getElementById('webnovelGrid');
-                const out = grid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), fill: 'forwards' });
-                await out.finished.catch(() => {});
-                if (spread) await Promise.all([...grid.querySelectorAll('.cg-card[data-spread]')].map(card => preload(IMAGES[card.dataset.spread])));
-                // another pill may have been clicked meanwhile
-                if (!pill.classList.contains('cg-pill-active')) return;
-                cgReset('webnovel');
-                grid.classList.toggle('cg-spread-mode', spread);
-                grid.querySelectorAll('.cg-card[data-spread]').forEach(card => {
-                    card.querySelector('img').src = IMAGES[spread ? card.dataset.spread : card.dataset.cover];
-                });
-                grid.getAnimations().forEach(a => a.cancel());
-                fadeIn(grid);
-            });
+        // ── Filter drop-down (one choice at a time) ───────────────
+        const FILTERS = {
+            all:       { label: 'All covers' },
+            spread:    { label: 'Spine & back design' },
+            character: { label: 'Character art', soon: { glow: 'd1', text: 'Characters drawn the way you picture them. Samples are on the way.' } },
+            typography:{ label: 'Typography', soon: { glow: 'd2', text: 'Title typography and lettering designs. Samples are on the way.' } },
+            promo:     { label: 'Promo videos', soon: { glow: 'd4', text: 'Book promo videos for your launch. Samples are on the way.' } },
+            social:    { label: 'Social media kits', soon: { glow: 'd5', text: 'Banners, profile pictures and posts for your book. Samples are on the way.' } },
+        };
+        let cgFilter = 'all', filterToken = 0;
+        const fBtn = document.getElementById('webnovelFilterBtn');
+        const fMenu = document.getElementById('webnovelFilterMenu');
+        const tick = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        fMenu.innerHTML = Object.entries(FILTERS).map(([k, f]) =>
+            `<button type="button" class="cg-opt" role="option" data-filter="${k}" aria-selected="${k === 'all'}"><span class="cg-check">${tick}</span>${f.label}${f.soon ? '<small>Soon</small>' : ''}</button>`).join('');
+
+        const setMenu = open => {
+            fMenu.classList.toggle('cg-open', open);
+            fBtn.setAttribute('aria-expanded', open);
+        };
+        fBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!fMenu.classList.contains('cg-open')); });
+        document.addEventListener('click', e => { if (!e.target.closest('#webnovelFilterBox')) setMenu(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); } });
+        fMenu.addEventListener('click', e => {
+            const opt = e.target.closest('.cg-opt');
+            if (!opt) return;
+            setMenu(false);
+            cgSetFilter(opt.dataset.filter);
         });
 
-        // ── Parallax tilt ─────────────────────────────────────────
-        function attachParallax(grid) {
-            if (grid.dataset.tilt) return;
-            grid.dataset.tilt = 'on';
-            grid.addEventListener('mousemove', e => {
-                if (e.target.closest('.cg-detail')) {
-                    grid.querySelectorAll('.cg-card').forEach(card => { card.style.transform = ''; });
-                    return;
-                }
-                grid.querySelectorAll('.cg-card').forEach(card => {
-                    const rect = card.getBoundingClientRect();
-                    const dx = (e.clientX - rect.left - rect.width/2) / rect.width;
-                    const dy = (e.clientY - rect.top - rect.height/2) / rect.height;
-                    card.style.transform = `perspective(700px) rotateX(${(-dy*8).toFixed(2)}deg) rotateY(${(dx*8).toFixed(2)}deg) translateY(-4px)`;
-                    card.style.transition = 'transform 0.1s ease';
-                    card.style.animationPlayState = 'paused';
+        async function cgSetFilter(value) {
+            if (value === cgFilter) return;           // the ticked one stays ticked
+            const leaving = FILTERS[cgFilter].soon ? document.getElementById('webnovelSoon') : document.getElementById('webnovelGrid');
+            cgFilter = value;
+            const token = ++filterToken;
+            fMenu.querySelectorAll('.cg-opt').forEach(o => o.setAttribute('aria-selected', o.dataset.filter === value));
+            document.getElementById('webnovelFilterLabel').textContent = value === 'all' ? 'Filter' : 'Filter: ' + FILTERS[value].label;
+
+            const grid = document.getElementById('webnovelGrid');
+            const soonBox = document.getElementById('webnovelSoon');
+            const out = leaving.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(180), fill: 'forwards' });
+            await out.finished.catch(() => {});
+            if (value === 'spread') await Promise.all([...grid.querySelectorAll('.cg-card[data-spread]')].map(card => preload(IMAGES[card.dataset.spread])));
+            if (token !== filterToken) return;        // a newer choice was made meanwhile
+
+            cgReset('webnovel');
+            const f = FILTERS[value];
+            leaving.getAnimations().forEach(a => a.cancel());
+            if (f.soon) {
+                grid.style.display = 'none';
+                soonBox.innerHTML = `<div class="home-deliver ${f.soon.glow} is-soon is-wide"><h3>${f.label} <span class="home-badge">Coming soon</span></h3><p>${f.soon.text}</p></div>`;
+                soonBox.hidden = false;
+                fadeIn(soonBox);
+            } else {
+                soonBox.hidden = true;
+                grid.style.display = '';
+                grid.classList.toggle('cg-spread-mode', value === 'spread');
+                grid.querySelectorAll('.cg-card[data-spread]').forEach(card => {
+                    card.querySelector('img').src = IMAGES[value === 'spread' ? card.dataset.spread : card.dataset.cover];
                 });
-            });
-            grid.addEventListener('mouseleave', () => {
-                grid.querySelectorAll('.cg-card').forEach(card => {
-                    card.style.transform = '';
-                    card.style.transition = 'transform 0.5s ease';
-                    card.style.animationPlayState = 'running';
-                });
-            });
+                fadeIn(grid);
+            }
         }
-        document.querySelectorAll('.cg-grid').forEach(attachParallax);
 
         // ── Tab switching ─────────────────────────────────────────
         const ctabs   = document.querySelectorAll('.ctab');
@@ -956,7 +950,6 @@
                     el.classList.remove('active','revealed');
                     setTimeout(() => el.classList.add('active','revealed'), 80);
                 });
-                panel.querySelectorAll('.cg-grid').forEach(attachParallax);
                 if (window.applyImages) window.applyImages();
                 cgReposition();
                 document.querySelectorAll('.cg-spread-mode .cg-card[data-spread]').forEach(card => {
@@ -985,7 +978,6 @@
             if (!panel) return;
             panel.classList.add('ctab-panel-active');
             panel.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('active','revealed'));
-            panel.querySelectorAll('.cg-grid').forEach(attachParallax);
             if (window.applyImages) window.applyImages();
 
             // 2. Open cover detail
