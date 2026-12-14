@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Packages | Silence of Scribes</title>
+    <meta name="description" content="Explore illustrated, photographic and typographic book cover packages from Silence of Scribes.">
+    <link rel="icon" type="image/png" href="images/sos-site-logo1.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./pricing.css">
+</head>
+<body class="pricing-page">
+    <script src="./nav.js"></script>
+
+    <div class="animated-bg" aria-hidden="true">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <main>
+        <section class="pricing-hero">
+            <div class="container">
+                <span class="home-label">Straightforward packages</span>
+                <h1 class="home-hero-title">Good stories deserve<br><span>great first impressions.</span></h1>
+                <p class="home-hero-sub">Choose a starting point. Every project is shaped around its story, audience and visual direction.</p>
+                <a class="btn btn-primary" href="#illustrated-covers">Explore the packages</a>
+                <p class="pricing-note">Prices are starting points in USD. Complex requirements and additional deliverables may need a custom quote.</p>
+            </div>
+        </section>
+
+        <section class="pricing-section" id="illustrated-covers">
+            <div class="container">
+                <div class="pricing-heading">
+                    <span class="home-label">01 · Hand-drawn artwork</span>
+                    <h2 class="home-title">Illustrated book covers</h2>
+                    <p class="home-intro">Original, hand-crafted cover illustrations for webnovels, light novels, webtoons and manhwa-inspired stories. Each design is developed around your characters, world and visual direction.</p>
+                </div>
+
+                <div class="pricing-grid illustration-package-grid">
+                    <article class="price-card">
+                        <div class="price-card-top"><span class="price-tier">01 / Starting point</span><h3>Starter</h3><p>A focused original illustration for a cover built around one central character.</p></div>
+                        <div class="price-amount"><strong>$50</strong><small>USD / project</small></div>
+                        <ul class="price-features">
+                            <li>1 character</li><li>3 revisions</li><li>Source files included</li><li>High-resolution output</li><li>Background / scene included</li><li>Full-colour artwork</li><li>Full-body character</li><li>Commercial use</li><li>Delivery in 10 days</li>
+                        </ul>
+                        <a class="btn btn-secondary price-button" href="contact.html?service=Illustrated%20cover&tier=Starter">Choose Starter</a>
+                    </article>
+                    <article class="price-card price-card-featured">
+                        <div class="price-ribbon">Popular</div>
+                        <div class="price-card-top"><span class="price-tier">02 / Expanded composition</span><h3>Standard</h3><p>More room for character interaction and a richer illustrated scene.</p></div>
+                        <div class="price-amount"><strong>$65</strong><small>USD / project</small></div>
+                        <ul class="price-features">
+                            <li>2 characters</li><li>5 revisions</li><li>Source files included</li><li>High-resolution output</li><li>Background / scene included</li><li>Full-colour artwork</li><li>Full-body characters</li><li>Commercial use</li><li>Delivery in 14 days</li>
+                        </ul>
+                        <a class="btn btn-primary price-button" href="contact.html?service=Illustrated%20cover&tier=Standard">Choose Standard</a>
+                    </article>
+                    <article class="price-card">
+                        <div class="price-card-top"><span class="price-tier">03 / Detailed artwork</span><h3>Advanced</h3><p>A larger character cast and more involved artwork for ambitious cover concepts.</p></div>
+                        <div class="price-amount"><strong>$110</strong><small>USD / project</small></div>
+                        <ul class="price-features">
+                            <li>4 characters</li><li>6 revisions</li><li>Source files included</li><li>High-resolution output</li><li>Background / scene included</li><li>Full-colour artwork</li><li>Full-body characters</li><li>Commercial use</li><li>Delivery in 21 days</li>
+                        </ul>
+                        <a class="btn btn-secondary price-button" href="contact.html?service=Illustrated%20cover&tier=Advanced">Choose Advanced</a>
+                    </article>
+                </div>
+                <p class="pricing-extra-note">All three tiers include the listed features. Additional characters, revisions, detailing and rush delivery can be added below.</p>
+            </div>
+        </section>
+
+        <section class="pricing-section pricing-section-alt" id="photo-typographic">
+            <div class="container">
+                <div class="pricing-heading pricing-heading-left">
+                    <span class="home-label">02 · Image-led design</span>
+                    <h2 class="home-title">Photographic &amp; typographic covers</h2>
+                    <p class="home-intro">Choose the visual approach first, then tell us where the imagery will come from. Pricing appears once both selections are made.</p>
+                </div>
+
+                <div class="cover-choice-wrap" id="coverChoiceWrap">
+                    <div class="choice-group choice-group-centered">
+                        <span class="choice-label">Choose your cover style</span>
+                        <div class="choice-options cover-style-options" role="group" aria-label="Cover style">
+                            <button class="choice-button" type="button" data-cover-style="photocomposition" aria-pressed="false">Photo-composition</button>
+                            <button class="choice-button" type="button" data-cover-style="typographic" aria-pressed="false">Typographic</button>
+                        </div>
+                    </div>
+
+                    <div class="cover-style-description" id="coverStyleDescription" aria-live="polite" hidden>
+                        <h3></h3><p></p>
+                    </div>
+
+                    <div class="choice-group image-source-group choice-group-centered" id="imageSourceGroup" hidden>
+                        <span class="choice-label">How would you like to source the image?</span>
+                        <div class="choice-options image-source-options" role="group" aria-label="Image source">
+                            <button class="choice-button" type="button" data-image-source="free" aria-pressed="false">Free-use images</button>
+                            <button class="choice-button" type="button" data-image-source="licensed" aria-pressed="false">Licensed stock images</button>
+                            <button class="choice-button" type="button" data-image-source="client" aria-pressed="false">I'll provide the images</button>
+                        </div>
+                        <p class="image-source-note" id="imageSourceNote" aria-live="polite"></p>
+                    </div>
+
+                    <div class="pricing-reveal-control" id="pricingRevealControl" hidden>
+                        <span class="reveal-hint">Your selection is ready</span>
+                        <button class="pricing-reveal-button" id="pricingRevealButton" type="button" aria-expanded="false" aria-controls="selectedPricingPanel">
+                            <span class="reveal-button-label">View pricing</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="selectedPricingPanel" class="selected-pricing-panel" hidden>
+                    <div id="photocompositionPanel" class="cover-pricing-panel" hidden>
+                        <div class="pricing-grid photo-package-grid">
+                            <article class="price-card">
+                                <div class="price-card-top"><span class="price-tier">01 / One character</span><h3>Single Character</h3><p>A focused photographic composition built around one character.</p></div>
+                                <div class="price-amount"><span>from</span><strong data-photo-price="$25">$25</strong><small>USD</small></div>
+                                <ul class="price-features"><li>One character included</li><li>High-resolution cover design</li><li>Free source files and editable PSD</li><li>3D cover mockups</li><li>Custom typography included</li><li>4 revision rounds</li><li>Delivery in 7 days</li></ul>
+                                <a class="btn btn-secondary price-button" href="contact.html?service=Photo-composition%20cover&tier=One%20character">Choose this package</a>
+                            </article>
+                            <article class="price-card price-card-featured">
+                                <div class="price-ribbon">Popular</div>
+                                <div class="price-card-top"><span class="price-tier">02 / Two characters</span><h3>Character Duo</h3><p>For covers featuring two central characters in one composition.</p></div>
+                                <div class="price-amount"><span>from</span><strong data-photo-price="$45">$45</strong><small>USD</small></div>
+                                <ul class="price-features"><li>Two characters included</li><li>High-resolution cover design</li><li>Free source files and editable PSD</li><li>3D cover mockups</li><li>Custom typography included</li><li>5 revision rounds</li><li>Delivery in 10 days</li></ul>
+                                <a class="btn btn-primary price-button" href="contact.html?service=Photo-composition%20cover&tier=Two%20characters">Choose this package</a>
+                            </article>
+                            <article class="price-card">
+                                <div class="price-card-top"><span class="price-tier">03 / Four characters</span><h3>Ensemble</h3><p>A larger composition for a group cast or character ensemble.</p></div>
+                                <div class="price-amount"><span>from</span><strong data-photo-price="$65">$65</strong><small>USD</small></div>
+                                <ul class="price-features"><li>Up to four characters included</li><li>High-resolution cover design</li><li>Free source files and editable PSD</li><li>3D cover mockups</li><li>Custom typography included</li><li>6 revision rounds</li><li>Delivery in 14 days</li></ul>
+                                <a class="btn btn-secondary price-button" href="contact.html?service=Photo-composition%20cover&tier=Four%20characters">Choose this package</a>
+                            </article>
+                        </div>
+                        <p class="pricing-extra-note">Each additional character is <strong>$15 USD</strong>. Licensed stock image fees are added separately and confirmed before purchase. If you supply your own images, the package prices above apply; please ensure you have commercial usage rights.</p>
+                    </div>
+
+                    <div id="typographicPanel" class="cover-pricing-panel" hidden>
+                        <div class="typographic-price-card price-card">
+                            <div class="price-card-top"><span class="price-tier">Typography-led design</span><h3>Typographic Cover</h3><p>A clean, title-focused cover built around custom lettering, font pairing, hierarchy and a carefully balanced image or background.</p></div>
+                            <div class="typographic-price-row">
+                                <div data-image-kind="free"><span>Free-use / client-supplied image</span><strong>$20</strong><small>USD per cover</small></div>
+                                <div data-image-kind="licensed" hidden><span>Licensed stock image</span><strong>$35</strong><small>USD per cover</small></div>
+                            </div>
+                            <ul class="price-features"><li>One front-cover design</li><li>Custom title and author typography</li><li>Image treatment and colour coordination</li><li>High-quality final cover export</li></ul>
+                            <p class="pricing-extra-note">Licensed stock imagery is subject to the selected asset's additional licence terms and cost. The exact stock cost is confirmed before purchase.</p>
+                            <a class="btn btn-primary price-button" href="contact.html?service=Typographic%20cover">Request a typographic cover</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section add-ons-section" id="add-ons">
+            <div class="container">
+                <div class="pricing-heading pricing-heading-left">
+                    <span class="home-label">03 · Extra services &amp; publishing formats</span>
+                    <h2 class="home-title">Complete your book package</h2>
+                    <p class="home-intro">Add production time, detailing or print layouts to your cover order. Any third-party image licence is quoted separately.</p>
+                </div>
+                <div class="addons-grid">
+                    <article class="addon-card"><span class="price-tier">Delivery</span><h3>Fast Delivery</h3><strong>+$10–$30</strong><p>Rush delivery pricing depends on the package and the revised deadline. Confirmed before the order begins.</p></article>
+                    <article class="addon-card"><span class="price-tier">Characters</span><h3>Additional Figure</h3><strong>+$15 <small> / +4 days</small></strong><p>Add one more character to an illustrated cover commission.</p></article>
+                    <article class="addon-card"><span class="price-tier">Revisions</span><h3>Additional Revision</h3><strong>+$5 <small> / +1 day</small></strong><p>Add one revision round beyond the number included in your selected package.</p></article>
+                    <article class="addon-card"><span class="price-tier">Social assets</span><h3>Social-media Kit</h3><strong>+$25 <small> / +7 days</small></strong><p>Additional promotional crops and social-ready assets for your book launch.</p></article>
+                    <article class="addon-card"><span class="price-tier">Detailing</span><h3>Enhanced Detailing</h3><strong>+$15 <small> / +3 days</small></strong><p>More attention to small visual elements, textures and finishing details.</p></article>
+                    <article class="addon-card"><span class="price-tier">Detailing</span><h3>Premium Detailing</h3><strong>+$30 <small> / +6 days</small></strong><p>A more involved detailing pass for complex artwork and visual polish.</p></article>
+                    <article class="addon-card"><span class="price-tier">Print add-on</span><h3>Back &amp; Spine Design</h3><strong>$25 <small> / from</small></strong><p>Extend your front cover into a coordinated back-cover and spine layout. Final print setup depends on the publisher's template and book specifications.</p></article>
+                    <article class="addon-card"><span class="price-tier">Promotion</span><h3>1-Minute Promotional Video</h3><strong>$30 <small> / video</small></strong><p>A short promotional video to introduce your book, showcase its cover and create interest around its story.</p></article>
+                </div>
+
+                <div class="format-panel">
+                    <div class="format-panel-heading"><div><span class="price-tier">Production-ready files</span><h3>Available publishing platforms &amp; formats</h3></div><p>Artwork can be prepared to the current size and file specifications of your chosen platform or edition.</p></div>
+                    <div class="format-logo-grid">
+                        <div class="format-logo-item"><img src="images/platform-icons/webnovel.png" alt="" loading="lazy"><span>WebNovel</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/royal-road.png" alt="" loading="lazy"><span>Royal Road</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/wattpad.png" alt="" loading="lazy"><span>Wattpad</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/tapas.png" alt="" loading="lazy"><span>Tapas</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/scribble-hub.png" alt="" loading="lazy"><span>Scribble Hub</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/amazon-kdp.png" alt="" loading="lazy"><span>Amazon KDP eBook</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/ingramspark.png" alt="" loading="lazy"><span>IngramSpark</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/bookvault.png" alt="" loading="lazy"><span>Bookvault</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/ebook.png" alt="" loading="lazy"><span>eBook</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/paperback.png" alt="" loading="lazy"><span>Paperback</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/hardcover.png" alt="" loading="lazy"><span>Hardcover</span></div>
+                        <div class="format-logo-item"><img src="images/platform-icons/webfiction.png" alt="" loading="lazy"><span>Other webfiction platforms</span></div>
+                    </div>
+                    <p class="format-footnote">Paperback and hardcover full-wrap files are prepared using the relevant printer template, trim size and final page count.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section pricing-section-alt" id="thumbnails">
+            <div class="container">
+                <div class="pricing-heading pricing-heading-left">
+                    <span class="home-label">04 · Video artwork</span>
+                    <h2 class="home-title">YouTube thumbnails</h2>
+                    <p class="home-intro">A new visual service is in development. Thumbnail commissions are not open just yet.</p>
+                </div>
+                <div class="coming-soon-panel">
+                    <div class="coming-soon-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="7"></rect><path d="m21 18 10 6-10 6z"></path></svg></div>
+                    <div><span class="price-tier">In development</span><h3>Coming Soon</h3><p>YouTube thumbnail packages will be announced here when the service is ready to take on projects.</p></div>
+                    <span class="coming-soon-status">Not accepting orders</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-process">
+            <div class="container pricing-process-inner">
+                <div>
+                    <span class="home-label">No one-size-fits-all</span>
+                    <h2 class="home-title">Have a bigger idea?</h2>
+                    <p class="home-intro">Multiple characters, additional formats, promotional assets, urgent deadlines or a project outside these packages? Share a few details and arrange a call to discuss the direction.</p>
+                    <div class="pricing-cta-row">
+                        <button class="btn btn-primary" type="button" data-open-project-form>Discuss on a Call <svg class="contact-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.65-3.08 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.07 2.8 2 2 0 0 1 3.06.6h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L7 8.3a16 16 0 0 0 6 6l1.25-1.24a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 21 15.5Z" /></svg></button>
+                        <a class="btn btn-secondary" href="contact.html?service=Custom%20project">Send a message instead</a>
+                    </div>
+                </div>
+                <div class="pricing-process-list">
+                    <div><span>01</span><p><strong>Share the essentials</strong><small>Choose your service, project type and budget.</small></p></div>
+                    <div><span>02</span><p><strong>Pick a time</strong><small>Choose an available slot in the booking calendar.</small></p></div>
+                    <div><span>03</span><p><strong>Plan the project</strong><small>We confirm scope, pricing and timeline together.</small></p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+        <div class="project-dialog-inner">
+            <button class="project-dialog-close" type="button" data-close-project-form aria-label="Close form">&times;</button>
+            <span class="home-label">A quick project introduction</span>
+            <h2 id="projectDialogTitle">Let's discuss your project.</h2>
+            <p class="project-dialog-intro">Share a few details first. Once submitted, you'll be taken to the calendar to choose a call time.</p>
+            <form id="pricingProjectForm">
+                <label for="projectName">Your name</label>
+                <input id="projectName" name="name" type="text" autocomplete="name" placeholder="Name" required>
+
+                <label for="projectEmail">Email address</label>
+                <input id="projectEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="projectService">What do you need?</label>
+                <select id="projectService" name="service" required>
+                    <option value="" selected disabled>Select a service</option>
+                    <option>Illustrated Cover</option>
+                    <option>Photo-composition Cover</option>
+                    <option>Typographic Cover</option>
+                    <option>YouTube Thumbnail</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="projectType">What type of project is it?</label>
+                <select id="projectType" name="projectType" required>
+                    <option value="" selected disabled>Select project type</option>
+                    <option>Single Cover</option>
+                    <option>Multiple Covers</option>
+                    <option>Book Series</option>
+                    <option>Cover Redesign</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="projectBudget">What is your approximate budget?</label>
+                <select id="projectBudget" name="budget" required>
+                    <option value="" selected disabled>Select a budget range</option>
+                    <option>Under $50</option>
+                    <option>$50–$100</option>
+                    <option>$100–$200</option>
+                    <option>$200+</option>
+                </select>
+
+                <p class="project-form-status" id="projectFormStatus" role="status" aria-live="polite"></p>
+                <button class="btn btn-primary project-submit" type="submit"><span>Continue to calendar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+                <p class="project-form-privacy">Your details will be sent to Silence of Scribes before you continue to the booking calendar.</p>
+            </form>
+        </div>
+    </dialog>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Silence of Scribes. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/silenceofscribes/" target="_blank" rel="noreferrer noopener" class="social-link">Instagram</a>
+                <a href="https://youtube.com/@silenceofscribes" target="_blank" rel="noreferrer noopener" class="social-link">YouTube</a>
+                <a href="https://www.fiverr.com/s/bd6y12N" target="_blank" rel="noreferrer noopener" class="social-link">Fiverr</a>
+                <a href="https://bit.ly/4cU90Tj" target="_blank" rel="noreferrer noopener" class="social-link">WebNovel</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./pricing-options.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
