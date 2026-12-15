@@ -6,6 +6,13 @@
     const loader = document.getElementById('loader');
     if (!loader) return; // not on this page, skip
 
+    // Already seen in this tab (refresh / Home icon): no loading screen at all
+    if (document.documentElement.classList.contains('no-loader')) {
+        loader.style.display = 'none';
+        document.body.classList.remove('loading');
+        return;
+    }
+
     document.body.classList.add('loading');
 
     function dismissLoader() {

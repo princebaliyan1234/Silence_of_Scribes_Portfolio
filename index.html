@@ -6,6 +6,20 @@
     <title>Silence of Scribes - Author & Cover Designer</title>
   <link rel="icon" type="image/png" href="images/sos-site-logo1.png">
     <link rel="stylesheet" href="./style.css">
+    <script>
+        /* Loading screen rule: show it on the first visit, in a fresh tab, or when the logo is clicked.
+           Skip it on refresh and when the Home icon is clicked. (sessionStorage = one browser tab.) */
+        (function () {
+            try {
+                var s = window.sessionStorage;
+                if (s.getItem('sosSplashSeen') === '1' && s.getItem('sosForceSplash') !== '1') {
+                    document.documentElement.classList.add('no-loader');
+                }
+                s.removeItem('sosForceSplash');
+                s.setItem('sosSplashSeen', '1');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body class="loading home-page">
     <div id="loader">
@@ -37,6 +51,9 @@
 
     <script src="./nav.js"></script>
 
+    <!-- home page background: cursor-reactive gradient burst (see gradient-bg.js) -->
+    <canvas id="gradient-bg" aria-hidden="true"></canvas>
+
     <div class="animated-bg">
         <div class="star"></div><div class="star"></div><div class="star"></div>
         <div class="star"></div><div class="star"></div><div class="star"></div>
@@ -67,24 +84,27 @@
                 </div>
                 <h1 class="home-hero-title fade-in-delay-1">Illustrated covers for web novel and light novel authors.</h1>
                 <p class="home-hero-sub fade-in-delay-2">Characters, background and title, drawn for your story.</p>
-                <div class="hero-buttons fade-in-delay-3">
-                    <a href="contact.html" class="btn btn-primary">Order a cover</a>
-                    <a href="covers.html" class="btn btn-secondary">See covers</a>
-                </div>
             </div>
         </div>
-        <div class="home-platforms">
-            <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ico-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol><symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></symbol><symbol id="ico-quill" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 4-13 11l-2 5 5-2c7-1 11-6 10-14z"/><path d="M9 15l7-7"/></symbol><symbol id="ico-tapas" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9h8M12 9v7"/></symbol></defs></svg>
-            <span class="home-platforms-label">Made for</span>
-            <div class="home-marquee home-marquee-platforms" style="--dur:36s;--shift:-25%"><div class="home-marquee-track"><div class="home-marquee-set"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div></div></div>
+        <!-- the two buttons sit at the far left and far right of the first screen -->
+        <div class="hero-buttons hero-buttons-split fade-in-delay-3">
+            <a href="contact.html" class="btn btn-primary">Order a cover</a>
+            <a href="covers.html" class="btn btn-secondary">See covers</a>
         </div>
     </section>
+
+
+    <!-- "MADE FOR" STRIP: its own band between the first and second screen -->
+    <div class="home-platforms" id="platforms">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ico-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></symbol><symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></symbol><symbol id="ico-quill" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 4-13 11l-2 5 5-2c7-1 11-6 10-14z"/><path d="M9 15l7-7"/></symbol><symbol id="ico-tapas" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9h8M12 9v7"/></symbol></defs></svg>
+        <span class="home-platforms-label">Made for</span>
+        <div class="home-marquee home-marquee-platforms" style="--dur:36s;--shift:-25%"><div class="home-marquee-track"><div class="home-marquee-set"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div><div class="home-marquee-set" aria-hidden="true"><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-crown"/></svg>Royal Road</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"/></svg>Webnovel</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-quill"/></svg>Scribble Hub</span><span class="home-platform"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-tapas"/></svg>Tapas</span></div></div></div>
+    </div>
 
     <!-- TOPIC 2: REVIEWS (real reviews from covers.html, drifting sideways) -->
     <section class="home-section home-reviews" id="reviews">
         <div class="container">
             <div class="home-head scroll-reveal">
-                <span class="home-label">What authors say</span>
                 <h2 class="home-title">Hear it from the authors.</h2>
                 <p class="home-intro">Every cover here was made for a real web novel.</p>
             </div>
@@ -98,33 +118,30 @@
     </section>
 
     <!-- TOPIC 3: WHAT RESULTS LOOK LIKE
-         On wide screens the stage is pinned: the title shows first, then the grid tiles arrive one by one
-         (zoomed in, then shrinking into place) while you scroll. On phones / reduced motion it is a plain grid. -->
+         Title on top, then a slow horizontal strip of covers. The middle 4 are sharp;
+         the covers at the left and right ends blur and fade one by one (see the script at the bottom). -->
     <section class="home-work" id="work">
-        <div class="home-stage">
-            <div class="home-work-top">
-                <div class="home-work-focus">
-                    <div class="home-head">
-                    <span class="home-label">Our work</span>
-                    <h2 class="home-title">What result looks like with us</h2>
-                    <p class="home-intro">We pick the uniqueness and essence of the story, visualise it and put it on the cover.</p>
-                </div>
+        <div class="home-head">
+            <h2 class="home-title">What result looks like with us</h2>
+            <p class="home-intro">We pick the uniqueness and essence of the story, visualise it and put it on the cover.</p>
+        </div>
+        <div class="work-carousel">
+            <div class="work-track">
+                <div class="work-set">
+                    <a href="covers.html" class="work-card"><img data-img="coldSteelMac" alt="Cold Steel Mac cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="firstDate" alt="First Date: Oblivion cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="talentless" alt="Talentless Perspective cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="pirateArchmage" alt="Pirate Archmage Pee Za Sauce cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="lapsedLease" alt="The Lapsed Lease cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="soldierSystem" alt="Soldier System cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="carioncraft" alt="Carioncraft cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="firefliesOfDawn1" alt="Fireflies of Dawn cover" loading="lazy"></a>
+                    <a href="covers.html" class="work-card"><img data-img="curseOfGoldenSoul1" alt="Curse of Golden Soul cover" loading="lazy"></a>
                 </div>
             </div>
-            <div class="home-bento-wrap">
-                <div class="home-bento">
-                <a href="covers.html" class="home-tile tw"><img class="tile-img" data-img="coldSteelMacSpread" alt="Cold Steel Mac full wrap with back cover and spine" style="--z:1;--o:50% 50%;object-position:50% 50%"><span class="home-tile-label">Back &amp; spine &middot; Cold Steel Mac</span></a>
-                <a href="covers.html" class="home-tile ta"><img class="tile-img" data-img="talentless" alt="Character art from Talentless Perspective" style="--z:1.55;--o:50% 15%;object-position:50% 0%"><span class="home-tile-label">Character art</span></a>
-                <a href="covers.html" class="home-tile tb"><img class="tile-img" data-img="firstDate" alt="Character art from First Date: Oblivion" style="--z:1.4;--o:50% 22%;object-position:50% 0%"><span class="home-tile-label">Character art</span></a>
-                <a href="covers.html" class="home-tile tc"><img class="tile-img" data-img="coldSteelMac" alt="Cold Steel Mac title art" style="--z:1;--o:50% 50%;object-position:50% 84%"><span class="home-tile-label">Title art</span></a>
-                <a href="covers.html" class="home-tile home-tile-fan td" aria-label="Covers"><img class="fan-a" data-img="soldierSystem" alt=""><img class="fan-b" data-img="coldSteelMac" alt=""><img class="fan-c" data-img="pirateArchmage" alt=""><span class="home-tile-label">Covers</span></a>
-                <a href="covers.html" class="home-tile te"><img class="tile-img" data-img="soldierSystem" alt="Soldier System title art" style="--z:1;--o:50% 50%;object-position:50% 92%"><span class="home-tile-label">Title art</span></a>
-                <a href="covers.html" class="home-tile home-tile-fan tf" aria-label="Covers"><img class="fan-a" data-img="firefliesOfDawn1" alt=""><img class="fan-b" data-img="curseOfGoldenSoul1" alt=""><span class="home-tile-label">Covers</span></a>
-                </div>
-                <a href="covers.html" class="home-portfolio-edge" aria-label="Click to view portfolio">
-                    <span class="home-portfolio-hint">Click to view portfolio <span class="home-portfolio-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-                </a>
-            </div>
+        </div>
+        <div class="home-cta-row">
+            <a href="covers.html" class="btn btn-primary">View full portfolio</a>
         </div>
     </section>
 
@@ -132,7 +149,6 @@
     <section class="home-section" id="services">
         <div class="container">
             <div class="home-head scroll-reveal">
-                <span class="home-label">Services</span>
                 <h2 class="home-title">Our Deliverables</h2>
                 <p class="home-intro">Services we offer</p>
             </div>
@@ -166,7 +182,6 @@
                     <p>Thumbnails for trading and gaming channels.</p>
                 </article>
             </div>
-            <p class="home-note scroll-reveal">Also: icons, banners, reference sheets, bookmarks and author logos.</p>
         </div>
     </section>
 
@@ -174,7 +189,6 @@
     <section class="home-section home-section-alt" id="included">
         <div class="container">
             <div class="home-head scroll-reveal">
-                <span class="home-label">The difference</span>
                 <h2 class="home-title">What we do and others don't</h2>
             </div>
             <div class="home-compare scroll-reveal">
@@ -302,9 +316,31 @@
 
     <!-- TOPIC 8: CLOSING CTA (full screen height) -->
     <section class="home-section home-closing" id="order">
+        <!-- background: glowing "SOS" in thick rounded letters with a colour sweep running through them (sos-bg.js; the SVG is only a fallback) -->
+        <div class="sos-bg" aria-hidden="true">
+            <canvas id="sos-canvas"></canvas>
+            <!-- fallback when WebGL is not available: the same letters, flat, with a colour gradient -->
+            <svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <defs>
+                    <linearGradient id="sosGrad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="900" y2="0">
+                        <stop offset="0"    stop-color="#ff6b35"/>
+                        <stop offset="0.22" stop-color="#ffb347"/>
+                        <stop offset="0.42" stop-color="#ff5a86"/>
+                        <stop offset="0.62" stop-color="#c61fa0"/>
+                        <stop offset="0.80" stop-color="#6d2fe0"/>
+                        <stop offset="1"    stop-color="#e8214f"/>
+                    </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#sosGrad)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M284.0,106.0 L284.0,70.0 Q284.0,34.0 248.0,34.0 L140.0,34.0 Q100.0,34.0 100.0,74.0 L100.0,143.8 Q100.0,170.0 124.1,180.5 L259.9,239.5 Q284.0,250.0 284.0,276.2 L284.0,346.0 Q284.0,386.0 244.0,386.0 L136.0,386.0 Q100.0,386.0 100.0,350.0 L100.0,314.0"/>
+                    <path d="M532.0,34.0 Q572.0,34.0 572.0,74.0 L572.0,346.0 Q572.0,386.0 532.0,386.0 L428.0,386.0 Q388.0,386.0 388.0,346.0 L388.0,74.0 Q388.0,34.0 428.0,34.0 Z"/>
+                    <path d="M860.0,106.0 L860.0,70.0 Q860.0,34.0 824.0,34.0 L716.0,34.0 Q676.0,34.0 676.0,74.0 L676.0,143.8 Q676.0,170.0 700.1,180.5 L835.9,239.5 Q860.0,250.0 860.0,276.2 L860.0,346.0 Q860.0,386.0 820.0,386.0 L712.0,386.0 Q676.0,386.0 676.0,350.0 L676.0,314.0"/>
+                </g>
+            </svg>
+        </div>
         <div class="container scroll-reveal">
             <h2 class="home-title">Ready for your cover?</h2>
-            <p class="home-intro">Tell us about your story and we'll start with the linework. Packages start at $35.</p>
+            <p class="home-intro">Tell us about your story and we'll start with the linework.</p>
             <div class="home-closing-actions">
                 <a href="contact.html" class="btn btn-primary">Order a cover</a>
                 <a href="https://www.fiverr.com/manga_infinity/design-a-professional-webnovel-covers-with-title-that-fits" target="_blank" rel="noreferrer noopener" class="btn btn-secondary">See pricing options</a>
@@ -328,6 +364,8 @@
     <script src="./images.js"></script>
     <script src="./projects.js"></script>
     <script src="./main.js"></script>
+    <script src="./gradient-bg.js"></script>
+    <script src="./sos-bg.js"></script>
     <script>
         /* If an author picture cannot load, drop it so the letter circle underneath shows cleanly */
         document.addEventListener('DOMContentLoaded', function () {
@@ -338,56 +376,36 @@
         });
     </script>
     <script>
-        /* Covers section (wide screens): while the pinned stage scrolls, the heading blurs and the tiles
-           arrive one by one, zoomed in first, then shrinking into place. The right-edge hint follows the mouse. */
+        /* Covers strip: copy the set once so the loop never shows a gap, then blur + fade
+           each cover on its own as it slides out of the sharp middle zone (4 covers wide). */
         (function () {
-            var section = document.getElementById('work');
-            if (!section) return;
-            var tiles = [].slice.call(section.querySelectorAll('.home-tile'));
-            var edge = section.querySelector('.home-portfolio-edge');
-            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-            var wide = window.matchMedia('(min-width: 901px)');
-            var START = 0.08, GAP = 0.115, LEN = 0.15, ZOOM = 0.9;   /* timing along the scroll (0 to 1) and how big a tile starts */
-            var active = false, ticking = false;
-            function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-            function render() {
-                ticking = false;
-                var r = section.getBoundingClientRect();
-                var P = clamp(-r.top / (r.height - window.innerHeight));
-                tiles.forEach(function (el, i) {
-                    var t = clamp((P - (START + i * GAP)) / LEN);
-                    var e = 1 - Math.pow(1 - t, 3);
-                    el.style.setProperty('--sc', (1 + ZOOM * (1 - e)).toFixed(3));
-                    el.style.setProperty('--op', Math.min(1, t / 0.3).toFixed(3));
-                    el.style.pointerEvents = t >= 0.4 ? '' : 'none';
-                    if (i === 0) section.style.setProperty('--p', e.toFixed(3));
+            var carousel = document.querySelector('.work-carousel');
+            var set = document.querySelector('.work-set');
+            if (!carousel || !set) return;
+            var copy = set.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+            set.parentNode.appendChild(copy);
+            if (window.applyImages) window.applyImages();
+
+            var cards = [].slice.call(carousel.querySelectorAll('.work-card'));
+            var MAX_BLUR = 9, MIN_OPACITY = 0.2;
+            function update() {
+                var r = carousel.getBoundingClientRect();
+                var mid = r.left + r.width / 2;
+                var cw = cards[0].getBoundingClientRect().width;
+                var gap = parseFloat(getComputedStyle(set).columnGap) || 0;
+                var half = (4 * cw + 3 * gap) / 2;          /* half-width of the sharp zone */
+                cards.forEach(function (el) {
+                    var b = el.getBoundingClientRect();
+                    var out = Math.abs(b.left + b.width / 2 - mid) - half;      /* a cover stays sharp until its centre leaves the zone */
+                    var t = Math.min(1, Math.max(0, out / (cw * 0.85)));
+                    el.style.setProperty('--b', (t * MAX_BLUR).toFixed(2) + 'px');
+                    el.style.setProperty('--o', (1 - t * (1 - MIN_OPACITY)).toFixed(3));
                 });
+                requestAnimationFrame(update);
             }
-            function request() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
-            function setMode() {
-                var on = wide.matches && !reduce.matches;
-                if (on === active) return;
-                active = on;
-                section.classList.toggle('is-scrolly', on);
-                if (on) {
-                    window.addEventListener('scroll', request, { passive: true });
-                    render();
-                } else {
-                    window.removeEventListener('scroll', request);
-                    tiles.forEach(function (el) {
-                        el.style.removeProperty('--sc'); el.style.removeProperty('--op'); el.style.pointerEvents = '';
-                    });
-                    section.style.removeProperty('--p');
-                }
-            }
-            window.addEventListener('resize', function () { setMode(); if (active) request(); });
-            setMode();
-            if (edge) {
-                edge.addEventListener('mousemove', function (e) {
-                    var r = edge.getBoundingClientRect();
-                    edge.style.setProperty('--y', (e.clientY - r.top) + 'px');
-                });
-            }
+            requestAnimationFrame(update);
         })();
     </script>
 </body>

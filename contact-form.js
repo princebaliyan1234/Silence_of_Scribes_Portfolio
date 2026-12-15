@@ -23,6 +23,21 @@ document.addEventListener('DOMContentLoaded', () => {
         fit();
     });
 
+    // ── Prefill from the pricing page (?service=&tier=&details=) ──────────
+    const params = new URLSearchParams(location.search);
+    const services = {
+        'Illustrated cover': 'An illustrated cover',
+        'Photo-composition cover': 'A photographic cover',
+        'Typographic cover': 'A typographic cover',
+        'Custom project': 'Something else',
+    };
+    if (services[params.get('service')]) form.elements['subject'].value = services[params.get('service')];
+    const prefill = params.get('details') || (params.get('tier') ? `Package: ${params.get('tier')}` : '');
+    if (prefill) {
+        form.elements['message'].value = prefill;
+        form.elements['message'].rows = Math.min(prefill.split('\n').length + 1, 12);
+    }
+
     // A chosen dropdown looks "filled in"
     form.querySelectorAll('select.cx-blank').forEach((sel) => {
         const mark = () => sel.classList.toggle('is-filled', sel.value !== '');

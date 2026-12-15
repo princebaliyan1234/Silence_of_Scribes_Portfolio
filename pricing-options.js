@@ -33,6 +33,24 @@
     let selectedSource = null;
     let hasOpenedPricingBefore = false;
 
+    // Glow + rising particles layer inside each option button (visible when selected)
+    function addFx(element) {
+        const fx = document.createElement('span');
+        fx.className = 'choice-fx';
+        fx.setAttribute('aria-hidden', 'true');
+        for (let n = 0; n < 10; n++) {
+            const dot = document.createElement('i');
+            dot.style.setProperty('--x', `${8 + n * 9}%`);
+            dot.style.setProperty('--s', `${2 + (n % 3)}px`);
+            dot.style.setProperty('--d', `${1.5 + (n % 4) * 0.35}s`);
+            dot.style.setProperty('--delay', `${-((n * 7) % 10) * 0.23}s`);
+            fx.appendChild(dot);
+        }
+        element.appendChild(fx);
+    }
+    window.sosAddFx = addFx; // the package builder uses the same glow
+    [...styleButtons, ...sourceButtons].forEach(addFx);
+
     function setSelectedButtons(buttons, attribute, value) {
         buttons.forEach(button => {
             const selected = button.dataset[attribute] === value;
@@ -57,8 +75,8 @@
         if (!sourceNote || !selectedSource) return;
 
         if (selectedSource === 'licensed') {
-            sourceNote.textContent = selectedStyle === 'typographic'
-                ? 'The typographic cover rate is $35 per cover when a licensed stock image is used. The selected image licence fee may be additional and will be confirmed before purchase.'
+            sourceNote.innerHTML = selectedStyle === 'typographic'
+                ? 'A typographic cover with a licensed stock image is <strong>$35 per cover</strong>. Any licence fee for the image may be extra, and we\'ll confirm the amount with you before buying it.'
                 : 'Photo-composition package prices stay the same. The selected stock image licence fee is added separately and confirmed before purchase.';
         } else if (selectedSource === 'client') {
             sourceNote.textContent = 'The free-use image rate applies when you provide the images. Please make sure you have permission to use them commercially.';
@@ -76,9 +94,13 @@
 
         document.querySelectorAll('[data-photo-price]').forEach(price => {
             const basePrice = price.dataset.photoPrice;
-            price.textContent = selectedSource === 'licensed'
-                ? `${basePrice} + licence`
-                : basePrice;
+            price.textContent = basePrice;
+            price.parentElement.querySelector('em')?.remove();
+            if (selectedSource === 'licensed') {
+                const extra = document.createElement('em');
+                extra.textContent = '+ licence';
+                price.parentElement.appendChild(extra);
+            }
         });
 
         typographyPanel.querySelectorAll('[data-image-kind]').forEach(option => {
@@ -143,7 +165,7 @@
 
         if (shouldExpand) {
             window.requestAnimationFrame(() => {
-                selectedPricingPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                revealControl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         }
     });

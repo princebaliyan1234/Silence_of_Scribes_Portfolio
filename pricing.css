@@ -12,43 +12,32 @@
 }
 
 .pricing-hero {
-    min-height: 72vh;
-    min-height: 72svh;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     text-align: center;
-    padding: 10rem 0 5rem;
+    padding: 7rem 0 2rem;
     position: relative;
 }
 
 .pricing-hero .container {
-    max-width: 900px;
+    max-width: 1100px;
 }
 
 .pricing-hero .home-hero-title {
-    margin: 1rem auto 1.2rem;
-    font-size: clamp(2.8rem, 7vw, 5.7rem);
-    line-height: 1.02;
-    letter-spacing: -0.055em;
-}
-
-.pricing-hero .home-hero-title span {
-    background: linear-gradient(110deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    margin: .6rem auto 1.2rem;
+    /* scales with both width and height so the first screen always fits */
+    font-size: clamp(2.3rem, min(6vw, 11vh), 5.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    color: #fff;
 }
 
 .pricing-hero .home-hero-sub {
     max-width: 650px;
     margin: 0 auto 2rem;
-}
-
-.pricing-note {
-    margin: 1.2rem auto 0;
-    color: var(--text-secondary);
-    font-size: .82rem;
-    max-width: 620px;
 }
 
 .pricing-section {
@@ -289,7 +278,7 @@
 }
 
 @media (max-width: 600px) {
-    .pricing-hero { min-height: auto; padding: 8.5rem 0 4rem; }
+    .pricing-hero { padding: 6.5rem 0 2rem; }
     .pricing-hero .container,
     .pricing-section .container,
     .pricing-process .container { padding-left: 1.25rem; padding-right: 1.25rem; }
@@ -1067,4 +1056,424 @@
     .pricing-page .selected-pricing-panel.is-first-reveal { animation: none !important; }
     .pricing-page .pricing-reveal-button,
     .pricing-page .pricing-reveal-button svg { transition: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Selected-button glow, highlighted rate note and in-box pricing
+---------------------------------------------------------------------------- */
+.pricing-page .choice-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.pricing-page .choice-button.is-selected {
+    border-color: rgba(255,107,53,.65);
+    background: rgba(255,255,255,.05);
+    box-shadow: inset 0 -8px 16px -8px rgba(255,107,53,.7), 0 8px 24px rgba(255,107,53,.14);
+}
+
+.pricing-page .choice-fx {
+    position: absolute;
+    inset: 0;
+    z-index: -1;               /* stays behind the button label */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.pricing-page .choice-fx::before {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;            /* lower part only, never the whole button */
+    background: radial-gradient(ellipse 65% 100% at 50% 100%, rgba(255,107,53,.75), rgba(255,154,86,.22) 55%, transparent 80%);
+}
+
+.pricing-page .choice-fx i {
+    position: absolute;
+    bottom: -4px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #ffb185;
+    box-shadow: 0 0 6px 1px var(--primary-color);
+    opacity: 0;
+}
+
+.pricing-page .choice-button.is-selected .choice-fx { opacity: 1; }
+
+.pricing-page .choice-button.is-selected .choice-fx i {
+    animation: choice-particle var(--d) linear var(--delay) infinite;
+}
+
+@keyframes choice-particle {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(6px, -30px); opacity: 0; }
+}
+
+/* fixed values (no CSS variables) let the browser run these off the main thread */
+@keyframes choice-particle-left {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(-6px, -30px); opacity: 0; }
+}
+
+.pricing-page .choice-button.is-selected .choice-fx i:nth-child(even),
+.pricing-page .builder-summary.is-fed .choice-fx i:nth-child(even) { animation-name: choice-particle-left; }
+
+/* many tiles can be selected at once, so the builder uses half the particles */
+.pricing-page .builder .choice-fx i:nth-child(3n),
+.pricing-page .builder .choice-fx i:nth-child(5n + 1) { display: none; }
+
+.pricing-page .image-source-note {
+    margin: 1.2rem auto 0;
+    padding: .9rem 1.25rem;
+    border: 1px solid rgba(255,107,53,.28);
+    border-radius: 14px;
+    background: rgba(255,107,53,.09);
+    color: #e9ddd7;
+}
+
+.pricing-page .image-source-note:empty { display: none; }
+.pricing-page .image-source-note strong { color: #fff; }
+
+.pricing-page .cover-choice-wrap { max-width: 1100px; }
+
+.pricing-page .pricing-reveal-control { scroll-margin-top: 110px; }
+
+.pricing-page .selected-pricing-panel {
+    margin-top: 1.6rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.pricing-page .selected-pricing-panel .price-card { padding: 1.8rem 1.4rem 1.5rem; }
+
+.pricing-page .price-amount em {
+    display: inline-block;
+    margin-left: .4rem;
+    font-size: .85rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pricing-page .choice-button.is-selected .choice-fx i { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Cover-type switch
+---------------------------------------------------------------------------- */
+.pricing-page .kind-switch {
+    padding: 4.5rem 1.25rem 0;
+    text-align: center;
+    scroll-margin-top: 90px;
+}
+.pricing-page .kind-switch h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.03em; margin-bottom: 1.3rem; }
+.pricing-page .kind-switch p { margin: 1rem auto 0; max-width: 520px; color: var(--text-secondary); font-size: .9rem; }
+
+.pricing-page .kind-toggle {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(400px, 100%);
+    padding: 6px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    background: #141414;
+}
+.pricing-page .kind-pill {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc(50% - 6px);
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 0 24px rgba(255,107,53,.45);
+}
+.pricing-page .kind-toggle[data-active="1"] .kind-pill { transform: translateX(100%); }
+.pricing-page .kind-toggle button {
+    position: relative;
+    min-height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #aaa;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pricing-page .kind-toggle button[aria-selected="true"] { color: #fff; }
+.pricing-page .kind-toggle button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.pricing-page .kind-switch + .pricing-section,
+.pricing-page #photo-typographic { padding-top: 3.5rem; border: 0; }
+
+/* --------------------------------------------------------------------------
+   Package builder
+---------------------------------------------------------------------------- */
+.pricing-page .builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.5rem;
+    align-items: start;
+}
+.pricing-page .builder-step + .builder-step { margin-top: 2rem; }
+.pricing-page .builder-step h3 { font-size: 1.05rem; margin-bottom: .8rem; }
+.pricing-page .builder-chips { display: flex; flex-wrap: wrap; gap: .7rem; }
+.pricing-page .builder-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; }
+.pricing-page .builder .choice-button { width: auto; }
+.pricing-page .builder .builder-tile {
+    width: 100%;
+    min-height: 92px;
+    padding: 1rem 1.1rem 1.15rem;
+    border-radius: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+.pricing-page .tile-meta { font-size: .8rem; font-weight: 500; color: #bdbdbd; line-height: 1.45; }
+.pricing-page .builder-tile[data-count]:not([data-count=""])::after {
+    content: attr(data-count);
+    position: absolute;
+    top: .7rem;
+    right: .9rem;
+    color: var(--secondary-color);
+}
+
+.pricing-page .builder-summary {
+    position: sticky;
+    top: 100px;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.4rem 1.6rem;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 22px;
+    background: #0e0e0e;
+}
+.pricing-page .summary-head { display: flex; justify-content: space-between; align-items: center; }
+.pricing-page .summary-head h3 { font-size: 1.2rem; }
+.pricing-page .summary-link { border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; }
+.pricing-page .summary-list { list-style: none; margin: .8rem 0; min-height: 3rem; }
+.pricing-page .summary-list li { display: flex; align-items: center; gap: .6rem; padding: .15rem 0; }
+.pricing-page .summary-list .summary-empty { color: var(--text-secondary); border: 0; }
+.pricing-page .line-label { flex: 1; }
+.pricing-page .line-value { font-weight: 700; white-space: nowrap; }
+.pricing-page .line-remove { width: 24px; height: 24px; flex: none; border: 0; border-radius: 50%; background: rgba(255,255,255,.07); color: #ccc; cursor: pointer; }
+.pricing-page .summary-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; }
+.pricing-page .summary-total span { width: 100%; font-size: .8rem; color: var(--text-secondary); }
+.pricing-page .summary-total strong { display: inline-block; font-size: 2.2rem; letter-spacing: -.04em; line-height: 1.2; }
+.pricing-page .summary-total small { color: var(--text-secondary); }
+.pricing-page .summary-days { font-size: .84rem; color: #ddd; }
+.pricing-page .summary-note { font-size: .78rem; color: var(--text-secondary); margin: .3rem 0 1rem; }
+.pricing-page .summary-peek { display: none; }
+.pricing-page #summarySend { margin: 0; flex: none; }
+.pricing-page #summarySend.is-disabled { opacity: .4; box-shadow: none; pointer-events: none; }
+
+/* Arrival effect. The glow and flash are pre-painted layers that only fade,
+   so the browser can animate them without repainting the panel. */
+.pricing-page .builder-summary::before,
+.pricing-page .builder-summary::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+}
+.pricing-page .builder-summary::before {        /* soft glow that lingers */
+    border: 1px solid rgba(255,107,53,.8);
+    box-shadow: inset 0 -26px 40px -22px rgba(255,107,53,.75), 0 0 34px rgba(255,107,53,.28);
+    transition: opacity .6s ease;
+}
+.pricing-page .builder-summary::after {         /* quick flash on impact */
+    z-index: -1;
+    background: radial-gradient(ellipse 90% 70% at 50% 55%, rgba(255,177,133,.55), rgba(255,107,53,.22) 55%, transparent 80%);
+    box-shadow: 0 0 55px 6px rgba(255,107,53,.45);
+}
+.pricing-page .builder-summary.is-fed::before { opacity: 1; transition-duration: .15s; }
+.pricing-page .builder-summary .choice-fx { overflow: hidden; border-radius: inherit; transition-duration: .5s; }
+.pricing-page .builder-summary.is-fed .choice-fx { opacity: 1; }
+.pricing-page .builder-summary .choice-fx::before { inset: 68% 0 0; opacity: .55; }
+.pricing-page .builder-summary.is-fed .choice-fx i { animation: choice-particle var(--d) linear var(--delay) infinite; }
+.pricing-page .builder .choice-button { backdrop-filter: none; }   /* blur is costly while squeezing */
+
+.fly-star {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+.fly-star i { position: absolute; inset: 0; }
+.fly-star .spark {                /* starts as a round spark... */
+    inset: 22%;
+    border-radius: 50%;
+    background: #ffd2bb;
+    box-shadow: 0 0 8px 3px rgba(255,107,53,.8);
+}
+.fly-star .shape {                /* ...and turns into a star */
+    background: radial-gradient(circle, #fff 0 12%, #ffb185 30%, #ff6b35 75%);
+    clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.pricing-page .formats-section { padding-top: 0; }
+
+@media (max-width: 900px) {
+    .pricing-page .builder { display: block; }
+    .pricing-page .builder-summary {
+        top: auto;
+        bottom: .6rem;
+        z-index: 20;
+        margin-top: 1.5rem;
+        padding: .9rem 1rem 1rem;
+        box-shadow: 0 -8px 40px rgba(0,0,0,.7);
+    }
+    .pricing-page .summary-peek { display: block; position: absolute; top: .95rem; right: 4.6rem; }
+    .pricing-page .summary-total strong { font-size: 1.6rem; }
+    .pricing-page .summary-total span { width: auto; }
+    .pricing-page .builder-summary:not(.is-open) :is(.summary-list, .summary-days, .summary-note) { display: none; }
+    .pricing-page #summarySend { margin-top: .5rem; padding-top: .65rem; padding-bottom: .65rem; }
+}
+@media (max-width: 520px) {
+    .pricing-page .builder-tiles { grid-template-columns: 1fr 1fr; }
+    .pricing-page .builder .builder-tile { padding: .8rem .8rem 1rem; }
+    .pricing-page .builder-chips .choice-button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    
+    .pricing-page .builder-summary .choice-fx i { animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   Type scale: 16px base, each step 1.25x the one below (major third)
+---------------------------------------------------------------------------- */
+.pricing-page {
+    --fs-s: .8rem;        /* 12.8px  meta, fine print      */
+    --fs-base: 1rem;      /* 16px    body, buttons         */
+    --fs-m: 1.25rem;      /* 20px    lead text, sub-heads  */
+    --fs-l: 1.563rem;     /* 25px    card titles           */
+    --fs-xl: 1.953rem;    /* 31px    totals                */
+    --fs-2xl: 2.441rem;   /* 39px    section titles        */
+    --fs-3xl: 3.052rem;   /* 49px    prices, main questions */
+    --fs-4xl: 4.768rem;   /* 76px    page title            */
+}
+
+.pricing-page .pricing-hero .home-hero-title { font-size: clamp(var(--fs-2xl), min(6vw, 11vh), var(--fs-4xl)); }
+.pricing-page .pricing-hero .home-hero-sub { font-size: var(--fs-m); }
+
+/* level 1: the big questions.  level 2: titles inside them */
+.pricing-page .kind-switch h2,
+.pricing-page .builder-section .home-title,
+.pricing-page .pricing-process .home-title { font-size: clamp(var(--fs-xl), 5vw, var(--fs-3xl)); line-height: 1.15; letter-spacing: -.035em; }
+.pricing-page .kind-switch h2 { margin-bottom: 1.8rem; }
+.pricing-page .pricing-heading .home-title,
+.pricing-page .project-dialog h2 { line-height: 1.15; }
+.pricing-page #illustrated-covers .home-title,
+.pricing-page #photo-typographic .home-title,
+.pricing-page #thumbnails .home-title { font-size: clamp(var(--fs-l), 4vw, var(--fs-2xl)); margin-top: 0; }
+.pricing-page .project-dialog h2 { font-size: var(--fs-xl); }
+
+.pricing-page .home-intro { font-size: var(--fs-base); line-height: 1.65; }
+.pricing-page .builder-section .home-intro { font-size: var(--fs-m); }
+
+.pricing-page .price-card h3,
+.pricing-page .coming-soon-panel h3,
+.pricing-page .format-panel-heading h3 { font-size: var(--fs-l); line-height: 1.25; margin-top: 0; }
+.pricing-page .choice-label,
+.pricing-page .cover-style-description h3,
+.pricing-page .builder-step h3,
+.pricing-page .summary-head h3,
+.pricing-page .kind-toggle button { font-size: var(--fs-m); }
+
+.pricing-page .price-amount strong,
+.pricing-page .typographic-price-row strong { font-size: var(--fs-3xl); }
+.pricing-page .summary-total strong { font-size: var(--fs-xl); }
+
+.pricing-page .price-card-top p,
+.pricing-page .price-features,
+.pricing-page .price-button,
+.pricing-page .btn,
+.pricing-page .choice-button,
+.pricing-page .cover-style-description p,
+.pricing-page .image-source-note,
+.pricing-page .pricing-extra-note,
+.pricing-page .pricing-reveal-button,
+.pricing-page .coming-soon-panel p,
+.pricing-page .format-panel p,
+.pricing-page .format-logo-item,
+.pricing-page .summary-list li,
+.pricing-page .summary-days,
+.pricing-page .pricing-process-list strong,
+.pricing-page .footer p,
+.pricing-page .social-link,
+.pricing-page .project-dialog-intro,
+.pricing-page #pricingProjectForm label,
+.pricing-page #pricingProjectForm input,
+.pricing-page #pricingProjectForm select,
+.pricing-page .project-form-status { font-size: var(--fs-base); }
+
+.pricing-page .tile-meta,
+.pricing-page .price-amount > span,
+.pricing-page .price-amount small,
+.pricing-page .price-amount em,
+.pricing-page .price-ribbon,
+.pricing-page .typographic-price-row span,
+.pricing-page .typographic-price-row small,
+.pricing-page .summary-total span,
+.pricing-page .summary-total small,
+.pricing-page .summary-note,
+.pricing-page .summary-link,
+.pricing-page .line-remove,
+.pricing-page .coming-soon-status,
+.pricing-page .format-panel .format-footnote,
+.pricing-page .pricing-process-list small,
+.pricing-page .pricing-process-list > div > span,
+.pricing-page .project-form-privacy { font-size: var(--fs-s); }
+
+/* --------------------------------------------------------------------------
+   No divider lines
+---------------------------------------------------------------------------- */
+.pricing-page .cover-style-description,
+.pricing-page .image-source-group,
+.pricing-page .selected-pricing-panel { border-top: 0; }
+.pricing-page .image-source-group { padding-top: .6rem; }
+.pricing-page .selected-pricing-panel { padding-top: 0; }
+.pricing-page .price-amount { border-bottom: 0; padding-bottom: 0; }
+.pricing-page .pricing-process-list > div { border-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   Bookmark-shaped package cards
+---------------------------------------------------------------------------- */
+.pricing-page .price-card {
+    --notch: 34px;
+    --edge: rgba(255,255,255,.16);
+    isolation: isolate;
+    padding-bottom: calc(var(--notch) + 1.6rem);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--edge);          /* shows as a 1px outline */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--notch)), 0 100%);
+}
+.pricing-page .price-card-featured { --edge: var(--primary-color); }
+.pricing-page .price-card::before {
+    inset: 1px;
+    z-index: -1;
+    background: radial-gradient(ellipse 80% 35% at 0% 0%, rgba(255,107,53,.16), transparent 75%), #0f0f0f;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--notch)), 0 100%);
+}
+.pricing-page .selected-pricing-panel .price-card { padding-bottom: calc(var(--notch) + 1.5rem); }
+.pricing-page .project-dialog-close { font-size: var(--fs-l); }
+
+/* extra room under the options so the sticky summary stays fully below the navbar */
+@media (min-width: 901px) {
+    .pricing-page .builder-section { padding-bottom: 0; }
+    .pricing-page .builder-options { padding-bottom: 11rem; }
 }

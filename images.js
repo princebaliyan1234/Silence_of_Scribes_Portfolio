@@ -44,6 +44,7 @@ window.IMAGES = {
     firefliesOfDawn1:  'images/fireflies-of-dawn.png',
     // Curse of Golden Soul
     curseOfGoldenSoul1: 'images/curse-of-golden-soul.jpg',
+    ironOath: 'images/clients/iron-oath.jpg',
     // ── HAND-DRAWN COVERS ───────────────────────────────────
     // Battle Gear Tournament (Hand-drawn, client commission)
     battleGearTournament1: 'images/battle-gear-tournament.png',
