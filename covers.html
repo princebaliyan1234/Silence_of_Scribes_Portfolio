@@ -323,6 +323,11 @@
 
                 <div class="cg-grid" id="webnovelGrid">
                     <!-- existing covers -->
+                    <div class="cg-card" data-cover="ironOath" onclick="cgSelect('webnovel','ironOath',this)">
+                        <div class="cg-thumb"><img src="" data-img="ironOath" alt="Iron Oath"></div>
+                        <div class="cg-name">Iron Oath</div>
+                        <div class="cg-sub">Illustration</div>
+                    </div>
                     <div class="cg-card" data-cover="carioncraft" data-spread="carioncraftSpread" onclick="cgSelect('webnovel','carioncraft',this)">
                         <div class="cg-thumb"><img src="" data-img="carioncraft" alt="Carioncraft"></div>
                         <div class="cg-name">Carioncraft</div>
@@ -451,6 +456,13 @@
         // ── Cover data ────────────────────────────────────────────
         const COVERS = {
             // Hand-drawn
+            ironOath: {
+                genres: ['War', 'Military', 'Action'],
+                tag: 'Illustration', title: "Iron Oath",
+                desc: "A war-fiction book cover created for a client's web novel. A young soldier in a tactical vest and a tattered cape stands with his back to us, rifle in hand, glancing over his shoulder as a column of tanks rolls down a wet, ruined street toward a smoking city skyline. A torn banner bearing an eagle crest and laurel wreath hangs behind him, and bombers cross the sunset sky.\n\nThe palette is split on purpose: a glowing amber and orange sunset behind, and a dark, heavily inked foreground that keeps the soldier readable as a silhouette. The weathered gold title, framed by laurel wreaths and a small eagle emblem, echoes the banner so the lettering feels like part of the world.\n\nThe design intent was to give the story a sense of scale and weight: one determined figure, an army behind him, and a battlefield that feels both heroic and worn down. Made for web fiction platforms such as Webnovel, Royal Road and Scribble Hub.\n\n📌 Disclaimer: All rights to this artwork belong to the respective buyer/client. This image is displayed here solely for portfolio and showcase purposes as the original creator of the work.",
+                fiverr: 'https://www.fiverr.com/s/akLWRGG',
+                versions: [{ key: 'ironOath', label: 'Front' }]
+            },
             battleGearTournament1: {
                 genres: ['Sci-fi', 'Action', 'Cyberpunk'],
                 tag: 'Hand-Drawn Cover', title: 'Battle Gear Tournament',

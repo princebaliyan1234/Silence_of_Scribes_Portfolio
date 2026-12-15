@@ -1,0 +1,72 @@
+/* Under-maintenance pages (served in place of Books and Pricing, see netlify.toml) */
+.maintenance-page main {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7rem 1.25rem 3rem;
+}
+
+.maintenance-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: min(640px, 100%);
+    padding: 3rem 2.4rem 3.2rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 28px;
+    background: #0a0a0a;
+}
+
+.maintenance-box::before {            /* soft brand glow along the bottom */
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(255,107,53,.4), rgba(255,154,86,.1) 55%, transparent 80%);
+}
+
+.maintenance-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.6rem;
+    border-radius: 50%;
+    color: var(--primary-color);
+    background: rgba(255,107,53,.12);
+}
+
+.maintenance-icon svg { width: 36px; height: 36px; }
+
+.maintenance-box h1 {
+    font-size: 2.441rem;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    margin-bottom: 1rem;
+}
+
+.maintenance-box p {
+    max-width: 440px;
+    margin: 0 auto 2rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.maintenance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+}
+
+@media (max-width: 520px) {
+    .maintenance-box { padding: 2.2rem 1.4rem 2.4rem; }
+    .maintenance-box h1 { font-size: 1.953rem; }
+    .maintenance-actions .btn { width: 100%; }
+}

@@ -7,6 +7,48 @@
 [functions]
   node_bundler = "esbuild"
 
+# ── UNDER MAINTENANCE: Books and Pricing ─────────────────────────────────
+# These rules run on Netlify's servers before any page is served, so a refresh,
+# a query string, a trailing slash or switching off JavaScript can't get around
+# them. The real pages are NOT deleted. To bring them back, delete the whole
+# block of rules between these two comment lines and redeploy.
+[[redirects]]
+  from   = "/pricing"
+  to     = "/maintenance-pricing.html"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/pricing.html"
+  to     = "/maintenance-pricing.html"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/pricing/*"
+  to     = "/maintenance-pricing.html"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/books"
+  to     = "/maintenance-books.html"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/books.html"
+  to     = "/maintenance-books.html"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/books/*"
+  to     = "/maintenance-books.html"
+  status = 200
+  force  = true
+# ── END UNDER MAINTENANCE ────────────────────────────────────────────────
+
 # Redirect /api/* to Netlify Functions
 [[redirects]]
   from   = "/api/*"
