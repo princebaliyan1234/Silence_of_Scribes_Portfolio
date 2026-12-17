@@ -7,25 +7,10 @@ window.IMAGES = {
     logo:           'images/sos-logo.png',
     authorAvatar:   'images/peng.webp',
     survivingCover: 'images/1739386302852.jpeg',
-    vxv1:           'images/villainess-x-villain-1.png',
-    redVoid1:       'images/red-void-ascension-1.png',
     queenShadows1:  'images/Queen-of-Broken-Shadows.jpg',
     queenShadows2:  'images/queen-of-broken-shadows-2.jpg',
     poisonedIce1:   'images/Poisoned-Ice-Obsession.png',
     poisonedIce2:   'images/poisoned-ice-obsession-2.jpg',
-    // End World Tutorial [LitRPG]
-    endWorld2:      'images/end-world-tutorial-2.png',
-    // God's Blessing
-    godsBlessing1:  'images/gods-blessing-1.png',
-    // ── NEW COVERS ──────────────────────────────────────────
-    // Angel of Darkness
-    angelOfDarkness1: 'images/angel-of-darkness.png',
-    // Level Up While I Sleep
-    levelUpSleep1:  'images/level-up-while-i-sleep-1.png',
-    // Limit Breaker
-    limitBreaker1:  'images/limit-breaker.png',
-    // Demonic Streamer System
-    demonicStreamer2: 'images/demonic-streamer-system-2.png',
     // ── CLIENT COVERS (front + spine & back) ───────────────
     carioncraft: 'images/clients/carioncraft.jpg',
     carioncraftSpread: 'images/clients/carioncraft-spread.jpg',
