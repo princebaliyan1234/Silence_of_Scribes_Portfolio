@@ -3713,9 +3713,9 @@ html.no-webgl-bg body.home-page {
 
 
 /* ============================================================
-   CLOSING SECTION BACKGROUND — glowing "SOS" (markup in index.html, #order)
-   Thick rounded letters, pale glass at the bottom, a colour band sweeping through
-   the top, soft bloom around everything (sos-bg.js). Draws only while on screen.
+   CLOSING SECTION BACKGROUND — crisp "SOS" (markup in index.html, #order)
+   Tall squared-off letters, pale glass at the bottom, a colour band sweeping through
+   the top, a thin soft halo (sos-bg.js). Draws only while on screen.
    ============================================================ */
 .home-closing .sos-bg {
     position: absolute;
@@ -3731,9 +3731,10 @@ html.no-webgl-bg body.home-page {
     inset: 0;
     width: 100%;
     height: 100%;
+    mix-blend-mode: screen;          /* black stays see-through, the letters add light */
 }
 /* fallback (no WebGL): the plain SVG, standing still */
-.sos-bg svg { display: none; width: min(118vw, 1500px); height: auto; overflow: visible; opacity: 0.85; }
+.sos-bg svg { display: none; width: min(92vw, 1240px); height: auto; overflow: visible; opacity: 0.95; }
 html.no-webgl-sos #sos-canvas { display: none; }
 html.no-webgl-sos .sos-bg svg { display: block; }
 /* a darker pool behind the words so they stay easy to read */
@@ -3741,14 +3742,20 @@ html.no-webgl-sos .sos-bg svg { display: block; }
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 48% 33% at 50% 52%, rgba(6, 6, 6, 0.74), transparent 80%);
+    background: radial-gradient(ellipse 48% 33% at 50% 52%, rgba(6, 6, 6, 0.5), transparent 80%);
 }
 .home-closing .home-title,
 .home-closing .home-intro { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7); }
 
 @media (max-width: 700px) {
-    .sos-bg svg { width: 210vw; }
-    .sos-bg::after { background: radial-gradient(ellipse 80% 26% at 50% 46%, rgba(6, 6, 6, 0.55), transparent 85%); }
+    /* phones: text block on top, the SOS in full underneath it */
+    .home-closing {
+        align-items: flex-start;
+        padding-top: 5.5rem;
+        padding-bottom: calc(100vw * 0.6 + 2.5rem);
+    }
+    .sos-bg svg { width: 100vw; margin-top: 55%; }
+    .sos-bg::after { display: none; }
 }
 
 /* outlined buttons and intro text stay readable over the glow */
